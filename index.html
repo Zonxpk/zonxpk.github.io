@@ -4,23 +4,24 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>
-      Pakawat Smutkun - Technical Product Owner &amp; Full-Stack Developer
+      Pakawat Smutkun - Senior Software Engineer | AI Workflow &amp; Business Automation
     </title>
     <meta
       name="description"
-      content="5+ years of experience building scalable, business-oriented systems: ERP, floorplan visualization, and reporting automation at scale."
+      content="Pakawat Smutkun builds enterprise workflows, including automated reporting for 2,000+ branches. Explore ERP integrations, product engineering and n8n AI prototypes."
     />
     <meta name="theme-color" content="#f4f4f2" />
     <meta
       property="og:title"
-      content="Pakawat Smutkun - Technical Product Owner &amp; Full-Stack Developer"
+      content="Pakawat Smutkun - Senior Software Engineer | AI Workflow &amp; Business Automation"
     />
     <meta
       property="og:description"
-      content="5+ years of experience building scalable, business-oriented systems: ERP, floorplan visualization, and reporting automation at scale."
+      content="Pakawat Smutkun builds enterprise workflows, including automated reporting for 2,000+ branches. Explore ERP integrations, product engineering and n8n AI prototypes."
     />
-    <meta property="og:image" content="/preview.webp" />
-    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image" content="https://zonxpk.github.io/assets/portfolio-preview.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="Pakawat Smutkun | Senior Software Engineer, AI Workflow and Business Automation" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23f4f4f2'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%23ff4d00'/%3E%3C/svg%3E"
@@ -696,7 +697,7 @@
       }
       .log .role {
         font-weight: 600;
-        white-space: nowrap;
+        white-space: normal;
       }
       .log .unit {
         font-family: var(--mono);
@@ -913,17 +914,7 @@
       }
 
       /* ============ reveal ============ */
-      .js .reveal {
-        opacity: 0;
-        translate: 0 8px;
-      }
-      .js .reveal.on {
-        opacity: 1;
-        translate: 0 0;
-        transition:
-          opacity 0.35s steps(4),
-          translate 0.35s steps(4);
-      }
+
 
       /* ============ responsive ============ */
       @media (max-width: 900px) {
@@ -1036,6 +1027,46 @@
           transform-origin: top left;
         }
       }
+    .status { line-height: 1.5; }
+    .status .dot { flex-shrink: 0; }
+    .ai-intro .k { color: var(--ink-soft); }
+    .ai-tool p, .proj-meta .story { font-size: 15px; }
+    .ai-tools { border-bottom: 0; }
+    .ai-tool { padding: 18px; overflow-wrap: anywhere; }
+    .ai-tool h4 { margin-bottom: 10px; }
+    .ai-flow { margin-bottom: 40px; }
+    .m-work .proj-meta { position: static; }
+    @media (max-width: 1060px) {
+      .ai-flow { grid-template-columns: 1fr; }
+      .ai-intro { border-right: 0; border-bottom: 1px solid var(--ink); }
+    }
+    @media (max-width: 720px) {
+      .ai-tools { grid-template-columns: 1fr; }
+      .screen .screen-body--frame:has(> img) { height: auto; }
+      .log .yr, .log .unit { white-space: normal; }
+      .proj-dl > div { grid-template-columns: 70px minmax(0, 1fr); }
+    }
+      @media (max-width: 660px) {
+        .head nav a b { display: none; }
+        .head nav a { justify-content: center; flex: 1; padding: 12px 3px; }
+        .head .mono { font-size: clamp(10px, 3vw, 13px); letter-spacing: .03em; }
+        .head .brand { padding-inline: 7px; }
+      }
+      [id] { scroll-margin-top: 60px; }
+      .m-work .story, .ai-tool p, .log .note, .module-note { font-size: 16px; line-height: 1.6; }
+      .more-work { margin-top: 36px; border-block: 1px solid var(--ink); }
+      .more-work summary { cursor: pointer; padding: 20px 0; font-weight: 700; }
+      .more-work summary:hover { text-decoration: underline; }
+      .more-work .projects { padding: 24px 0 40px; }
+      @media(max-width: 900px) { .head .readout { display: none; } }
+      @media(max-width: 720px) {
+        .head nav a b { display: none; }
+        .head nav a { justify-content: center; flex: 1; padding: 13px 2px; }
+        .head .mono { font-size: clamp(10px, 2.85vw, 13px); letter-spacing: 0; }
+        .head .brand { padding-inline: 5px; }
+        .projects { gap: 42px; }
+      }
+      @media(max-width: 374px) { .head .brand { display: none; } }
     </style>
   </head>
   <body>
@@ -1053,9 +1084,9 @@
         </p>
         <nav class="mono" aria-label="Sections">
           <a href="#work"><b>01</b>work</a>
-          <a href="#lab"><b>02</b>lab</a>
-          <a href="#log"><b>03</b>log</a>
-          <a href="#spec"><b>04</b>spec</a>
+          <a href="#lab"><b>02</b>AI lab</a>
+          <a href="#log"><b>03</b>career</a>
+          <a href="#spec"><b>04</b>skills</a>
           <a href="#contact"><b>--</b>contact</a>
         </nav>
       </header>
@@ -1070,19 +1101,16 @@
         >
           <div class="hero-copy">
             <p class="status mono">
-              <span class="dot" aria-hidden="true"></span>available — ba / tpo /
-              full-stack
+              <span class="dot" aria-hidden="true"></span>Senior Software Engineer | AI Workflow &amp; Business Automation
             </p>
             <h1>Pakawat<br /><span>Smutkun</span></h1>
             <p class="thesis">
-              5+ Years engineering business systems where
-              <strong>Floorplans, Reports, Workflows, and Field Teams</strong>
-              need to operate as one reliable product.
+              I build software for teams that manage many locations. At CP ORIGIN, I automated occupancy reporting for <strong>2,000+ branches</strong> and connected ERP and LINE OA workflows for <strong>200+ active users.</strong>
             </p>
             <div class="hero-keys">
               <a
                 class="key key--accent"
-                href="https://drive.google.com/uc?export=download&amp;id=1B2tvM8jNeyZd6OBbq5haLpY4j3sO8lss"
+                href="assets/Pakawat-Smutkun.pdf" download
                 >Download resume</a
               >
               <a class="key" href="https://github.com/Zonxpk"
@@ -1173,7 +1201,7 @@
             <b>200+</b><span>active users on ERP + LINE OA workflows</span>
           </p>
           <p class="stat">
-            <b>2,000+</b><span>branches through automation pipelines</span>
+            <b>2,000+</b><span>branches covered by automated occupancy reporting</span>
           </p>
           <p class="stat">
             <b>10</b><span>integrated DMMS modules in one platform</span>
@@ -1186,112 +1214,45 @@
             <span class="chip"></span><span class="mono">01</span>
           </div>
           <div class="module-body">
-            <div class="module-head"><h2>Selected work</h2></div>
+            <div class="module-head"><h2>Business automation</h2></div>
+            <p class="module-lede reveal">From branch spreadsheets to one occupancy report</p>
             <p class="module-note reveal">
-              Every role rebuilt as its interface. These aren't screenshots:
-              internal systems stay internal, so every screen is a mockup
-              rebuilt from the work, in the product's own style.
+              At CP ORIGIN, headquarters needed to know which branches had reported and which still needed follow-up.
+              I automated the steps that used to require copying data between spreadsheets.
+            </p>
+            <div class="ai-flow reveal">
+              <div class="ai-intro">
+                <p class="k">CP ORIGIN · Reporting pipeline</p>
+                <h3>2,000+ branches, one reporting cycle</h3>
+                <p>Each branch needed its own template. Headquarters needed comparable data across locations.</p>
+              </div>
+              <div class="ai-tools">
+                <div class="ai-tool"><h4>1. Collect</h4><p>Generate each branch’s template and track which teams have submitted it.</p></div>
+                <div class="ai-tool"><h4>2. Validate</h4><p>Check incoming records against common rules and store them centrally.</p></div>
+                <div class="ai-tool"><h4>3. Report</h4><p>Combine submissions into a single report and export views for different teams.</p></div>
+              </div>
+            </div>
+            <p class="module-note reveal">
+              I rebuilt the interfaces below with sample data to keep employer information private.
             </p>
 
             <div class="projects">
               <article class="proj">
                 <div class="proj-meta reveal">
-                  <span class="period mono">2026 · 3 mo</span>
-                  <h3>Blockfint</h3>
+                  <span class="period mono">Nov 2021–Jan 2026 · CP ORIGIN</span>
+                  <h3>Digital Mall Management System</h3>
                   <p class="story">
-                    eKYC onboarding prototypes and integration support for
-                    banking and lending scenarios.
+                    I built floorplan views that let leasing teams compare occupancy and revenue, check available inventory and review event bookings by space.
                   </p>
-                  <dl class="proj-dl">
-                    <div>
-                      <dt>Role</dt>
-                      <dd>Software Engineer</dd>
-                    </div>
-                    <div>
-                      <dt>Scope</dt>
-                      <dd>eKYC · onboarding · integrations</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div class="proj-screens">
-                  <figure class="screen screen--phone reveal">
-                    <div class="screen-top">
-                      <span class="mono">EKYC · ONBOARD</span
-                      ><span class="plat">Android · iOS</span
-                      ><span class="led" aria-hidden="true"></span>
-                    </div>
-                    <div
-                      class="screen-body screen-body--frame"
-                      aria-hidden="true"
-                    >
-                      <iframe
-                        class="fit"
-                        src="mockups/ekyc.html"
-                        title="mobile liveness capture checkpoint"
-                        loading="lazy"
-                        height="640"
-                      ></iframe>
-                    </div>
-                    <figcaption class="mono">
-                      mobile liveness capture checkpoint
-                    </figcaption>
-                  </figure>
-                  <figure class="screen screen--web reveal">
-                    <div class="screen-top">
-                      <span class="mono">EKYC · ONBOARD</span
-                      ><span class="plat">Web</span
-                      ><span class="led" aria-hidden="true"></span>
-                    </div>
-                    <div
-                      class="screen-body screen-body--frame"
-                      aria-hidden="true"
-                    >
-                      <iframe
-                        class="fit"
-                        src="mockups/ekyc-web.html"
-                        title="browser liveness capture checkpoint"
-                        loading="lazy"
-                        height="640"
-                      ></iframe>
-                    </div>
-                    <figcaption class="mono">
-                      same liveness step, browser onboarding
-                    </figcaption>
-                  </figure>
-                  <figure class="screen reveal">
-                    <div class="screen-top">
-                      <span class="mono">EKYC · REVIEW CONSOLE</span
-                      ><span class="led" aria-hidden="true"></span>
-                    </div>
-                    <div
-                      class="screen-body screen-body--frame"
-                      aria-hidden="true"
-                    >
-                      <iframe
-                        class="fit"
-                        src="mockups/ekyc-review.html"
-                        title="analyst queue for document and liveness review"
-                        loading="lazy"
-                        height="560"
-                      ></iframe>
-                    </div>
-                    <figcaption class="mono">
-                      analyst queue for document and liveness review
-                    </figcaption>
-                  </figure>
-                </div>
-              </article>
-
-              <article class="proj">
-                <div class="proj-meta reveal">
-                  <span class="period mono" style="color: var(--c-orange)"
-                    >2021–2026 · flagship</span
-                  >
-                  <h3>CP ORIGIN / DMMS</h3>
                   <p class="story">
-                    Ten modules unifying floorplan analytics, reporting
-                    automation, field work, and lead pipeline for 200+ users
-                    across 2,000+ branches.
+                    Field teams coordinated tasks in chat. I added owners, status tracking and bot reminders so managers could see overdue work.
+                    Visit logs and tour notes gave regional teams a consistent record of site conditions.
+                  </p>
+                  <p class="story">
+                    I also built lead assignment and follow-up tracking, and integrated ERP and LINE OA workflows for 200+ active users.
+                  </p>
+                  <p class="story">
+                    <strong>Hospitality application</strong> — A hotel group could use the same reporting pattern to compare property submissions and route exceptions to local managers.
                   </p>
                   <dl class="proj-dl">
                     <div>
@@ -1300,16 +1261,13 @@
                     </div>
                     <div>
                       <dt>Scope</dt>
-                      <dd>Spatial · automation · field · pipeline</dd>
+                      <dd>10 integrated modules</dd>
                     </div>
                     <div>
                       <dt>Stack</dt>
                       <dd>React · Node.js · GCP · LINE OA</dd>
                     </div>
-                    <div>
-                      <dt>Side</dt>
-                      <dd>Affiliate referral · market rental · meal order</dd>
-                    </div>
+
                   </dl>
                 </div>
                 <div class="proj-screens">
@@ -1397,36 +1355,159 @@
                   </figure>
                 </div>
               </article>
+
+              <article class="proj">
+                <div class="proj-meta reveal">
+                  <span class="period mono">Mar–May 2026</span>
+                  <h3>blockfint · Client integration</h3>
+                  <p class="story">
+                    Banking and lending clients needed to see how identity checks would fit their onboarding flows.
+                    I translated their requirements into mobile and web eKYC prototypes and supported integration discussions.
+                    The prototypes gave clients a concrete way to compare capture and review steps across platforms.
+                  </p>
+                  <dl class="proj-dl">
+                    <div>
+                      <dt>Role</dt>
+                      <dd>Software Engineer</dd>
+                    </div>
+                    <div>
+                      <dt>Scope</dt>
+                      <dd>eKYC · onboarding · integrations</dd>
+                    </div>
+                  </dl>
+                </div>
+                <div class="proj-screens">
+                  <figure class="screen screen--phone reveal">
+                    <div class="screen-top">
+                      <span class="mono">EKYC · ONBOARD</span
+                      ><span class="plat">Android · iOS</span
+                      ><span class="led" aria-hidden="true"></span>
+                    </div>
+                    <div
+                      class="screen-body screen-body--frame"
+                      aria-hidden="true"
+                    >
+                      <iframe
+                        class="fit"
+                        src="mockups/ekyc.html"
+                        title="mobile liveness capture checkpoint"
+                        loading="lazy"
+                        height="640"
+                      ></iframe>
+                    </div>
+                    <figcaption class="mono">
+                      mobile liveness capture checkpoint
+                    </figcaption>
+                  </figure>
+                  <figure class="screen screen--web reveal">
+                    <div class="screen-top">
+                      <span class="mono">EKYC · ONBOARD</span
+                      ><span class="plat">Web</span
+                      ><span class="led" aria-hidden="true"></span>
+                    </div>
+                    <div
+                      class="screen-body screen-body--frame"
+                      aria-hidden="true"
+                    >
+                      <iframe
+                        class="fit"
+                        src="mockups/ekyc-web.html"
+                        title="browser liveness capture checkpoint"
+                        loading="lazy"
+                        height="640"
+                      ></iframe>
+                    </div>
+                    <figcaption class="mono">
+                      same liveness step, browser onboarding
+                    </figcaption>
+                  </figure>
+                  <figure class="screen reveal">
+                    <div class="screen-top">
+                      <span class="mono">EKYC · REVIEW CONSOLE</span
+                      ><span class="led" aria-hidden="true"></span>
+                    </div>
+                    <div
+                      class="screen-body screen-body--frame"
+                      aria-hidden="true"
+                    >
+                      <iframe
+                        class="fit"
+                        src="mockups/ekyc-review.html"
+                        title="analyst queue for document and liveness review"
+                        loading="lazy"
+                        height="560"
+                      ></iframe>
+                    </div>
+                    <figcaption class="mono">
+                      analyst queue for document and liveness review
+                    </figcaption>
+                  </figure>
+                </div>
+              </article>
+              <article class="proj">
+                <div class="proj-meta reveal">
+                  <span class="period mono">May–Jul 2026 · 1Moby</span>
+                  <h3>Sales and messaging workflows</h3>
+                </div>
+                <p class="reveal">Sales teams needed incoming leads in their CRM, while support teams needed to look up past messages. I updated ThaiBulkSMS to route leads by product in Pipedrive and made SMS history searchable so support could trace earlier messages.</p>
+              </article>
+              <article class="proj">
+                <div class="proj-meta reveal">
+                  <span class="period mono">28 Oct 2026–Present · Wirtual</span>
+                  <h3>Wirtual World</h3>
+                  <p class="story">Product engineering and game design · In development</p>
+                </div>
+                <div class="reveal">
+                  <p>I build features for the Wirtual fitness app and its cozy simulation game. I support app releases and investigate subscription availability and production service issues.</p>
+                  <p style="margin-top:1em">I work with the product team to balance progression, currencies and reward costs. We use player behavior to assess whether rewards encourage repeat play while keeping later challenges meaningful.</p>
+                </div>
+              </article>
             </div>
           </div>
         </section>
 
         <!-- 02 LAB -->
-        <section class="module m-lab" id="lab" data-code="02 lab">
+        <section class="module m-lab" id="lab" data-code="02 AI lab">
           <div class="rail" aria-hidden="true">
             <span class="chip"></span><span class="mono">02</span>
           </div>
           <div class="module-body">
-            <div class="module-head"><h2>Lab / prototypes</h2></div>
-            <p class="module-lede reveal">Product bets, made clickable.</p>
+            <div class="module-head"><h2>AI workflows &amp; prototypes</h2></div>
+            <p class="module-lede reveal">Where does an AI model help?</p>
             <p class="module-note reveal">
-              Product explorations turned into runnable interfaces. Each
-              preview below shows the working product — click into it, or open it
-              full-screen.
+              In these personal projects, I use language models for questions and documents, and rules for predictable tasks such as routing and aggregation.
+              These are experiments, separate from my work for employers.
+            </p>
+            <div class="ai-flow reveal">
+              <div class="ai-intro">
+                <p class="k">Personal lab · n8n</p>
+                <h3>Retrieving answers, reading documents and preparing reports</h3>
+                <p>I built three n8n prototypes to test which steps need a model and which can use fixed rules.</p>
+              </div>
+              <div class="ai-tools">
+                <div class="ai-tool"><h4>Chatbot</h4><p>A webhook receives a question. A Gemini agent retrieves relevant context from Pinecone before the workflow sends a response.</p></div>
+                <div class="ai-tool"><h4>Document OCR</h4><p>The workflow reads files from Google Drive and calls Gemini to extract text for downstream processing.</p></div>
+                <div class="ai-tool"><h4>Web reporting</h4><p>HTTP requests fetch pages. The workflow extracts fields from HTML, combines records and writes the results to Google Sheets.</p></div>
+              </div>
+            </div>
+            <p class="module-note reveal">
+              <strong>Testing agent reliability.</strong> I ran a local inference server and compared tool calls across OpenAI-compatible and Anthropic-compatible APIs. Testing the API separately helped me isolate a missing connection in the agent.
+            </p>
+            <p class="module-note">
+              <strong>Human review for UI automation.</strong> I tested OWLv2 on screenshots and built a browser tool to inspect bounding boxes. Reviewing different layouts helped me spot incorrect and overlapping detections.
             </p>
 
             <div class="projects">
               <article class="proj">
                 <div class="proj-meta reveal">
-                  <span class="period mono" style="color: var(--c-cyan)">2026 · AI spatial product</span>
+                  <span class="period mono">2026 · AI prototype</span>
                   <h3>Space Twin</h3>
                   <p class="story">
-                    Turns static floorplan PDFs into interactive digital twins. AI isolates
-                    the usable floor and identifies rooms; translated geometry becomes an
-                    operable spatial canvas with live status updates.
+                    A PDF floorplan can show a room but cannot tell a team whether it’s available now.
+                    I used Gemini to identify spaces, mapped them onto an interactive floorplan and connected live status updates through WebSocket.
                   </p>
                   <dl class="proj-dl">
-                    <div><dt>Kind</dt><dd>AI spatial product</dd></div>
+                    <div><dt>Kind</dt><dd>Spatial prototype</dd></div>
                     <div><dt>Focus</dt><dd>PDF → structured space → live status</dd></div>
                     <div><dt>Stack</dt><dd>Vue 3 · Konva · Go · Gemini · WebSocket</dd></div>
                   </dl>
@@ -1447,6 +1528,10 @@
                 </div>
               </article>
 
+              </div>
+            <details class="more-work">
+              <summary>Explore four more product demos &mdash; commerce, performance reviews, rewards and education</summary>
+              <div class="projects">
               <article class="proj">
                 <div class="proj-meta reveal">
                   <span class="period mono" style="color: var(--c-cyan)">2026 · product experiment</span>
@@ -1710,25 +1795,18 @@
                   </figure>
                 </div>
               </article>
-            </div>
+              </div>
+            </details>
           </div>
         </section>
 
         <!-- 03 LOG -->
-        <section class="module m-log" id="log" data-code="03 log">
+        <section class="module m-log" id="log" data-code="03 career">
           <div class="rail" aria-hidden="true">
             <span class="chip"></span><span class="mono">03</span>
           </div>
           <div class="module-body">
-            <div class="module-head"><h2>Log / experience</h2></div>
-            <p class="module-lede reveal">
-              Enterprise work, turned into operating rhythm.
-            </p>
-            <p class="module-note reveal">
-              The common thread is not one stack; it is taking scattered
-              business activity and making it visible, trackable, and easier to
-              act on.
-            </p>
+            <div class="module-head"><h2>Career history</h2></div>
 
             <table class="log reveal">
               <thead>
@@ -1741,16 +1819,21 @@
               </thead>
               <tbody>
                 <tr>
-                  <td class="yr">2026–now</td>
+                  <td class="yr">28 Oct 2026–Present</td>
+                  <td class="role">Senior Full Stack Developer / Game Designer</td>
+                  <td class="unit">Wirtual</td>
+                  <td class="note">Developing Wirtual World, balancing rewards and supporting app releases and production troubleshooting.</td>
+                </tr>
+                <tr>
+                  <td class="yr">May–Jul 2026</td>
                   <td class="role">Software Engineer</td>
                   <td class="unit">1Moby</td>
                   <td class="note">
-                    ThaiBulkSMS full-stack support: Pipedrive lead routing,
-                    banner management, SMS history search.
+                    Supported ThaiBulkSMS sales automation through Pipedrive lead routing, banner management and SMS history search.
                   </td>
                 </tr>
                 <tr>
-                  <td class="yr">2026 · 3 mo</td>
+                  <td class="yr">Mar–May 2026</td>
                   <td class="role">Software Engineer</td>
                   <td class="unit">blockfint</td>
                   <td class="note">
@@ -1759,30 +1842,27 @@
                   </td>
                 </tr>
                 <tr>
-                  <td class="yr">2021–2026</td>
+                  <td class="yr">Nov 2021–Jan 2026</td>
                   <td class="role">Frontend Developer</td>
                   <td class="unit">CP ORIGIN</td>
                   <td class="note">
-                    DMMS; ERP + LINE OA for 200+ users; reporting automation
-                    across 2,000+ branches.
+                    Automated reporting across 2,000+ branches and integrated ERP and LINE OA for 200+ users.
                   </td>
                 </tr>
                 <tr>
-                  <td class="yr">2020–2021</td>
+                  <td class="yr">Nov 2020–Nov 2021</td>
                   <td class="role">Software Engineer</td>
                   <td class="unit">Softnix</td>
                   <td class="note">
-                    PDPA project lead as product owner; mentored trainees on
-                    full-stack delivery.
+                    Led a PDPA project as product owner, gathered requirements, scoped development tasks and mentored trainees.
                   </td>
                 </tr>
                 <tr>
-                  <td class="yr">2020 · 7 mo</td>
+                  <td class="yr">Apr–Oct 2020</td>
                   <td class="role">Programmer</td>
                   <td class="unit">Thai Nippon Seiki</td>
                   <td class="note">
-                    Document approval system with multi-level sign-off; factory
-                    ERP pipeline maintenance.
+                    Standardized document approval with electronic submission, multi-level sign-off and real-time status tracking. Maintained factory ERP pipelines.
                   </td>
                 </tr>
               </tbody>
@@ -1791,168 +1871,55 @@
         </section>
 
         <!-- 04 SPEC -->
-        <section class="module m-spec" id="spec" data-code="04 spec">
+        <section class="module m-spec" id="spec" data-code="04 skills">
           <div class="rail" aria-hidden="true">
             <span class="chip"></span><span class="mono">04</span>
           </div>
           <div class="module-body">
-            <div class="module-head"><h2>Spec / capabilities</h2></div>
-            <p class="module-lede reveal">The stack follows the workflow.</p>
-            <p class="module-note reveal">
-              Choosing the shape that makes business systems easier to operate.
-            </p>
+            <div class="module-head"><h2>Technical capabilities</h2></div>
 
             <div class="stack-grid reveal">
               <article class="stack-cell">
-                <span class="stack-icon" aria-hidden="true"
-                  ><img
-                    src="https://svgl.app/library/react_dark.svg"
-                    alt=""
-                    loading="lazy"
-                    width="20"
-                    height="20"
-                /></span>
+                <span class="stack-icon mono" aria-hidden="true">UI</span>
                 <h3>Frontend systems</h3>
                 <p>React, Next.js, TypeScript, Vue, Angular, HTML, CSS</p>
               </article>
               <article class="stack-cell">
-                <span class="stack-icon" aria-hidden="true"
-                  ><img
-                    src="https://svgl.app/library/nodejs.svg"
-                    alt=""
-                    loading="lazy"
-                    width="20"
-                    height="20"
-                /></span>
+                <span class="stack-icon mono" aria-hidden="true">API</span>
                 <h3>Backend delivery</h3>
                 <p>Node.js, NestJS, Express, Go, Python, PHP, SQL</p>
               </article>
               <article class="stack-cell">
-                <span class="stack-icon" aria-hidden="true"
-                  ><img
-                    src="https://svgl.app/library/reactquery.svg"
-                    alt=""
-                    loading="lazy"
-                    width="20"
-                    height="20"
-                /></span>
+                <span class="stack-icon mono" aria-hidden="true">QA</span>
                 <h3>State + testing</h3>
-                <p>React Query, Zustand, XState, Jest, Vitest, Agile/Scrum</p>
+                <p>React Query, Zustand, XState, Jest, Vitest, automated MCP testing, Agile/Scrum</p>
               </article>
               <article class="stack-cell">
-                <span class="stack-icon" aria-hidden="true"
-                  ><img
-                    src="https://svgl.app/library/google-cloud.svg"
-                    alt=""
-                    loading="lazy"
-                    width="20"
-                    height="20"
-                /></span>
+                <span class="stack-icon mono" aria-hidden="true">OPS</span>
                 <h3>Cloud + automation</h3>
                 <p>
-                  GCP, AWS, Docker, Firebase, Git, n8n, AI integration, LINE OA
+                  GCP, AWS, Docker, Firebase, Git, LINE OA
                 </p>
               </article>
             </div>
 
-            <div class="ai-flow reveal">
-              <div class="ai-intro">
-                <p class="k">AI toolchain</p>
-                <h3>Tools route by kind of work.</h3>
-                <p>
-                  Everyday coding, interface judgment, and complex debugging
-                  stay in the same workflow, with skills layered on when the
-                  task needs stronger process.
-                </p>
-              </div>
-              <div class="ai-right">
-                <div class="ai-tools">
-                  <article class="ai-tool">
-                    <span class="ai-tool-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none">
-                        <path
-                          d="M4 3.8 20.2 12 12.8 14.2 9.4 21 4 3.8Z"
-                          stroke="currentColor"
-                          stroke-width="1.8"
-                          stroke-linejoin="round"
-                        />
-                        <path
-                          d="m12.8 14.2 4.9 4.9"
-                          stroke="currentColor"
-                          stroke-width="1.8"
-                          stroke-linecap="round"
-                        />
-                      </svg>
-                    </span>
-                    <h4>GPT-5.6 Luna</h4>
-                    <p>All-around everyday code.</p>
-                  </article>
-                  <article class="ai-tool">
-                    <span class="ai-tool-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none">
-                        <path
-                          d="M12 3.5c1.1 3.2 2.3 5.1 5.7 5.8-3.4.7-4.6 2.6-5.7 5.8-1.1-3.2-2.3-5.1-5.7-5.8 3.4-.7 4.6-2.6 5.7-5.8Z"
-                          stroke="currentColor"
-                          stroke-width="1.7"
-                          stroke-linejoin="round"
-                        />
-                        <path
-                          d="M18.2 14.8c.5 1.4 1 2.2 2.5 2.6-1.5.4-2 1.2-2.5 2.6-.5-1.4-1-2.2-2.5-2.6 1.5-.4 2-1.2 2.5-2.6Z"
-                          stroke="currentColor"
-                          stroke-width="1.5"
-                          stroke-linejoin="round"
-                        />
-                      </svg>
-                    </span>
-                    <h4>Claude Opus 5</h4>
-                    <p>Designer and frontend partner.</p>
-                  </article>
-                  <article class="ai-tool">
-                    <span class="ai-tool-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none">
-                        <path
-                          d="m8.2 7.2-4.4 4.7 4.4 4.9M15.8 7.2l4.4 4.7-4.4 4.9"
-                          stroke="currentColor"
-                          stroke-width="1.8"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                        />
-                        <path
-                          d="M13.8 5.5 10.2 18.5"
-                          stroke="currentColor"
-                          stroke-width="1.8"
-                          stroke-linecap="round"
-                        />
-                      </svg>
-                    </span>
-                    <h4>Codex GPT 5.6 Sol</h4>
-                    <p>Bug hunts and complex solving.</p>
-                  </article>
-                </div>
-                <div class="ai-addon" aria-label="AI workflow skills">
-                  <strong>Add-on skills</strong>
-                  <span>Superpowers</span>
-                  <span>Obsidian Vault</span>
-                  <span>Ponytail</span>
-                  <span>Loop Engineering</span>
-                </div>
-              </div>
-            </div>
 
             <table class="spec reveal">
               <tbody>
                 <tr>
-                  <th scope="row">Also</th>
+                  <th scope="row">Automation</th>
+                  <td>ERP and CRM integration, reporting pipelines (ETL), data validation, bot reminders, lead routing</td>
+                  </tr>
+                  <tr>
+                  <th scope="row">AI lab</th>
                   <td>
-                    JavaScript, Kotlin, C#, QR workflows, bot follow-ups,
-                    reporting pipelines, enterprise data collection
+                    n8n, webhooks, REST APIs, LLM APIs (Gemini), Pinecone retrieval, OCR, Google Drive and Sheets
                   </td>
                 </tr>
                 <tr>
                   <th scope="row">Education</th>
                   <td>
-                    B.Sc. Software Engineering, Burapha University, 2020. GPA
-                    3.53
+                    B.Sc. Software Engineering, Burapha University, 2020
                   </td>
                 </tr>
                 <tr>
@@ -1966,12 +1933,12 @@
 
         <!-- footer -->
         <footer class="foot" id="contact">
-          <h2>Ready to make operations legible.</h2>
+          <h2>Which workflow takes up your team’s time?</h2>
           <p>
-            Open to Business Analyst &amp; Technical Product Owner roles — a
-            developer who works close to the business side. Bangkok, Thailand.
+            Based in Bangkok and open to senior engineering roles in AI workflow automation, systems integration and digital transformation.
           </p>
           <div class="foot-keys">
+            <a class="key" href="assets/Pakawat-Smutkun.pdf" download>Download resume</a>
             <a class="key key--accent" href="mailto:pakawat.zon@gmail.com"
               ><svg viewBox="0 0 24 24" aria-hidden="true">
                 <path
@@ -2095,26 +2062,13 @@
       }
       zoomFrames();
       window.addEventListener("resize", zoomFrames);
+      document.querySelector(".more-work").addEventListener("toggle", zoomFrames);
       deskFrames.forEach((b) => {
         const f = b.querySelector("iframe");
         if (f) f.addEventListener("load", zoomFrames);
       });
 
-      // reveals: quantized slide-in, once
-      const revealIO = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((en) => {
-            if (en.isIntersecting) {
-              en.target.classList.add("on");
-              revealIO.unobserve(en.target);
-            }
-          });
-        },
-        { threshold: 0.15 },
-      );
-      document
-        .querySelectorAll(".reveal")
-        .forEach((el) => revealIO.observe(el));
+
 
       // hero cards: each card tilts toward the cursor and lifts while you
       // hover it (others stay put). Gated ~1.4s so the pop-in plays clean;
@@ -2167,33 +2121,6 @@
         });
       })();
 
-      (function countUpStats() {
-        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (reduce) return; // HTML already shows final values
-        const nums = [...document.querySelectorAll(".stats .stat b")];
-        if (!nums.length) return;
-
-        const DUR = 1500, STAGGER = 150;
-        const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-
-        nums.forEach((el, i) => {
-          const raw = el.textContent.trim();
-          const target = parseInt(raw.replace(/\D/g, ""), 10); // "2,000+" -> 2000
-          const suffix = raw.replace(/[\d,]/g, ""); // ponytail: keeps trailing "+"
-          if (!Number.isFinite(target)) return;
-
-          el.textContent = "0" + suffix;
-          let start = 0;
-          function frame(now) {
-            if (!start) start = now;
-            const t = Math.min((now - start) / DUR, 1);
-            el.textContent =
-              Math.round(easeOut(t) * target).toLocaleString("en-US") + suffix;
-            if (t < 1) requestAnimationFrame(frame);
-          }
-          setTimeout(() => requestAnimationFrame(frame), i * STAGGER);
-        });
-      })();
     </script>
     <!-- Microsoft Clarity -->
     <script type="text/javascript">
