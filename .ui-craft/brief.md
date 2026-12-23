@@ -30,3 +30,4 @@ Within 30 seconds, a visitor can identify Pakawat as a full-stack product engine
 
 - **2026-07-17** — Use bird’s-eye product flat lays across the portfolio, never generic 3D hardware props. *Why:* generic hardware makes the work feel like a useless toy and obscures the product evidence.
 - **2026-07-17** — Product flat lays replace text-heavy cards and tables; retain only concise annotations, outcomes, and actions. *Why:* the visual should carry evidence rather than decorate duplicated prose.
+- **2026-12-23** — The home page follows the Space Twin hero: one flat floor plan where each room is a project, white page, Inter, and colour only for kind of work. *Why:* the owner asked for the two sites to share one art direction. A 3D hero was rejected.
