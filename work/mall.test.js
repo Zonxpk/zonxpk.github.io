@@ -50,6 +50,8 @@ assert.equal(run(s, as('ploy'), ['request', ask]).bookings.length, s.bookings.le
 const mine = run(s, as('krit'), ['request', { ...ask, from: '9' }]), id = mine.bookings.at(-1).id;
 assert.equal(book(M.next(mine, 'okbook', { id }), id).state, 'requested', 'nobody confirms their own request');
 
-assert.equal(M.next(s, 'fix', { id: 'V-311', item: '1', note: '' }), s);
-assert.equal(M.next(s, 'fix', { id: 'V-311', item: '1', note: 'New lamps' }).visits[0].bad[1].fixed, 'New lamps');
+const fixer = run(s, as('ploy'));
+assert.equal(M.next(s, 'fix', { id: 'V-311', item: '1', note: 'New lamps' }), s, 'not the HQ analyst');
+assert.equal(M.next(fixer, 'fix', { id: 'V-311', item: '1', note: '' }), fixer);
+assert.equal(M.next(fixer, 'fix', { id: 'V-311', item: '1', note: 'New lamps' }).visits[0].bad[1].fixed, 'New lamps');
 console.log('mall rules pass');

@@ -30,7 +30,7 @@
     let state = app.start(), timer, last = '';
     const kept = {};
     const say = (t) => { toast.textContent = t; toast.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => toast.classList.remove('on'), 3200); };
-    const route = () => (location.hash.slice(2) || app.home).split('/').map(decodeURIComponent);
+    const route = () => (location.hash.slice(2) || app.home).split('/').map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
     const draw = () => {
       const a = document.activeElement, key = el.contains(a) && a.dataset.key, caret = key && a.selectionStart != null && a.type !== 'number' ? a.selectionStart : null;
       const path = route(), here = path.join('/'), was = last.split('/')[0], small = innerWidth <= 900;
@@ -66,7 +66,7 @@
       else if (d.set) { const i = d.set.indexOf('='); ui[d.set.slice(0, i)] = d.set.slice(i + 1); draw(); }
       else if (d.dlg) { back = d.key; ui.menu = false; ui.dlg = { ...d, type: d.dlg }; draw(); }
       else if ('close' in d) close();
-      else if ('reset' in d) { state = { ...app.start(), user: state.user }; close(); say('Demo set back to the start'); }
+      else if ('reset' in d) { state = { ...app.start(), user: state.user }; Object.keys(ui).forEach((k) => delete ui[k]); close(); say('Demo set back to the start'); }
       else if (d.act) { const done = send(d.act, d); if (done && d.then) location.hash = d.then; }
     });
     const typed = (e) => {

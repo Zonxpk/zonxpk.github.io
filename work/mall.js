@@ -147,8 +147,10 @@
     if (['approve', 'refuse', 'publish', 'okbook', 'nobook', 'assign'].includes(type)) return u === 'krit' ? '' : 'Only the regional manager can do this.';
     if (['request', 'move'].includes(type)) return u === 'nida' ? 'Only leasing staff book spaces.' : '';
     if (['call', 'view', 'close'].includes(type)) return u === 'krit' || (l && l.owner === me) ? '' : l && !l.owner ? 'Give this lead an owner first.' : `Only ${l ? l.owner : 'the owner'} or a manager can do this.`;
+    if (type === 'fix') return u === 'nida' ? 'Only leasing staff or a manager can mark this fixed.' : '';
     return '';
   };
+  const taken = (s, d) => s.leads.some((l) => l.stage === 'Viewing booked' && l.unit === d.unit && l.on === +d.on && l.time === d.time);
   const next = (s, type, d = {}) => {
     const me = PEOPLE[s.user].name;
     if (type === 'user') return PEOPLE[d.user] ? { ...s, user: d.user } : s;
@@ -184,7 +186,7 @@
       if (type === 'assign' && active(lead) && OWNERS.includes(d.value) && d.value !== lead.owner) return log(line(setL({ owner: d.value, quiet: 0 }), d.value, `${lead.name} is yours now. Wants: ${lead.wants.toLowerCase()}, ${lead.min} to ${lead.max} sqm.`, lead.id), me, `gave ${lead.name} to ${d.value}`, 'Leads', lead.id);
       if (type === 'call' && active(lead) && String(d.note || '').trim()) return log(line(setL({ quiet: 0, stage: 'Contacted' }), lead.owner, 'Saved. Reminders start again from today.', lead.id), me, `called ${lead.name}: ${d.note.trim()}`, 'Leads', lead.id);
       if (type === 'view' && active(lead) && fits(lead).some((u) => u.id === d.unit) && TIMES.includes(d.time) && +d.on > s.day) {
-        if (s.leads.some((l) => l.stage === 'Viewing booked' && l.unit === d.unit && l.on === +d.on && l.time === d.time)) return s;
+        if (taken(s, d)) return s;
         return log(line(setL({ quiet: 0, stage: 'Viewing booked', unit: d.unit, on: +d.on, time: d.time }), lead.owner, `Viewing saved: ${d.unit}, ${date(+d.on)} at ${d.time}. No more reminders for ${lead.name}.`, lead.id), me, `booked ${lead.name} to see ${d.unit} on ${date(+d.on)}`, 'Leads', lead.id);
       }
       if (type === 'close' && lead.stage !== 'Closed' && WHY.includes(d.why)) return log(setL({ stage: 'Closed', why: d.why, quiet: 0 }), me, `closed ${lead.name}: ${d.why.toLowerCase()}`, 'Leads', lead.id);
@@ -204,6 +206,6 @@
     }
     return s;
   };
-  const api = { PEOPLE, HOME, UNITS, FIELDS, REGIONS, BRANCHES, OWNERS, SPACES, CHECKS, WHY, TIMES, LIMIT, REMIND, date, unit, vacant, info, check, problem, active, late, signal, fits, wanting, span, clash, fee, start, next, may, totals, counted, openReports, pending, area, let: let_ };
+  const api = { PEOPLE, HOME, UNITS, FIELDS, REGIONS, BRANCHES, OWNERS, SPACES, CHECKS, WHY, TIMES, LIMIT, REMIND, date, unit, vacant, info, check, problem, active, late, signal, fits, wanting, span, clash, fee, start, next, may, taken, totals, counted, openReports, pending, area, let: let_ };
   if (typeof module !== 'undefined') module.exports = api; else root.Mall = api;
 })(this);
