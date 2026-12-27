@@ -2,100 +2,39 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Identity review: a rebuilt blockfint prototype</title>
-<meta name="description" content="A working rebuild of an identity check review desk, with invented people.">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&display=swap">
-<link rel="stylesheet" href="desk.css">
+<title>Identity checks</title><meta name="description" content="A rebuilt identity review tool with invented data: review queue, case evidence, customer capture, check rules and quality.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="console.css">
 <style>
-body{--stage:#0052ff;--on:#fff;--well:#003fc7}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px}.tabs button{width:100%;text-align:left;border:0;border-radius:14px;background:var(--well);color:#fff;padding:11px 16px;min-height:62px}.tabs button:not([aria-current=true]):hover{background:#0036ab}.tabs [aria-current=true]{background:#fff;color:var(--ink)}.tabs b{display:block;font-weight:600;font-size:17px}.tabs span{font-size:15px}
-#decide{align-self:start}
-.desk{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;margin-top:28px;align-items:stretch}
-.proof{display:flex;flex-direction:column;min-width:0;container-type:inline-size}.proof h1{max-width:15ch}.proof>.say{font-size:19px;margin-top:12px;max-width:44ch}
-.big{flex:1;display:flex;flex-direction:column;justify-content:center;padding:26px 0;min-height:250px}
-.num{display:flex;align-items:baseline;font-weight:600;font-size:11.6cqw;letter-spacing:-.03em;line-height:1;white-space:nowrap}.num i{font-style:normal;opacity:.55}.num em{font-style:normal;background:#fff;color:#0052ff;border-radius:.14em;padding:.06em .12em;margin-left:.06em}
-.big .btn{align-self:start;margin-top:22px}.big .btn+.sub,.big .seen{color:#fff;margin-top:18px}
-.words{font-weight:600;font-size:min(14.5cqw,190px);letter-spacing:-.05em;line-height:.98}.words div{display:flex;align-items:baseline;gap:.16em;flex-wrap:wrap}.words small{font-size:17px;letter-spacing:0;font-weight:400;width:70px}.words em{font-style:normal;background:#fff;color:#0052ff;border-radius:.1em;padding:0 .05em}
-.date{font-weight:600;font-size:17cqw;letter-spacing:-.06em;line-height:.9;white-space:nowrap}
-.seam{position:relative;height:min(46svh,430px);width:100%;border-radius:22px;overflow:hidden;background:#dce7ff}.seam svg{position:absolute;inset:0;width:100%;height:100%}.seam .b{background:#ffd9c7;clip-path:inset(0 0 0 var(--x))}.seam::after{content:"";position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff}
-.seam input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:2}.seam:focus-within{outline:3px solid #fff;outline-offset:3px}.seam span{position:absolute;bottom:14px;background:#fff;color:var(--ink);border-radius:10px;padding:5px 11px;font-size:15px;font-weight:500;z-index:1;pointer-events:none}.seam span:first-of-type{left:14px}.seam span:last-of-type{right:14px}
-.seam u{position:absolute;top:50%;left:var(--x);width:52px;height:52px;margin:-26px;border-radius:50%;background:#fff;z-index:1;pointer-events:none;display:grid;place-items:center;color:#0052ff}
-.row{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:end}.card{display:block;width:100%;border-radius:16px;background:#fff}
-.oks li{padding:7px 0;border-top:1px solid #3d7bff;font-size:16px}
-fieldset{border:0;padding:0;margin:0}legend{font-size:26px;font-weight:600;letter-spacing:-.02em;padding:0;margin-bottom:12px}.opt{display:flex;gap:12px;align-items:center;min-height:54px;padding:0 14px;border:1.5px solid #b9b6b2;border-radius:12px;margin-bottom:8px;cursor:pointer;font-weight:500}.opt:hover{border-color:var(--ink)}.opt:has(:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.opt input{width:18px;height:18px;accent-color:var(--ink);margin:0}
-#decide .btn.k{width:100%}
-@media(max-width:1100px){.desk{grid-template-columns:minmax(0,1fr) 340px;gap:20px}.row{grid-template-columns:minmax(0,1fr)}.card{max-width:340px}}
-@media(max-width:860px){.desk{grid-template-columns:minmax(0,1fr);margin-top:20px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.big{min-height:0;padding:28px 0}.num{font-size:11.4cqw}.words{font-size:17.6cqw}.words small{width:100%}.date{font-size:18cqw}.card{max-width:none}.seam{height:330px}}
+.ev{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ev figure{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#e9edf3}
+.ev svg{display:block;width:100%;height:auto}
+.ev figcaption{background:#fff;border-top:1px solid var(--line);padding:7px 11px;font-size:13px;display:flex;justify-content:space-between;color:var(--soft)}
+.idcard{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;border:1px solid var(--line2);border-radius:10px;padding:14px 16px;background:linear-gradient(#f4f8fd,#eaf1fa);max-width:480px}
+.idcard svg{width:92px;border-radius:4px;display:block}
+.idcard dl{display:grid;gap:3px}.idcard dt{font-size:12.5px;color:var(--soft)}.idcard dd{font-weight:600;margin-bottom:4px}
+.pick{display:grid;gap:6px}.pick label{display:flex;gap:10px;align-items:center;border:1px solid var(--line2);border-radius:var(--r);padding:8px 11px;cursor:pointer}
+.pick label:has(:checked){border-color:var(--accent);background:var(--sel);font-weight:600}
+.hist{display:block;width:100%;height:auto}.hist text{font-size:12px;fill:var(--soft)}
+.stage{display:grid;place-items:center;padding:26px 20px;background:var(--side);min-height:100%}
+.dev{background:#fff;border:1px solid var(--line2);box-shadow:0 10px 30px rgb(25 40 70/.1);display:flex;flex-direction:column;overflow:hidden}
+.dev.phone{width:min(312px,100%);height:620px;border-radius:30px;border:7px solid #1b2130}
+.dev.web{width:min(700px,100%);min-height:500px;border-radius:8px}
+.dev .url{background:var(--side);border-bottom:1px solid var(--line);padding:7px 12px;font-size:13px;color:var(--soft)}
+.dev .hd{padding:16px 20px 0;font-size:13px;color:var(--soft)}
+.dev .prog{height:4px;background:var(--line);border-radius:2px;margin:8px 20px 0}.dev .prog i{display:block;height:100%;background:var(--accent);border-radius:2px}
+.dev .bd{padding:18px 20px;display:grid;gap:13px;align-content:start;flex:1}.dev .bd h2{font-size:19px;line-height:1.3}
+.dev .ft{padding:0 20px 20px;display:grid;gap:8px}.dev .ft .btn{min-height:44px}
+.shot{border-radius:10px;overflow:hidden;background:#20283a;display:grid;place-items:center;aspect-ratio:4/3;position:relative;padding:16px}
+.shot .idcard{width:230px;grid-template-columns:52px 1fr;gap:10px;padding:10px;font-size:12px}.shot .idcard svg{width:52px}.shot .idcard dt{font-size:11px}
+.shot.blur .idcard{filter:blur(3px)}
+.shot.oval{aspect-ratio:1}.shot.oval>svg{width:62%;border-radius:50%;aspect-ratio:3/4;object-fit:cover;border:3px solid #fff}
+.web .bd{grid-template-columns:1fr 1fr;align-items:start;gap:14px 26px}.web .bd>.shot{grid-row:1/9;grid-column:2}.web .bd>:not(.shot){grid-column:1}.web .ft{display:flex;flex-direction:row-reverse}
+@media(max-width:640px){.web .bd{grid-template-columns:1fr}.web .bd>.shot{grid-row:auto;grid-column:1}.stage{padding:18px 12px}}
 </style>
 </head>
-<body>
-<main class="stage">
-  <header class="top"><b>Identity review</b><div class="who" role="group" aria-label="Working as"><button type="button" data-user="mali" data-key="u-mali">Mali, reviewer</button><button type="button" data-user="anan" data-key="u-anan">Anan, senior</button></div><p class="note">Every person, card and score is invented. It is not a blockfint or bank system.</p><a href="../index.html#ekyc">Back to portfolio</a></header>
-  <ul class="tabs" id="list" aria-label="Open cases, least time left first"></ul>
-  <div class="desk"><section class="proof" id="detail" aria-label="Evidence"></section><section class="sheet" id="decide" aria-label="Decision"></section></div>
-</main>
-<section class="brief">
-  <div><h2>What I did at blockfint</h2><p>Banking and lending clients needed to see how identity checks would fit their sign-up flow.</p><p>I turned their requirements into web and phone prototypes, and supported the integration talks.</p></div>
-  <div><h2>What I added for this demo</h2><ul><li>Approving past a failed check needs a second person.</li><li>Every decision needs a reason from a short list.</li><li>The ID number stays hidden. Opening it is recorded.</li></ul></div>
-</section>
-<script src="desk.js"></script><script src="identity.js"></script>
-<script>
-const I = Identity, $ = (id) => document.getElementById(id);
-let s = I.start(), plan = '', reason = '', seam = 50;
-const time = (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min`);
-const failed = (c) => I.checks(c).find((x) => !x.ok);
-const state = (r) => ({ open: `${time(I.info(r.id).left)} left`, second: 'Waiting for a second check', done: { approve: 'Approved', reject: 'Rejected', retake: 'New photos asked for' }[r.plan] }[r.state]);
-// Drawn people, not photos. Thanawat's selfie is deliberately a different face from his card.
-const LOOK = { 'KY-0182': { skin: '#e9b48f', hair: '#231a1a', top: '#ff6a2b', long: 1 }, 'KY-0185': { skin: '#d99f78', hair: '#1c1b22', top: '#17332d' }, 'KY-0186': { skin: '#f0c3a0', hair: '#4a2a20', top: '#e4f222', long: 1 }, 'KY-0191': { skin: '#c98d63', hair: '#15151a', top: '#8fb1ff' }, other: { skin: '#e3ae86', hair: '#3a2c26', top: '#ffb23e', wide: 1, glasses: 1 } };
-const person = ({ skin, hair, top, long, wide, glasses }) => { const w = wide ? 68 : 58; return `${long ? `<path d="M${200 - w - 26} 330V180c0-74 38-112 ${w + 26}-112s${w + 26} 38 ${w + 26} 112v150z" fill="${hair}"/>` : ''}<path d="M52 420c4-82 58-112 148-112s144 30 148 112z" fill="${top}"/><path d="M172 262h56v52c0 22-56 22-56 0z" fill="${skin}"/><path d="M172 280c18 14 38 14 56 0v12c-18 14-38 14-56 0z" opacity=".18"/><ellipse cx="${200 - w}" cy="204" rx="11" ry="18" fill="${skin}"/><ellipse cx="${200 + w}" cy="204" rx="11" ry="18" fill="${skin}"/><path d="M${200 - w} 170c0-60 ${w * 2}-60 ${w * 2} 0v40c0 46-28 80-${w} 80s-${w}-34-${w}-80z" fill="${skin}"/>
-  ${long ? `<path d="M${200 - w - 8} 196c-2-72 24-108 66-108s68 36 66 108c-14-22-24-44-28-62-24 20-66 28-88 24-6 10-12 24-16 38z" fill="${hair}"/>` : wide ? `<path d="M${200 - w - 4} 176c-10-66 30-96 72-96s82 30 72 96c-8-20-12-30-20-36-34 8-70 8-104 0-8 6-12 16-20 36z" fill="${hair}"/>` : `<path d="M${200 - w - 5} 180c-14-74 26-104 70-104 46 0 70 34 56 104-8-20-8-34-18-46-26 12-58 6-82-4-14 12-20 28-26 50z" fill="${hair}"/>`}
-  <g fill="none" stroke="#2a1d18" stroke-width="5" stroke-linecap="round"><path d="M164 178q12-8 24-2M212 176q12-6 24 2"/><path d="M200 204l-6 26h10" stroke-width="3.5" opacity=".55"/><path d="M180 252q20 ${wide ? 14 : 8} 40 0"/></g><circle cx="177" cy="200" r="5.5" fill="#2a1d18"/><circle cx="223" cy="200" r="5.5" fill="#2a1d18"/>${glasses ? '<g fill="none" stroke="#1c1b22" stroke-width="5"><rect x="152" y="182" width="42" height="36" rx="12"/><rect x="206" y="182" width="42" height="36" rx="12"/><path d="M194 196h12"/></g>' : ''}`; };
-const selfie = (c) => person(c.face < I.PASS_FACE ? LOOK.other : LOOK[c.id]);
-const card = (c, num) => `<svg class="card" viewBox="0 0 340 208" role="img" aria-label="Drawing of a sample ID card for ${c.card}"><text x="20" y="34" font-size="15" font-weight="600" fill="#0052ff">Sample ID card</text><g fill="#5f5d5a" font-size="13"><text x="20" y="66">Name</text><text x="20" y="112">Number</text><text x="20" y="158">Expires</text></g><g fill="#0c0a08" font-size="16.5" font-weight="600"><text x="20" y="86">${c.card}</text><text x="20" y="132">${num}</text><text x="20" y="178">${c.expiry}</text></g><rect x="224" y="52" width="98" height="132" rx="10" fill="#dce7ff"/><svg x="224" y="52" width="98" height="132" viewBox="48 60 304 360" preserveAspectRatio="xMidYMax slice">${person(LOOK[c.id])}</svg></svg>`;
-const SAY = { digit: 'The ID number is wrong.', face: 'Is this the same person?', expiry: 'This card is too old.', name: 'One letter is different.' };
-function evidence(c, r) {
-  const bad = failed(c), seen = r.seen.includes(s.user), num = seen ? c.idno : I.mask(c.idno);
-  const reveal = seen ? '<p class="seen">Your view was recorded.</p>' : '<button class="btn" type="button" data-act="reveal" data-key="reveal">Show full number</button>';
-  const diff = (a, b) => [...a].map((x, i) => (x === b[i] ? x : `<em>${x}</em>`)).join('').replace(' ', '&nbsp;');
-  const last = (n) => n.split(' ')[1];
-  const big = { digit: () => `<p class="num" data-fallback tabindex="-1">${num.slice(0, -1).replace(/•+/, '<i>$&</i>')}<em>${num.slice(-1)}</em></p>${reveal}`,
-    face: () => `<div class="seam" id="seam" style="--x:${seam}%"><svg viewBox="50 58 300 340" preserveAspectRatio="xMidYMax meet">${person(LOOK[c.id])}</svg><svg class="b" viewBox="50 58 300 340" preserveAspectRatio="xMidYMax meet">${selfie(c)}</svg><span>Card</span><span>Selfie</span><u aria-hidden="true"><svg style="position:static;width:26px;height:26px" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-6 6 6 6M17 7l6 6-6 6"/></svg></u><input type="range" min="0" max="100" value="${seam}" data-key="seam" aria-label="Slide between the card photo and the selfie"></div>`,
-    expiry: () => `<p class="date">${c.expiry.replace(' 2026', '')}</p><p class="say" style="font-size:22px;margin-top:16px">Expired 18 days ago. Today is 18 July 2026.</p>`,
-    name: () => `<div class="words"><div><small>Form</small><span>${diff(last(c.form), last(c.card))}</span></div><div><small>Card</small><span>${diff(last(c.card), last(c.form))}</span></div></div>` }[bad.key]();
-  return `<h1>${SAY[bad.key]}</h1><p class="say">${bad.key === 'face' ? `The match is ${c.face} of 100. It needs ${I.PASS_FACE}. Drag to compare.` : bad.key === 'name' ? `${c.name} typed one spelling. The card shows another.` : bad.key === 'expiry' ? `${c.name} sent a card that is out of date.` : bad.note}</p>
-  <div class="big">${big}</div><div class="row">${card(c, num)}<div><p>The other four checks passed.</p><ul class="oks" style="margin-top:8px">${I.checks(c).filter((k) => k.ok).map((k) => `<li>${k.label}</li>`).join('')}</ul>${bad.key === 'digit' ? '' : seen ? '<p style="margin-top:10px">You opened the full number. It was recorded.</p>' : '<button class="btn" style="margin-top:12px" type="button" data-act="reveal" data-key="reveal">Show full number</button>'}</div></div>`;
-}
-function decision(c, r) {
-  const hist = s.history.filter((h) => h.id === r.id), senior = s.user === 'anan', mine = r.maker === s.user;
-  let top;
-  if (r.state === 'open') top = `<fieldset><legend>Your decision</legend>${Object.entries({ approve: 'Approve', retake: 'Ask for new photos', reject: 'Reject' }).map(([k, t]) => `<label class="opt"><input type="radio" name="plan" value="${k}" data-key="p-${k}" ${plan === k ? 'checked' : ''}>${t}</label>`).join('')}</fieldset>
-    <label class="l" for="reason">Reason</label><select class="field" id="reason" data-key="reason" ${plan ? '' : 'disabled'}><option value="">Choose a reason</option>${(I.REASONS[plan] || []).map((t) => `<option ${t === reason ? 'selected' : ''}>${t}</option>`).join('')}</select>
-    <div class="acts"><button class="btn k" type="button" data-act="decide" data-key="decide" ${reason ? '' : 'disabled'}>${!plan ? 'Save decision' : plan === 'approve' ? 'Send for second check' : I.WORDS[plan][0].toUpperCase() + I.WORDS[plan].slice(1)}</button></div>
-    <p class="why">${plan === 'approve' ? 'One check failed, so a senior reviewer must confirm.' : plan ? 'This takes effect at once.' : 'Pick a decision, then a reason.'}</p>`;
-  else if (r.state === 'second') top = `<h3 tabindex="-1" data-fallback>Waiting for a second check</h3><p style="margin-top:10px">${I.PEOPLE[r.maker].name} wants to approve. Reason: ${r.reason}.</p><div class="acts"><button class="btn k" type="button" data-act="confirm" data-key="confirm" ${senior && !mine ? '' : 'disabled'}>Confirm approval</button><button class="btn" type="button" data-act="return" data-key="return" ${senior && !mine ? '' : 'disabled'}>Return case</button>${senior ? '' : '<button class="btn" type="button" data-user="anan" data-key="user">Work as Anan</button>'}</div><p class="why">${mine ? `You asked for this, so ${senior ? 'another senior reviewer' : 'someone else'} must confirm it.` : senior ? 'Look at the evidence yourself before you confirm.' : 'Only a senior reviewer can confirm.'}</p>`;
-  else top = `<h3 tabindex="-1" data-fallback>${state(r)}</h3><p style="margin-top:10px">Reason: ${r.reason}.</p><p class="why">This case is closed.</p>`;
-  return `${top}${hist.length ? `<h4>History</h4>${Desk.lines(hist)}` : ''}`;
-}
-function render() {
-  const r = s.rows.find((x) => x.id === s.pick), c = I.info(s.pick);
-  document.querySelectorAll('.who button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.user === s.user));
-  Desk.draw($('list'), s.rows.map((x) => `<li><button type="button" data-pick="${x.id}" data-key="${x.id}" aria-current="${x.id === s.pick}"><b>${I.info(x.id).name}</b><span>${state(x)}</span></button></li>`).join(''));
-  Desk.draw($('detail'), evidence(c, r)); Desk.draw($('decide'), decision(c, r));
-}
-document.addEventListener('click', (e) => {
-  const u = e.target.closest('[data-user]'), p = e.target.closest('[data-pick]'), a = e.target.closest('[data-act]');
-  if (u) s = I.next(s, 'user', { user: u.dataset.user });
-  if (p) { s = I.next(s, 'pick', { id: p.dataset.pick }); plan = ''; reason = ''; seam = 50; }
-  if (a) { s = I.next(s, a.dataset.act, { plan, reason }); if (a.dataset.act !== 'reveal') { plan = ''; reason = ''; } }
-  if (u || p || a) render();
-});
-document.addEventListener('input', (e) => { if (e.target.type === 'range') { seam = e.target.value; $('seam').style.setProperty('--x', seam + '%'); } });
-document.addEventListener('change', (e) => {
-  if (e.target.name === 'plan') { plan = e.target.value; reason = ''; render(); }
-  if (e.target.id === 'reason') { reason = e.target.value; render(); }
-});
-render();
-</script>
+<body class="id"><div id="app" class="app"></div><div id="toast" role="status"></div>
+<script src="console.js"></script><script src="identity.js"></script><script src="identity-pages.js"></script>
 </body>
 </html>
