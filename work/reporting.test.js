@@ -21,4 +21,6 @@ const locked = run(all, krit, ['lock']);
 assert.equal(locked.locked, true);
 assert.equal(Object.values(R.REGIONS).reduce((t, r) => t + r[0], 0), 2016);
 R.BRANCHES.filter((b) => b.reply).forEach((b) => assert.equal(b.reply[2] + b.reply[3], b.june[2] + b.june[3], b.id + ' keeps its unit count'));
+const map = require('./thailand.js');
+Object.entries(R.REGIONS).forEach(([k, [n]]) => assert.equal(map[k].length / 2, n, k + ' has one dot per branch'));
 console.log('reporting rules ok');

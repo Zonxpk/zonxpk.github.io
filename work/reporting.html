@@ -5,86 +5,97 @@
 <title>Branch reporting: a rebuilt CP ORIGIN workflow</title>
 <meta name="description" content="A working rebuild of monthly occupancy reporting for 2,000+ branches, with invented data.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&display=swap">
 <link rel="stylesheet" href="desk.css">
 <style>
-.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:16px;align-items:start}
-.big{display:flex;flex-wrap:wrap;gap:4px 32px;padding:14px 16px 0;align-items:baseline}.big b{font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1.1}.big span{color:var(--mut)}
-.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px;padding:14px 16px 18px}.map h3{font-size:14px;font-weight:500;color:var(--mut);margin-bottom:6px}
-.cells{display:grid;grid-template-columns:repeat(auto-fill,8px);gap:2px}.cells i,.cells button{width:8px;height:8px;background:#c3c9cf;border:0;padding:0;display:block}
-.cells button{background:var(--badfill);transform:scale(1.9);border-radius:1px;box-shadow:0 0 0 1px #fff;position:relative}.cells button[data-s=missing]{background:var(--warnfill)}.cells button[data-s=approve],.cells button[data-s=branch]{background:#fff;box-shadow:0 0 0 1.5px var(--ink)}.cells button[data-s=clear]{background:var(--ink);transform:none;box-shadow:none}.cells button[aria-current=true]{outline:2px solid var(--ink);outline-offset:2px}
-.key{display:flex;flex-wrap:wrap;gap:4px 18px;padding:0 16px 14px;font-size:14px;color:var(--mut)}.key i{display:inline-block;width:11px;height:11px;margin-right:6px;background:#c3c9cf}
-.rows button{grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) 124px}.rows .tag{justify-self:end}.rows b{font-weight:600;display:block}
-.left{display:grid;gap:16px}.rep td,.rep th{padding-left:16px!important}.rep td:last-child,.rep th:last-child{padding-right:16px}.rep{overflow-x:auto}
-@media(max-width:1000px){.desk{grid-template-columns:minmax(0,1fr)}.left{display:contents}.left>:last-child{order:1}}
-@media(max-width:760px){.map{grid-template-columns:1fr 1fr;gap:12px 16px}.cells{grid-template-columns:repeat(auto-fill,5px);gap:1.5px}.cells i,.cells button{width:5px;height:5px}.rows button{grid-template-columns:minmax(0,1fr) auto}.rows button>span:nth-child(2){grid-row:2;grid-column:1/-1}.rep td,.rep th{padding:8px 6px!important;font-size:14px}.rep td:first-child,.rep th:first-child{padding-left:14px!important}.rep .opt{display:none}}
+body{--stage:#17332d;--on:#fff;--well:#0f2520}
+.desk{flex:1;display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,1.12fr) minmax(360px,400px);gap:24px;align-items:center;margin-top:12px}
+h1 b{display:block;font-weight:600;font-size:clamp(150px,17vw,290px);line-height:.76;letter-spacing:-.07em;color:#e4f222;margin:0 0 22px -.04em;transition:color .3s}
+.say{font-size:19px;margin-top:14px;max-width:30ch;color:#cfdcd8}
+.pick{margin-top:26px}.pick button{width:100%;display:flex;justify-content:space-between;gap:12px;align-items:center;background:none;border:0;border-radius:10px;padding:0 12px;margin-left:-12px;min-height:44px;color:#fff;text-align:left;font-size:17px;font-weight:500}.pick button:not([aria-current=true]):hover{background:#20463e}.pick [aria-current=true]{background:#fff;color:var(--ink)}.pick small{font-size:15px;font-weight:400;opacity:.85}
+.map{height:min(86svh,880px);position:relative;overflow:hidden;--m:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);-webkit-mask:var(--m);-webkit-mask-composite:source-in;mask:var(--m);mask-composite:intersect}
+.map svg{width:100%;height:100%;display:block;overflow:visible}
+.cam,.mk{transition:transform 1s cubic-bezier(.3,.7,.2,1)}
+.dot{pointer-events:none;fill:none;stroke-linecap:round;stroke-width:6;stroke:#4f8073}.lit{stroke:#e4f222;clip-path:inset(0 0 100% 0);transition:clip-path 2.2s cubic-bezier(.4,0,.3,1)}.locked .lit{clip-path:inset(-10px)}
+.mk circle{fill:#ff6a2b;stroke:#17332d;stroke-width:3}.mk[data-s=missing] circle{fill:#17332d;stroke:#ff6a2b;stroke-width:5}.mk[data-s=wait] circle{fill:#fff}.mk[data-s=clear] circle{fill:#e4f222}
+.mk text{fill:#fff;font-size:19px;font-weight:600;paint-order:stroke;stroke:#17332d;stroke-width:6px;stroke-linejoin:round;opacity:0}.mk .ring{fill:none!important;stroke:#fff!important;stroke-width:2.5!important;opacity:0}.mk.on text,.mk.on .ring{opacity:1}.spot{cursor:pointer}
+.whole{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);background:#0f2520;color:#fff;border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:500;white-space:nowrap}.whole[hidden]{display:none}
+.rep{padding:88px clamp(16px,2.8vw,44px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 5vw;align-items:start}.rep h2{font-size:clamp(26px,2.6vw,38px)}.rep .occ{font-size:clamp(64px,8vw,128px);font-weight:600;letter-spacing:-.06em;line-height:1}.rep table{font-size:18px}.bar{display:block;height:10px;border-radius:5px;background:#e4ebe8;min-width:90px}.bar i{display:block;height:100%;border-radius:5px;background:#17332d;transition:width .5s}
+@media(max-width:1180px){.desk{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}.sheet{grid-column:1/-1}.map{height:640px}}
+@media(max-width:1000px){.rep{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:360px){.rep th:last-child,.rep td:last-child{display:none}}
+@media(max-width:760px){.desk{grid-template-columns:minmax(0,1fr);gap:18px}h1{display:flex;align-items:end;gap:14px;font-size:34px}h1 b{font-size:132px;margin:0}.say{margin-top:10px;max-width:none}.map{height:118vw;order:0}.pick{margin-top:0}.rep{grid-template-columns:minmax(0,1fr);padding-top:56px}.rep .opt{display:none}.rep table{font-size:16px}.rep .n{white-space:nowrap}.mk text{font-size:27px}}
 </style>
 </head>
 <body>
-<header class="top"><b>Branch reporting</b><span class="as"><label for="user">Working as</label><select id="user"><option value="nida">Nida, HQ analyst</option><option value="krit">Krit, approver</option></select></span><a href="../index.html#mall">Back to portfolio</a></header>
-<p class="note">Rebuilt for this portfolio with invented branches, people and figures. It is not CP ORIGIN’s real system.</p>
-<main class="page">
-  <div class="head"><div><h1>July 2026 occupancy report</h1><p id="line" role="status"></p></div><div id="lock"></div></div>
+<main class="stage" id="stage">
+  <header class="top"><b>Branch reporting</b><div class="who" role="group" aria-label="Working as"><button type="button" data-user="nida" data-key="u-nida">Nida, analyst</button><button type="button" data-user="krit" data-key="u-krit">Krit, approver</button></div><p class="note">Rebuilt with invented branches, people and figures. It is not CP ORIGIN’s real system.</p><a href="../index.html#mall">Back to portfolio</a></header>
   <div class="desk">
-    <div class="left">
-      <section class="panel" aria-label="All branches"><div class="big" id="big"></div><div class="map" id="map"></div>
-        <p class="key"><span><i></i>Passed every rule</span><span><i style="background:var(--badfill)"></i>Failed a rule</span><span><i style="background:var(--warnfill)"></i>Not sent</span><span><i style="background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)"></i>Waiting on someone</span><span><i style="background:var(--ink)"></i>Fixed</span></p></section>
-      <section class="panel"><h2>Needs a person</h2><ul class="rows" id="list"></ul></section>
-      <section class="panel"><h2>Report so far</h2><div class="rep" id="report"></div></section>
-    </div>
-    <section class="panel stick" id="detail" aria-label="Selected branch"></section>
+    <div><h1 id="line" role="status"></h1><p class="say" id="say"></p><ul class="pick" id="list"></ul><div id="lock"></div></div>
+    <div class="map"><svg viewBox="-20 -60 549 1048" role="img" aria-label="Map of Thailand made of 2,016 dots, one for each branch"><g class="cam" id="cam"></g></svg><button class="whole" type="button" data-whole hidden>Show the whole country</button></div>
+    <section class="sheet" id="detail" aria-label="Selected branch"></section>
   </div>
 </main>
+<section class="rep"><div><h2>The report so far</h2><p class="occ" id="occ"></p><p class="sub">of leasable space is occupied. Only branches that passed are counted.</p></div><div id="report"></div></section>
 <section class="brief">
   <div><h2>What I built at CP ORIGIN</h2><p>Headquarters needed one occupancy report from 2,000+ branches. Teams copied figures between spreadsheets by hand.</p><p>I automated the branch templates, tracked who had sent theirs, checked records against common rules and combined them into one report.</p></div>
-  <div><h2>What I added for this demo</h2><ul><li>Two people. Whoever changes a figure cannot approve it.</li><li>A history that only grows. A refused change stays on record.</li><li>A lock. The approver can close July only when nothing is open.</li></ul></div>
+  <div><h2>What I added for this demo</h2><ul><li>The map. Branch positions are invented.</li><li>Two people. Whoever changes a figure cannot approve it.</li><li>A history that only grows, and a lock for the finished month.</li></ul></div>
 </section>
-<script src="desk.js"></script><script src="reporting.js"></script>
+<script src="desk.js"></script><script src="thailand.js"></script><script src="reporting.js"></script>
 <script>
 const R = Reporting, $ = (id) => document.getElementById(id), num = (n) => n.toLocaleString('en');
-let s = R.start();
-const label = (r) => ({ open: R.info(r.id).sent ? ['Failed a rule', 'bad'] : ['Not sent', 'warn'], approve: ['Needs approval', ''], branch: ['With the branch', ''], clear: ['Fixed', ''] }[r.state]);
-// 2,016 squares, one per branch. They are drawn once; only the six exceptions change.
-$('map').innerHTML = Object.entries(R.REGIONS).map(([name, [n]]) => {
-  const spots = Object.fromEntries(R.BRANCHES.filter((b) => b.region === name).map((b) => [b.spot, b.id]));
-  return `<div><h3>${name}, ${n}</h3><div class="cells">${Array.from({ length: n }, (_, i) => (spots[i] ? `<button type="button" tabindex="-1" data-pick="${spots[i]}" aria-label="${spots[i]}"></button>` : '<i></i>')).join('')}</div></div>`;
-}).join('');
+let s = R.start(), zoom = false;
+const row = (id) => s.rows.find((r) => r.id === id);
+const label = (r) => ({ open: R.info(r.id).sent ? 'Failed a rule' : 'Not sent', approve: 'Needs approval', branch: 'With the branch', clear: 'Fixed' }[r.state]);
+const at = (b) => [BranchMap[b.region][b.spot * 2], BranchMap[b.region][b.spot * 2 + 1]];
+// Every branch is one dot. A zero-length line with round ends draws a circle, so 2,010 dots stay one shape.
+const taken = new Set(R.BRANCHES.map((b) => at(b).join()));
+const dots = Object.values(BranchMap).map((p) => { let d = ''; for (let i = 0; i < p.length; i += 2) if (!taken.has(p[i] + ',' + p[i + 1])) d += `M${p[i]} ${p[i + 1]}h0`; return d; }).join('');
+$('cam').innerHTML = `<path class="dot" d="${dots}"/><path class="dot lit" d="${dots}"/>` + R.BRANCHES.map((b) => { const [x, y] = at(b), left = x > 330; return `<g transform="translate(${x} ${y})"><g class="mk spot" data-pick="${b.id}"><circle r="22" style="opacity:0"/><circle r="9"/><circle class="ring" r="17"/><text x="${left ? -26 : 26}" y="7" text-anchor="${left ? 'end' : 'start'}">${b.name}</text></g></g>`; }).join('');
+function camera() {
+  const [x, y] = at(R.info(s.pick)), k = zoom ? 2.1 : 1;
+  $('cam').style.transform = zoom ? `translate(${254 - x * k}px,${464 - y * k}px) scale(${k})` : 'none';
+  document.querySelectorAll('.mk').forEach((m) => { m.style.transform = `scale(${1 / Math.sqrt(k)})`; });
+  document.querySelector('.whole').hidden = !zoom;
+}
 function detail(r) {
-  const b = R.info(r.id), hist = s.history.filter((h) => h.id === r.id), krit = s.user === 'krit';
+  const b = R.info(r.id), hist = s.history.filter((h) => h.id === r.id), krit = s.user === 'krit', mine = r.maker === s.user;
   const btn = (act, text, k, off) => `<button class="btn ${k ? 'k' : ''}" type="button" data-act="${act}" data-key="${act}" ${off ? 'disabled' : ''}>${text}</button>`;
   let acts = '', why = '';
   if (s.locked) why = 'July is locked. Figures can no longer change.';
-  else if (r.state === 'open') { acts = (b.fix !== undefined ? btn('fix', `Change to ${num(b.fix)}`, 1) : '') + btn('ask', b.sent ? 'Send back to branch' : 'Send reminder', b.fix === undefined); if (b.fix !== undefined) why = 'A change needs approval from a second person.'; }
-  else if (r.state === 'approve') { acts = btn('approve', 'Approve change', 1, !krit || r.maker === s.user) + btn('refuse', 'Refuse', 0, !krit || r.maker === s.user); why = r.maker === s.user ? 'You made this change, so someone else must approve it.' : krit ? `${R.PEOPLE[r.maker].name} made this change.` : 'Only the approver can approve this.'; }
-  if (r.state === 'approve' && !s.locked) acts += `<button class="btn" type="button" data-user="${krit ? 'nida' : 'krit'}" data-key="user">Work as ${krit ? 'Nida' : 'Krit'}</button>`;
-  if (!s.locked && r.state === 'branch') { acts = btn('reply', 'Play the branch’s reply', 1); why = 'In real use you would wait. Here you can skip ahead.'; }
-  else if (!s.locked && r.state === 'clear') why = 'Nothing left to do. This branch is counted in the report.';
-  const [text, tone] = label(r);
-  return `<div class="body"><span class="tag ${tone}">${text}</span><h3 style="margin-top:10px" tabindex="-1" data-fallback>${b.name}</h3><p class="sub">${b.id}, ${b.region}</p>
+  else if (r.state === 'open') { acts = (b.fix !== undefined ? btn('fix', `Change to ${num(b.fix)}`, 1) : '') + btn('ask', b.sent ? 'Send back to branch' : 'Send reminder', b.fix === undefined); if (b.fix !== undefined) why = 'A second person must approve a change.'; }
+  else if (r.state === 'approve') { acts = btn('approve', 'Approve change', 1, !krit || mine) + btn('refuse', 'Refuse', 0, !krit || mine) + `<button class="btn" type="button" data-user="${krit ? 'nida' : 'krit'}" data-key="user">Work as ${krit ? 'Nida' : 'Krit'}</button>`; why = mine ? 'You made this change, so someone else must approve it.' : krit ? `${R.PEOPLE[r.maker].name} made this change.` : 'Only the approver can approve this.'; }
+  else if (r.state === 'branch') { acts = btn('reply', 'Play the branch’s reply', 1); why = 'In real use you would wait. Here you can skip ahead.'; }
+  else why = 'Nothing left to do. The report counts this branch.';
+  return `<p class="sub">${b.id}, ${b.region}. ${label(r)}.</p><h3 style="margin-top:4px" tabindex="-1" data-fallback>${b.name}</h3>
     <h4>${b.problem}</h4><p>${b.hint}</p>
     <table style="margin-top:12px"><thead><tr><th scope="col">Figure</th><th class="n" scope="col">June</th><th class="n" scope="col">July</th></tr></thead><tbody>${R.FIELDS.map((f, i) => `<tr class="${r.state === 'open' && i === b.bad ? 'hit' : ''}"><th scope="row">${f}</th><td class="n">${num(b.june[i])}</td><td class="n">${r.data ? (b.sent && r.data[i] !== b.sent[i] ? `<s>${num(b.sent[i])}</s> <b>${num(r.data[i])}</b>` : num(r.data[i])) : 'Not sent'}</td></tr>`).join('')}</tbody></table>
     ${acts ? `<div class="acts">${acts}</div>` : ''}<p class="why">${why}</p>
-    <h4>History</h4>${hist.length ? Desk.lines(hist) : '<p class="sub">No one has touched this branch yet.</p>'}</div>`;
+    ${hist.length ? `<h4>History</h4>${Desk.lines(hist)}` : ''}`;
 }
 function render() {
   const left = R.left(s), rep = R.report(s), sum = (k) => rep.reduce((t, r) => t + r[k], 0), krit = s.user === 'krit';
-  $('line').textContent = s.locked ? 'Locked by Krit. This is the final version.' : left ? `Only ${left} of 2,016 branches ${left === 1 ? 'needs' : 'need'} a person. The rest passed.` : 'Every branch is in. The approver can lock the report.';
-  Desk.draw($('lock'), `<button class="btn k" type="button" data-act="lock" data-key="lock" ${left || !krit || s.locked ? 'disabled' : ''}>${s.locked ? 'July is locked' : 'Lock July report'}</button><p class="why">${s.locked ? '' : left ? `${left} still open` : krit ? 'Ready to lock' : '<button class="btn" type="button" data-user="krit" data-key="locker">Work as Krit</button>'}</p>`);
-  $('big').innerHTML = `<div><b>${(sum('occupied') / sum('leasable') * 100).toFixed(2)}%</b> <span>occupied</span></div><div><b>${num(sum('counted'))}</b> <span>of 2,016 branches counted</span></div>`;
-  s.rows.forEach((r) => { const c = $('map').querySelector(`[data-pick="${r.id}"]`); c.dataset.s = r.state === 'open' && !R.info(r.id).sent ? 'missing' : r.state; c.setAttribute('aria-current', r.id === s.pick); });
-  Desk.draw($('list'), s.rows.map((r) => { const b = R.info(r.id), [t, tone] = label(r); return `<li><button type="button" data-pick="${r.id}" data-key="${r.id}" aria-current="${r.id === s.pick}"><span><b>${b.name}</b><small>${b.id}</small></span><span>${b.problem}</span><span class="tag ${tone}">${t}</span></button></li>`; }).join(''));
-  $('report').innerHTML = `<table><thead><tr><th scope="col">Region</th><th class="n" scope="col">Counted</th><th class="n opt" scope="col">Leasable sqm</th><th class="n" scope="col">Occupied sqm</th><th class="n" scope="col">Occupied</th></tr></thead><tbody>${rep.map((r) => `<tr><td>${r.name}</td><td class="n">${r.counted} of ${r.branches}</td><td class="n opt">${num(r.leasable)}</td><td class="n">${num(r.occupied)}</td><td class="n">${(r.occupied / r.leasable * 100).toFixed(2)}%</td></tr>`).join('')}</tbody></table>`;
-  Desk.draw($('detail'), detail(s.rows.find((r) => r.id === s.pick)));
+  $('line').innerHTML = s.locked ? 'July is locked.' : left ? `<b>${left}</b> <span>${left === 1 ? 'branch needs' : 'branches need'} a person.</span>` : 'Every branch is in.';
+  $('say').textContent = s.locked ? 'All 2,016 branches are in the final report.' : `${num(sum('counted'))} of 2,016 July reports passed every rule.`;
+  $('stage').classList.toggle('locked', s.locked);
+  document.querySelectorAll('.who button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.user === s.user));
+  Desk.draw($('lock'), s.locked || left ? '' : `<div class="acts">${krit ? '<button class="btn" type="button" data-act="lock" data-key="lock">Lock the July report</button>' : '<button class="btn" type="button" data-user="krit" data-key="locker">Work as Krit to lock July</button>'}</div>`);
+  Desk.draw($('list'), s.rows.map((r) => `<li><button type="button" data-pick="${r.id}" data-key="${r.id}" aria-current="${r.id === s.pick}">${R.info(r.id).name}<small>${label(r)}</small></button></li>`).join(''));
+  document.querySelectorAll('.mk').forEach((m) => { const r = row(m.dataset.pick); m.dataset.s = r.state === 'open' ? (R.info(r.id).sent ? 'bad' : 'missing') : r.state === 'clear' ? 'clear' : 'wait'; m.classList.toggle('on', r.id === s.pick && !s.locked); });
+  $('occ').textContent = (sum('occupied') / sum('leasable') * 100).toFixed(2) + '%';
+  $('report').innerHTML = `<table><thead><tr><th scope="col">Region</th><th class="n" scope="col">Counted</th><th class="n opt" scope="col">Occupied sqm</th><th class="n opt" scope="col">Leasable sqm</th><th class="n" scope="col">Occupied</th><th><span class="sr">Chart</span></th></tr></thead><tbody>${rep.map((r) => { const p = r.occupied / r.leasable * 100; return `<tr><td>${r.name}</td><td class="n">${r.counted} of ${r.branches}</td><td class="n opt">${num(r.occupied)}</td><td class="n opt">${num(r.leasable)}</td><td class="n">${p.toFixed(2)}%</td><td style="padding-left:18px"><span class="bar"><i style="width:${p}%"></i></span></td></tr>`; }).join('')}</tbody></table>`;
+  Desk.draw($('detail'), detail(row(s.pick))); camera();
 }
 document.addEventListener('click', (e) => {
-  const u = e.target.closest('[data-user]'), p = e.target.closest('[data-pick]'), a = e.target.closest('[data-act]');
-  if (p) { s = R.next(s, 'pick', { id: p.dataset.pick }); render(); if (innerWidth <= 1000) $('detail').scrollIntoView({ block: 'start' }); }
-  if (u) as(u.dataset.user);
-  if (a) { s = R.next(s, a.dataset.act); render(); }
+  const q = (k) => e.target.closest(`[data-${k}]`), u = q('user'), p = q('pick'), a = q('act');
+  if (u) s = R.next(s, 'user', { user: u.dataset.user });
+  if (p) { s = R.next(s, 'pick', { id: p.dataset.pick }); zoom = !s.locked; }
+  if (a) { s = R.next(s, a.dataset.act); if (a.dataset.act === 'lock') zoom = false; }
+  if (q('whole')) zoom = false;
+  if (u || p || a || q('whole')) render();
+  if (p && innerWidth <= 760) document.querySelector(p.closest('svg') ? '#detail' : '.map').scrollIntoView({ block: 'start' });
 });
-const as = (user) => { s = R.next(s, 'user', { user }); $('user').value = user; render(); };
-$('user').addEventListener('change', (e) => as(e.target.value));
-as('nida');
+render();
 </script>
 </body>
 </html>

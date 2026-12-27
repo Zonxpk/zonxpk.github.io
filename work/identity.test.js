@@ -15,4 +15,6 @@ assert.equal(row(run(I.start(), ['decide', { id, plan: 'reject', reason: 'Differ
 const seen = run(I.start(), ['reveal', { id }], ['reveal', { id }]);
 assert.equal(seen.history.length, 1, 'opening the full number is recorded once per person');
 assert.equal(I.mask('1-4490-22308-31-6'), '1-4490-•••••-31-6');
+I.CASES.forEach((c) => assert.equal(I.checkDigit(c.idno) === Number(c.idno.slice(-1)), c.digit, c.id + ' check digit'));
+I.CASES.forEach((c) => assert.equal(c.idno[0], '0', 'never a real citizen number'));
 console.log('identity rules ok');

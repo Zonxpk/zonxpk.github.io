@@ -5,64 +5,79 @@
 <title>Lead follow-up: a rebuilt CP ORIGIN workflow</title>
 <meta name="description" content="A working rebuild of lead follow-up between a chat and a manager's board, with invented data.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&display=swap">
 <link rel="stylesheet" href="desk.css">
 <style>
-.desk{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:16px;align-items:start}
-.lead{display:grid;grid-template-columns:minmax(0,1.5fr) 190px 150px 124px;gap:6px 18px;align-items:center;padding:12px 16px;border-bottom:1px solid #e3e6e9}.lead:last-child{border-bottom:0}.lead b{display:block;font-weight:600}.lead .tag{justify-self:end}
-.lead[data-on=true]{background:#e4e9ee;box-shadow:inset 4px 0 var(--ink)}.lead .who{background:none;border:0;padding:0;text-align:left;min-height:44px}.lead .who:hover b{text-decoration:underline}
-.bar{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-bottom:5px}.bar i{height:12px;background:#dde1e5}.bar i.on{background:#7a848e}.bar.remind i.on{background:var(--warnfill)}.bar.late i.on{background:var(--badfill)}
-.log{padding:4px 16px 12px}.none{padding:12px 16px}
-.phone{overflow:hidden}.phone h2{display:flex;justify-content:space-between;align-items:center;gap:10px}.phone select{min-height:36px;border:1px solid #8a939c;border-radius:4px;background:#fff;padding:0 6px}
-.chat{background:#dfe4e8;padding:14px;height:520px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}.chat p{max-width:84%;padding:9px 12px;border-radius:4px 14px 14px;background:#fff}.chat .me{align-self:end;background:#c9efb8;border-radius:14px 4px 14px 14px}.chat .d{align-self:center;background:none;font-size:13.5px;color:var(--mut);padding:0}
-.chat .b{display:flex;gap:8px;flex-wrap:wrap;margin-top:-2px}
-@media(max-width:1100px){.lead{grid-template-columns:minmax(0,1fr) 124px}.lead .bars{grid-column:1/-1;grid-row:2}.lead label{grid-column:1/-1}.lead .tag{grid-column:2;grid-row:1}}
-@media(max-width:860px){.desk{grid-template-columns:minmax(0,1fr)}.side{display:contents}.side>:last-child{order:1}.chat{height:auto;max-height:440px}.phone select{min-height:44px}}
+body{--stage:#ff8a3d;--on:#0c0a08;--well:#f07420}
+.desk{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:32px;margin-top:26px;align-items:center}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 28px}.head h1{font-size:clamp(60px,8.6vw,140px);letter-spacing:-.06em;line-height:.86}.head p{font-size:21px;margin-top:16px;max-width:34ch;min-height:2.9em}.head .btn{min-height:56px;font-size:18px;padding:0 24px}
+.track{--tok:27%;--wall:calc(var(--tok) + 14px);--st:calc((100% - var(--tok) - var(--wall) - 8px)/4);position:relative;margin-top:22px;padding:44px 0 14px}
+.wall{position:absolute;right:0;top:0;bottom:0;width:var(--wall);background:var(--ink);color:#fff;border-radius:22px;padding:13px 18px;font-weight:600}
+.scale{position:absolute;left:0;right:0;top:13px;font-size:15px}.scale span{position:absolute;left:calc(var(--st)*var(--d))}
+.lane{position:relative;height:96px;margin-top:8px}.lane::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#0c0a0833}
+.trail{position:absolute;left:0;top:calc(50% - 5px);height:10px;border-radius:5px;background:var(--ink);width:calc(var(--st)*var(--q) + 20px);transition:width .7s cubic-bezier(.3,.8,.25,1)}
+.lane[data-s=late] .trail{width:calc(100% - var(--tok))}
+.tok{position:absolute;top:4px;width:var(--tok);height:88px;left:calc(var(--st)*var(--q));transition:left .7s cubic-bezier(.3,.8,.25,1),background .4s;background:#fff;border-radius:16px;padding:9px 12px 0 14px;overflow:hidden}
+.tok b{display:block;font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.2}.tok p{font-size:15px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.tok[data-s=late]{left:calc(100% - var(--tok) - 7px);background:#ff5a1f;color:#0c0a08}.tok[data-s=late] p{color:#0c0a08}.tok[data-s=booked]{background:#17332d;color:#fff}.tok[data-s=booked] p{color:#cfdcd8}
+.tok select{appearance:none;border:0;background:none;font-weight:600;font-size:15px;padding:0 18px 0 0;margin-left:-1px;height:30px;cursor:pointer;background:linear-gradient(currentColor,currentColor) right 4px center/8px 2px no-repeat}.tok select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%230c0a08' stroke-width='1.8'/%3E%3C/svg%3E") right center/10px no-repeat}.tok select[data-none]{color:#b3260a}.tok select:disabled{display:none}
+.phone{border:9px solid var(--ink);border-radius:44px;background:#fff;overflow:hidden;color:var(--ink);--focus:#0052ff}
+.phone h2{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:16px 18px 12px;font-size:17px;letter-spacing:0}.phone h2 select{border:0;border-radius:10px;background:#efedeb;min-height:40px;padding:0 8px;font-weight:600}
+.chat{background:#8fabcb;padding:16px 14px;height:min(58svh,540px);overflow-y:auto;display:flex;flex-direction:column;gap:9px}.chat>p{max-width:86%;padding:10px 14px;border-radius:5px 18px 18px;background:#fff;animation:in .35s}.chat .me{align-self:end;background:#8de055;border-radius:18px 5px 18px 18px}.chat .d{align-self:center;background:#0c0a0899;color:#fff;font-size:14px;border-radius:99px;padding:3px 12px}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.chat .b{display:flex;gap:8px;flex-wrap:wrap}.chat .btn{min-height:44px;padding:0 14px;border-color:#fff}
+.past{padding:88px clamp(16px,2.8vw,44px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 5vw}.past h2{font-size:clamp(26px,2.6vw,38px)}.past .log li{font-size:18px;padding:11px 0}
+@media(max-width:1100px){.desk{grid-template-columns:minmax(0,1fr) 310px;gap:20px}.track{--tok:31%}}
+@media(max-width:860px){.desk{grid-template-columns:minmax(0,1fr)}.track{--tok:46%;--wall:40px}.wall{padding:14px 0;writing-mode:vertical-rl;display:flex;align-items:center}.tok[data-s=late]{left:calc(100% - var(--tok))}.head p{font-size:18px;min-height:0;margin-top:10px}.head .btn{width:100%}.scale span:not(:first-child){display:none}.wall{padding:13px 12px}.phone{max-width:400px;width:100%;margin:auto}.chat{height:380px}.phone h2 select,.tok select{min-height:36px}.tok select{height:36px;margin-top:-2px}.past{grid-template-columns:minmax(0,1fr);padding-top:56px}}
 </style>
 </head>
 <body>
-<header class="top"><b>Lead follow-up</b><a href="../index.html#line">Back to portfolio</a></header>
-<p class="note">Rebuilt for this portfolio with invented people and shops. It is not CP ORIGIN’s real system, and it does not send LINE messages.</p>
-<main class="page">
-  <div class="head"><div><h1 id="day"></h1><p id="line" role="status"></p></div><button class="btn k" type="button" data-act="day" data-key="day">Go to the next day</button></div>
+<main class="stage">
+  <header class="top"><b>Lead follow-up</b><p class="note">People and shops are invented. It is not CP ORIGIN’s real system, and it does not send LINE messages.</p><a href="../index.html#line">Back to portfolio</a></header>
   <div class="desk">
-    <div class="side" style="display:grid;gap:16px" id="side"><section class="panel"><h2>Manager’s board</h2><div id="board"></div></section>
-      <section class="panel"><h2>What happened</h2><div id="log"></div></section></div>
-    <section class="panel phone stick"><h2><label for="me">Chat on the phone of</label><select id="me"></select></h2><div class="chat" id="chat" tabindex="0" aria-label="Chat messages"></div></section>
+    <div>
+      <div class="head"><div><h1 id="day"></h1><p id="line" role="status"></p></div><button class="btn k" type="button" data-act="day" data-key="day">Go to the next day</button></div>
+      <div class="track" id="board" role="group" aria-label="Customers by quiet days"><div class="wall">Manager is told</div><div class="scale" aria-hidden="true"><span style="--d:0">Contact today</span><span style="--d:2">2 quiet days</span></div></div>
+    </div>
+    <section class="phone" aria-label="Chat"><h2><label for="me">Chat with the bot</label><select id="me" aria-label="Whose phone"></select></h2><div class="chat" id="chat" tabindex="0" aria-label="Chat messages"></div></section>
   </div>
 </main>
+<section class="past"><h2>What happened</h2><div id="log"></div></section>
 <section class="brief">
   <div><h2>What I built at CP ORIGIN</h2><p>Field and sales teams worked from chat, so overdue follow-ups were hard to see.</p><p>I added named owners, status tracking and bot reminders, and connected the workflows to LINE for 200+ active users.</p></div>
-  <div><h2>What I added for this demo</h2><ul><li>Both screens side by side. One change updates the other.</li><li>A day button, so you can see a deadline pass.</li><li>Fixed limits: a reminder after 3 quiet days, the manager after 5.</li></ul></div>
+  <div><h2>What I added for this demo</h2><ul><li>The track, with the chat beside it. One change moves both.</li><li>A day button, so you can see a deadline pass.</li><li>Fixed limits: a reminder after 3 quiet days, the manager after 5.</li></ul></div>
 </section>
 <script src="desk.js"></script><script src="leads.js"></script>
 <script>
 const L = Leads, $ = (id) => document.getElementById(id);
-let s = L.start(), me = 'Beam';
-const TAG = { ok: ['On time', ''], remind: ['Owner reminded', 'warn'], late: ['Too late', 'bad'], free: ['No owner', 'warn'], booked: ['Viewing booked', ''] };
-if (innerWidth <= 860) $('side').style.display = '';
+let s = L.start(), me = 'Beam', shown = -1;
+// The lanes are made once so each customer can slide; a redraw would make them jump.
+$('board').insertAdjacentHTML('beforeend', s.leads.map((l) => `<div class="lane" data-lane="${l.id}"><i class="trail"></i><div class="tok"><b></b><p>${l.want}</p><select data-owner="${l.id}" aria-label="Owner of ${l.name}"></select></div></div>`).join(''));
 function render() {
-  const late = s.leads.filter((l) => L.status(l) === 'late').length, free = s.leads.filter((l) => L.status(l) === 'free').length;
-  $('day').textContent = `${L.day(s.day)}, 4 open enquiries`.replace('4', s.leads.filter((l) => !l.booked).length);
-  $('line').textContent = late ? `${late} waited 5 days or more. Give ${late === 1 ? 'it' : 'them'} to someone who can call today.` : free ? `Nobody is late. ${free} still ${free === 1 ? 'has' : 'have'} no owner.` : 'Nobody is late, and every enquiry has an owner.';
-  Desk.draw($('board'), s.leads.map((l) => { const st = L.status(l); return `<div class="lead" data-on="${l.owner === me && !l.booked}"><button class="who" type="button" data-see="${l.id}" data-key="see-${l.id}" ${l.owner ? '' : 'disabled'}><b>${l.name}</b><span class="sub">${l.want}</span></button><div class="bars">${l.booked ? '<span class="sub">Closed</span>' : `<div class="bar ${st}" aria-hidden="true">${[1, 2, 3, 4, 5].map((n) => `<i class="${n <= l.quiet ? 'on' : ''}"></i>`).join('')}</div><span class="sub">${`${l.quiet} quiet ${l.quiet === 1 ? 'day' : 'days'}`}</span>`}</div><label><span class="sr">Owner of ${l.name}</span><select class="field" data-owner="${l.id}" data-key="own-${l.id}" ${l.booked ? 'disabled' : ''}>${l.owner ? '' : '<option value="">Give to</option>'}${L.OWNERS.map((o) => `<option ${o === l.owner ? 'selected' : ''}>${o}</option>`).join('')}</select></label><span class="tag ${TAG[st][1]}">${TAG[st][0]}</span></div>`; }).join(''));
-  $('log').innerHTML = s.history.length ? Desk.lines([...s.history].reverse()) : '<p class="none sub">Nothing yet. Go to the next day, or answer the chat.</p>';
-  $('me').innerHTML = L.OWNERS.map((o) => `<option ${o === me ? 'selected' : ''}>${o}</option>`).join('');
-  const mine = s.chat.filter((m) => m.to === me); let d = '';
-  const last = {}; mine.forEach((m, i) => { if (m.kind === 'bot') last[m.lead] = i; });
+  const is = (k) => s.leads.filter((l) => L.status(l) === k), late = is('late'), free = is('free'), soon = s.leads.filter((l) => !l.booked && l.quiet === 4);
+  $('day').textContent = L.day(s.day) + '.';
+  $('line').textContent = late.length ? `${late.map((l) => l.name).join(' and ')} waited too long. Pick a new owner who can call today.` : soon.length ? `${soon.map((l) => l.name).join(' and ')} will wait 5 days tomorrow. Then the manager is told.` : free.length ? `Nobody is late, but ${free[0].name} has no owner.` : 'Nobody is late.';
+  s.leads.forEach((l) => {
+    const lane = document.querySelector(`[data-lane="${l.id}"]`), tok = lane.querySelector('.tok'), pick = lane.querySelector('select');
+    lane.style.setProperty('--q', Math.min(l.quiet, 5)); tok.dataset.s = lane.dataset.s = L.status(l);
+    tok.querySelector('b').textContent = l.name; tok.querySelector('p').textContent = l.booked ? 'Viewing booked' : l.want;
+    pick.innerHTML = (l.owner ? '' : '<option value="">No owner</option>') + L.OWNERS.map((o) => `<option ${o === l.owner ? 'selected' : ''}>${o}</option>`).join('');
+    pick.toggleAttribute('data-none', !l.owner); pick.disabled = l.booked;
+    lane.setAttribute('role', 'group'); lane.setAttribute('aria-label', `${l.name}, ${l.booked ? 'viewing booked' : `${l.quiet} quiet days`}`);
+  });
+  $('log').innerHTML = s.history.length ? Desk.lines([...s.history].reverse()) : '<p style="font-size:18px">Nothing yet. Go to the next day, or answer the chat.</p>';
+  $('me').innerHTML = L.OWNERS.map((o) => `<option value="${o}" ${o === me ? 'selected' : ''}>${o}’s phone</option>`).join('');
+  const mine = s.chat.filter((m) => m.to === me), last = {}; let d = '';
+  mine.forEach((m, i) => { last[m.lead] = i; });
   Desk.draw($('chat'), mine.map((m, i) => { const l = s.leads.find((x) => x.id === m.lead), head = m.day !== d ? `<p class="d">${d = m.day}</p>` : '';
-    const ask = last[m.lead] === i && l.owner === me && !l.booked && !mine.slice(i).some((x) => x.kind === 'me' && x.lead === m.lead);
-    return `${head}<p class="${m.kind}">${m.text}</p>${ask ? `<div class="b"><button class="btn" type="button" data-act="call" data-id="${l.id}" data-key="call-${l.id}">I called</button><button class="btn" type="button" data-act="book" data-id="${l.id}" data-key="book-${l.id}">Viewing booked</button></div>` : ''}`; }).join('') || `<p class="d">No messages for ${me} yet.</p>`);
+    const ask = last[m.lead] === i && m.kind === 'bot' && l.owner === me && !l.booked;
+    return `${head}<p class="${m.kind}">${m.text}</p>${ask ? `<div class="b"><button class="btn" type="button" data-act="call" data-id="${l.id}" data-key="call-${l.id}">I called</button><button class="btn" type="button" data-act="book" data-id="${l.id}" data-key="book-${l.id}">Viewing booked</button></div>` : ''}`; }).join('') || `<p class="d">No messages for ${me} yet</p>`);
   $('chat').scrollTop = $('chat').scrollHeight;
 }
-document.addEventListener('click', (e) => {
-  const a = e.target.closest('[data-act]'), v = e.target.closest('[data-see]');
-  if (a) { s = L.next(s, a.dataset.act, { id: a.dataset.id }); render(); if (a.dataset.act !== 'day') $('chat').focus({ preventScroll: true }); }
-  if (v) { me = s.leads.find((l) => l.id === v.dataset.see).owner; render(); if (innerWidth <= 860) document.querySelector('.phone').scrollIntoView({ block: 'start' }); }
-});
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-act]'); if (a) { s = L.next(s, a.dataset.act, { id: a.dataset.id }); render(); if (a.dataset.act !== 'day') $('chat').focus({ preventScroll: true }); } });
 document.addEventListener('change', (e) => {
   if (e.target.id === 'me') { me = e.target.value; render(); }
-  if (e.target.dataset.owner && e.target.value) { me = e.target.value; s = L.next(s, 'owner', { id: e.target.dataset.owner, owner: e.target.value }); render(); }
+  if (e.target.dataset.owner && e.target.value) { me = e.target.value; s = L.next(s, 'owner', { id: e.target.dataset.owner, owner: me }); render(); }
 });
 render();
 </script>
