@@ -49,9 +49,9 @@ h1{font-size:clamp(56px,min(6.9vw,12.4svh),108px);letter-spacing:-.05em;line-hei
 .fl:hover,.fl:focus-visible{transform:rotate(0) scale(1.05);z-index:2}
 .fl img,.fly{height:auto;aspect-ratio:8/5;object-fit:cover;object-position:top;border-radius:12px;box-shadow:0 0 0 1px rgba(20,22,30,.1),0 14px 34px rgba(24,20,40,.18)}.fl:hover img{box-shadow:0 0 0 1px rgba(20,22,30,.12),0 24px 50px rgba(24,20,40,.28)}.fl b{display:block;font-weight:600;font-size:15.5px;margin-top:9px;line-height:1.35}
 .fly{position:fixed;left:0;top:0;z-index:5;margin:0;pointer-events:none;transform-origin:0 0;will-change:transform}.gone :is(img,b,h2),.gone.up .s{opacity:0}
-.ink{position:fixed;inset:0;z-index:6;pointer-events:none}.ink span{position:absolute;left:0;top:0;white-space:pre;line-height:1.2;will-change:transform}
-.pan{position:fixed;z-index:-1;overflow:hidden;background:#fff;pointer-events:none}.pan img{position:absolute;object-fit:cover;object-position:top}
-dialog.grow{background:none}dialog.grow>:not(.pan,.ink){opacity:var(--in,0)}dialog.grow :is(.im.first img,.dt h2,.dt .r){visibility:hidden}dialog.grow::backdrop{animation:dim .4s both}@keyframes dim{from{opacity:0}}
+.ink{position:fixed;inset:0;z-index:6;pointer-events:none}.ink>*{position:absolute;left:0;top:0;margin:0!important;transform-origin:0 0;will-change:transform}
+.pan{position:fixed;z-index:-1;overflow:hidden;background:#fff;pointer-events:none}.pan>*{position:absolute}.pan img{object-fit:cover;object-position:top}
+dialog.grow{background:none}dialog.grow>:not(.pan,.ink){opacity:var(--in,0)}dialog.grow>:is(.dt,.db),dialog.grow .im.first img{visibility:hidden}dialog.grow::backdrop{animation:dim .4s both}@keyframes dim{from{opacity:0}}
 @keyframes deal{from{opacity:0;transform:translate(calc(var(--dx)*-16vw),6vh) rotate(0) scale(.7)}}
 .st{overflow:visible;filter:drop-shadow(0 0 .012em rgba(24,20,40,.45)) drop-shadow(0 .035em .045em rgba(24,20,40,.26))}
 .stk{position:absolute;inset:0;z-index:2;pointer-events:none}.st{flex:none;font-size:calc(var(--s)*var(--z,1));width:1em;height:1em;transform:translate(calc(var(--tx,0)*1px),calc(var(--ty,0)*1px)) rotate(var(--r));transition:rotate .25s,scale .25s cubic-bezier(.3,1.8,.5,1);pointer-events:auto;cursor:grab;-webkit-user-select:none;user-select:none}
@@ -179,61 +179,48 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}
       const glideIn = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
       const settle = (t) => 1 - Math.pow(1 - t, 3.2);
       const still = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
-      const cut = window.Intl && Intl.Segmenter ? new Intl.Segmenter('th') : null;
-      // Where every letter of an element sits on screen, by its centre.
-      const letters = (el) => {
-        const out = [];
-        const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-        while (walk.nextNode()) {
-          const n = walk.currentNode;
-          const css = getComputedStyle(n.parentElement);
-          let i = 0;
-          for (const ch of cut ? [...cut.segment(n.data)].map((g) => g.segment) : [n.data]) {
-            const range = document.createRange();
-            range.setStart(n, i);
-            range.setEnd(n, i += ch.length);
-            const b = range.getBoundingClientRect();
-            if (ch.trim() && b.width) out.push({ ch, x: b.left + b.width / 2, y: b.top + b.height / 2, size: parseFloat(css.fontSize), css });
-          }
-        }
-        return out;
+      const words = (el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return range.getBoundingClientRect();
       };
-      // Letters travel from one text to another. Equal letters move to their new place; the rest fade out or in.
-      const glide = (host, pairs, ease, lag) => {
+      const spot = (el) => ({ el, box: words(el), size: parseFloat(getComputedStyle(el).fontSize) });
+      // Whole text blocks travel together, one block per pair. If the words or line breaks differ, one block fades into the other on the way.
+      const carry = (host, pairs, ease) => {
         const ink = document.createElement('div');
         ink.className = 'ink';
         ink.setAttribute('aria-hidden', 'true');
-        const all = [];
-        pairs.forEach(([a, b]) => {
-          const free = a.map((l, i) => ({ l, at: i / a.length }));
-          b.forEach((to, i) => {
-            const near = free.filter((f) => f.l.ch === to.ch).sort((m, n) => Math.abs(m.at - i / b.length) - Math.abs(n.at - i / b.length))[0];
-            if (near) free.splice(free.indexOf(near), 1);
-            all.push({ from: near && near.l, to, wait: lag * i / b.length });
-          });
-          free.forEach((f) => all.push({ from: f.l, wait: 0 }));
+        host.prepend(ink);
+        const copy = (from) => {
+          const c = from.el.cloneNode(true);
+          const css = getComputedStyle(from.el);
+          c.removeAttribute('id');
+          ['font', 'letterSpacing', 'color', 'textWrap'].forEach((k) => { c.style[k] = css[k]; });
+          c.style.width = Math.ceil(from.el.getBoundingClientRect().width) + 'px';
+          ink.append(c);
+          const b = words(c);
+          return { el: c, size: from.size, x: b.left, y: b.top };
+        };
+        const all = pairs.map(([a, b]) => {
+          const same = a.el.textContent === b.el.textContent && Math.round(a.box.height / a.size) === Math.round(b.box.height / b.size);
+          return { a, b, near: same ? null : copy(a), far: copy(b) };
         });
-        all.forEach((m) => {
-          const l = m.to || m.from;
-          m.el = document.createElement('span');
-          m.el.textContent = l.ch;
-          ['fontFamily', 'fontWeight', 'fontSize', 'color'].forEach((k) => { m.el.style[k] = l.css[k]; });
-          ink.append(m.el);
-        });
-        host.append(ink);
-        all.forEach((m) => { m.w = m.el.offsetWidth / 2; m.h = m.el.offsetHeight / 2; });
         // t runs 0 to 1; dy moves the targets with the page; tilt is the angle the text starts at.
-        const draw = (t, dy = 0, tilt = 0) => all.forEach(({ from, to, wait, el, w, h }) => {
-          const p = ease(Math.max(0, (t - wait) / (1 - wait)));
-          const a = from || to;
-          const b = to || from;
-          const x = a.x + (b.x - a.x) * p;
-          const y = a.y + (b.y + (to ? dy : 0) - a.y) * p + (from ? 0 : (1 - p) * 60);
-          const size = a.size + (b.size - a.size) * p;
-          el.style.transform = `translate(${x - w}px,${y - h}px) rotate(${tilt * (1 - p)}deg) scale(${size / b.size})`;
-          el.style.opacity = from && to ? 1 : to ? Math.max(0, p * 5 - 4) : Math.max(0, 1 - t * 4);
-        });
-        return { el: ink, draw, remove: () => ink.remove() };
+        const draw = (t, dy = 0, tilt = 0) => {
+          const p = ease(t);
+          const put = (c, x, y, size) => { c.el.style.transform = `translate(${x - c.x * size / c.size}px,${y - c.y * size / c.size}px) rotate(${tilt * (1 - p)}deg) scale(${size / c.size})`; };
+          all.forEach(({ a, b, near, far }) => {
+            const x = a.box.left + (b.box.left - a.box.left) * p;
+            const y = a.box.top + (b.box.top + dy - a.box.top) * p;
+            const size = a.size + (b.size - a.size) * p;
+            put(far, x, y, size);
+            if (!near) return;
+            put(near, x, y, size);
+            near.el.style.opacity = Math.max(0, 1 - p * 2);
+            far.el.style.opacity = Math.max(0, p * 2 - 1);
+          });
+        };
+        return { draw, remove: () => ink.remove() };
       };
       // A hero picture flies down to its own card while the page scrolls, then opens it. Any scroll, touch or key ends the flight at once.
       let land = null;
@@ -256,7 +243,7 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}
         const cx = box.left + box.width / 2;
         const cy = box.top + box.height / 2;
         const fly = src.cloneNode();
-        const label = [letters(a.querySelector('b')), letters(card.querySelector('h2'))];
+        const label = [spot(a.querySelector('b')), spot(card.querySelector('h2'))];
         const stops = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'resize'];
         let frame = 0;
         const end = () => {
@@ -271,7 +258,7 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}
         if (still()) { jump(y1); open(card); return; }
         fly.className = 'fly';
         document.body.append(fly);
-        const ink = glide(document.body, [label], glideIn, 0.02);
+        const ink = carry(document.body, [label], glideIn);
         card.classList.add('gone');
         a.classList.add('gone');
         card.focus({ preventScroll: true });
@@ -303,7 +290,7 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}
         document.querySelectorAll('dialog[open]').forEach((o) => o !== d && o.close());
         if (d && !d.open) { d.showModal(); d.scrollTop = 0; }
       };
-      // The card's picture grows into the dialog: a white panel spreads from the card while the picture moves to its place inside.
+      // The card rearranges into the dialog: panel, picture, title and text move as whole blocks, together.
       const open = (card) => {
         if (land) land();
         const d = sheet(card.dataset.open);
@@ -311,7 +298,7 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}
         const real = d.querySelector('.im.first img');
         const from = thumb.parentElement.getBoundingClientRect();
         const edge = card.getBoundingClientRect();
-        const said = [card.querySelector('h2'), card.querySelector('.s')].map(letters);
+        const said = [card.querySelector('h2'), card.querySelector('.s')].map(spot);
         card.focus({ preventScroll: true });
         real.loading = 'eager';
         history.pushState(null, '', '#' + d.id);
@@ -319,21 +306,24 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}
         if (still()) return;
         const box = d.getBoundingClientRect();
         const to = real.getBoundingClientRect();
-        const says = [d.querySelector('.dt h2'), d.querySelector('.dt .r')].map(letters);
+        const says = [d.querySelector('.dt h2'), d.querySelector('.dt .r')].map(spot);
         const round = parseFloat(getComputedStyle(d).borderRadius) || 0;
+        const main = d.querySelector('.db');
+        const seat = main.getBoundingClientRect();
+        const text = main.cloneNode(true);
         const pan = document.createElement('div');
+        pan.inert = true;
         const near = thumb.cloneNode();
         const far = real.cloneNode();
         near.alt = far.alt = '';
         pan.className = 'pan';
-        pan.append(near, far);
+        pan.append(text, near, far);
         d.prepend(pan);
-        const ink = glide(d, said.map((l, i) => [l, says[i]]), settle, 0.12);
-        d.prepend(ink.el);
+        const ink = carry(d, said.map((l, i) => [l, says[i]]), settle);
         d.classList.add('grow');
         card.classList.add('gone', 'up');
-        // If the large picture is still loading, the small one stands in for it.
-        if (!real.complete) real.style.background = `url("${thumb.src}") top/cover`;
+        // The small picture stays behind the large one, in case that is still loading.
+        real.style.background = `url("${thumb.src}") top/cover`;
         const stops = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'resize'];
         let frame = 0;
         const end = () => {
@@ -352,7 +342,7 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}
         d.addEventListener('close', end);
         const t0 = performance.now();
         const step = (now) => {
-          const t = Math.min(1, Math.max(0, (now - t0) / 700));
+          const t = Math.min(1, Math.max(0, (now - t0) / 600));
           const p = settle(t);
           const mix = (a, b) => a + (b - a) * p;
           const x = mix(edge.left, box.left);
@@ -362,6 +352,8 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}
           near.style.cssText = at;
           far.style.cssText = at + `;opacity:${real.complete ? Math.min(1, p * 1.4) : 0}`;
           ink.draw(t);
+          // The description hangs under the title, so the two never cross.
+          text.style.cssText = `left:${seat.left + (said[0].box.left - says[0].box.left) * (1 - p) - x}px;top:${seat.top + (said[0].box.top - says[0].box.top) * (1 - p) - y}px;width:${seat.width}px;opacity:${Math.min(1, Math.max(0, p * 2 - 0.6))}`;
           d.style.setProperty('--in', Math.max(0, (p - 0.93) * 14.3));
           if (t < 1) frame = requestAnimationFrame(step); else end();
         };
