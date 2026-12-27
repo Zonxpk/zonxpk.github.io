@@ -28,25 +28,27 @@
   const run = (app) => {
     const el = document.getElementById('app'), toast = document.getElementById('toast');
     let state = app.start(), timer, last = '';
+    let clicked = false;
     const kept = {};
     const say = (t) => { toast.textContent = t; toast.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => toast.classList.remove('on'), 3200); };
     const route = () => (location.hash.slice(2) || app.home).split('/').map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
     const draw = () => {
       const a = document.activeElement, key = el.contains(a) && a.dataset.key, caret = key && a.selectionStart != null && a.type !== 'number' ? a.selectionStart : null;
       const path = route(), here = path.join('/'), was = last.split('/')[0], small = innerWidth <= 900;
-      if (last) kept[last] = [...el.querySelectorAll('[data-scroll]')].map((x) => [x.dataset.scroll, x.scrollTop, x.scrollLeft]);
-      // Choosing another row keeps the list where it was. Going back to a list returns to the same place.
-      const scroll = here === last ? kept[last] : was === path[0] && el.querySelector('.split') ? kept[last].filter(([k]) => k !== 'pane') : path[1] ? [] : kept[here] || [];
+      if (last) kept[last] = [...el.querySelectorAll('[data-scroll]')].map((x) => [x.dataset.scroll, x.scrollTop, x.scrollLeft]).concat([['page', scrollY, 0]]);
+      // Choosing another row keeps the list where it was. The Back button returns to the same place.
+      const scroll = here === last ? kept[last] : was === path[0] && el.querySelector('.split') ? kept[last].filter(([k]) => k !== 'pane') : clicked ? [] : kept[here] || [];
+      const back2 = !clicked && kept[here]; clicked = false;
       const page = (app.pages[path[0]] || app.pages[app.home])(state, path.slice(1));
       document.title = `${page.title} · ${app.name}`;
       const nav = app.nav(state).map((g) => (typeof g === 'string' ? `<p class="grp">${g}</p>` : `<a href="#/${g[0]}" data-key="nav-${g[0]}"${path[0] === g[0] ? ' aria-current="page"' : ''}>${icon(g[2])}${g[1]}${g[3] ? `<span class="n">${g[3]}</span>` : ''}</a>`)).join('');
       const q = (ui.q || '').trim().toLowerCase(), hits = q ? app.search(state, q).slice(0, 7) : [];
-      el.innerHTML = `<nav class="side${ui.menu ? ' open' : ''}" aria-label="${app.name}" data-scroll="side"><div class="brand">${icon(app.icon)}${app.name}</div>${nav}<div class="end"><button type="button" data-dlg="about" data-key="about">About this demo</button><a href="../index.html">Back to portfolio</a></div></nav>
+      el.innerHTML = `<nav class="side${ui.menu ? ' open' : ''}" aria-label="${app.name}" data-scroll="side"><div class="brand">${icon(app.icon)}${app.name}</div>${nav}<div class="end"><p class="small soft" style="padding:0 8px 6px">Rebuilt with invented data</p><button type="button" data-dlg="about" data-key="about">About this demo</button><a href="../index.html">Back to portfolio</a></div></nav>
       <header class="top"><button class="btn menu" type="button" data-menu data-key="menu" aria-expanded="${!!ui.menu}" aria-label="Menu">${icon('menu')}</button><div class="crumb">${(page.crumb || []).map(([t, h]) => `<a href="#/${h}">${t}</a><i>/</i>`).join('')}<b>${esc(page.title)}</b></div>
       <div class="find" role="search"><input type="search" data-ui="q" data-key="q" placeholder="${app.find}" aria-label="${app.find}" value="${esc(ui.q || '')}" autocomplete="off">${q ? `<ul>${hits.length ? hits.map(([t, s, h], i) => `<li><a href="#/${h}" data-key="hit-${i}"><span>${esc(t)}</span><span class="soft">${esc(s)}</span></a></li>`).join('') : '<li><p>No match.</p></li>'}</ul>` : ''}</div>
       ${app.tools ? app.tools(state) : ''}<label class="who"><span class="soft small">Signed in as </span><select data-user data-key="user" aria-label="Signed in as">${opts(Object.entries(app.people).map(([k, p]) => [k, `${p.name}, ${p.role}`]), state.user)}</select></label></header>
-      <main class="main${page.fix ? ' fix' : ''}" data-scroll="main" id="main" tabindex="-1">${page.html}</main>${ui.dlg ? `<dialog aria-labelledby="dt">${app.dialogs[ui.dlg.type](state, ui.dlg)}</dialog>` : ''}`;
-      if (here !== last) { if (last) { const m = el.querySelector('#main'); m.focus({ preventScroll: true }); if (small) { const pane = path[1] && was === path[0] && el.querySelector('.split .pane'); scrollTo(0, pane && page.follow !== false ? pane.getBoundingClientRect().top + scrollY - 52 : 0); } } last = here; }
+      <main class="main${page.fix ? ' fix' : ''}" data-scroll="main" id="main" tabindex="-1">${page.html}<p class="made">Rebuilt with invented data. Not a real company system.</p></main>${ui.dlg ? `<dialog aria-labelledby="dt">${app.dialogs[ui.dlg.type](state, ui.dlg)}</dialog>` : ''}`;
+      if (here !== last) { if (last) { const m = el.querySelector('#main'); m.focus({ preventScroll: true }); if (small) { const pane = path[1] && was === path[0] && el.querySelector('.split .pane'); scrollTo(0, back2 ? back2[back2.length - 1][1] : pane && page.follow !== false ? pane.getBoundingClientRect().top + scrollY - 52 : 0); } } last = here; }
       scroll.forEach(([k, y, x]) => { const s = el.querySelector(`[data-scroll="${k}"]`); if (s) { s.scrollTop = y; s.scrollLeft = x; } });
       const d = el.querySelector('dialog');
       if (d) { d.showModal(); d.addEventListener('cancel', (e) => { e.preventDefault(); close(); }); d.addEventListener('mousedown', (e) => { if (e.target === d) close(); }); }
@@ -59,10 +61,10 @@
     el.addEventListener('click', (e) => {
       const t = e.target.closest('button,a'); if (!t) return;
       const d = t.dataset;
-      if (t.tagName === 'A') { ui.q = ''; ui.menu = false; if (t.getAttribute('href') === location.hash) draw(); return; }
+      if (t.tagName === 'A') { clicked = t.getAttribute('href') !== location.hash; if (d.set) { const i = d.set.indexOf('='); ui[d.set.slice(0, i)] = d.set.slice(i + 1); Object.values(ui).forEach((v) => { if (v && v.page) v.page = 0; }); } ui.q = ''; ui.menu = false; if (t.getAttribute('href') === location.hash) draw(); return; }
       if ('menu' in d) { ui.menu = !ui.menu; draw(); }
       else if (d.sort) { const [k, i] = d.sort.split(':'); const s = ui[k]; if (s.sort === +i) s.up = !s.up; else { s.sort = +i; s.up = true; } draw(); }
-      else if (d.page) { const [k, i] = d.page.split(':'); ui[k].page += +i; draw(); const p = el.querySelector('[data-scroll=list]') || el.querySelector('#main'); p.scrollTop = 0; }
+      else if (d.page) { const [k, i] = d.page.split(':'); ui[k].page += +i; draw(); const p = el.querySelector('[data-scroll=list]') || el.querySelector('#main'); p.scrollTop = 0; if (innerWidth <= 900) scrollTo(0, 0); }
       else if (d.set) { const i = d.set.indexOf('='); ui[d.set.slice(0, i)] = d.set.slice(i + 1); draw(); }
       else if (d.dlg) { back = d.key; ui.menu = false; ui.dlg = { ...d, type: d.dlg }; draw(); }
       else if ('close' in d) close();

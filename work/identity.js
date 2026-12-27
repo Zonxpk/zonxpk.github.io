@@ -1,13 +1,13 @@
 // Rules for the Identity checks demo. No page code here, so identity.test.js can run it alone.
 (function (root) {
   const PEOPLE = { mali: { name: 'Mali', role: 'Reviewer' }, anan: { name: 'Anan', role: 'Senior reviewer' }, dara: { name: 'Dara', role: 'Compliance' } };
-  const CLIENTS = ['Example Bank', 'Example Loans'], SHARP = 70;
+  const CLIENTS = ['Example Bank', 'Example Loans'], SHARP = 70, MARK = 85;
   const clock = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
   // The real check-digit rule for Thai ID numbers. Every number here starts with 0, so none can belong to a citizen.
   const checkDigit = (n) => { const d = n.replace(/\D/g, '').slice(0, 12); return (11 - ([...d].reduce((t, x, i) => t + x * (13 - i), 0) % 11)) % 10; };
   const C = (id, card, client, via, came, face, x = {}) => {
     const { idno = '0-1000-00000-00', digit = true, ...rest } = x, right = checkDigit(idno);
-    return { id, card, form: card, client, via, came, due: came + 240, face, mark: 85, live: true, sharp: 88, expired: false, expiry: '14 May 2031', born: '12 Mar 1991', state: 'open', plan: '', reason: '', maker: '', by: '', ended: 0, seen: [], look: Number(id.slice(-3)), ...rest, right, idno: `${idno}-${digit ? right : (right + 3) % 10}` };
+    return { id, card, form: card, client, via, came, due: came + 240, face, mark: MARK, live: true, sharp: 88, expired: false, expiry: '14 May 2031', born: '12 Mar 1991', state: 'open', plan: '', reason: '', maker: '', by: '', ended: 0, seen: [], look: Number(id.slice(-3)), ...rest, right, idno: `${idno}-${digit ? right : (right + 3) % 10}` };
   };
   const CASES = [
     C('KY-0182', 'Pimchanok Rattanakul', 0, 'Phone', 402, 91, { idno: '0-2011-04417-09', digit: false, expiry: '21 Nov 2030', born: '3 Oct 1994' }),
@@ -48,7 +48,7 @@
 
   const log = (s, who, what, ref) => ({ ...s, now: s.now + 3, history: [...s.history, { at: clock(s.now), who, what, ref: ref || '', id: s.history.length }] });
   const start = () => {
-    let s = { user: 'mali', now: 605, mark: 85, change: null, cases: CASES, history: [] };
+    let s = { user: 'mali', now: 605, mark: MARK, change: null, cases: CASES, history: [] };
     [[533, 'Anan', 'rejected. Reason: card cannot be trusted', 'KY-0168'], [548, 'Mali', 'rejected. Reason: different person', 'KY-0171'], [561, 'Mali', 'asked for new photos. Reason: photo is unclear', 'KY-0176'], [574, 'Mali', 'asked to approve. Reason: old photo, same person', 'KY-0179']].forEach(([m, w, t, r]) => { s = { ...log({ ...s, now: m }, w, t, r), now: 605 }; });
     return s;
   };
@@ -57,9 +57,9 @@
   const may = (s, type, c) => {
     const u = s.user, me = PEOPLE[u].name;
     if (['decide', 'reveal'].includes(type)) return u === 'dara' ? 'Compliance can read cases but not decide them.' : '';
-    if (['confirm', 'return'].includes(type)) return u !== 'anan' ? 'Only a senior reviewer can do this.' : c && c.maker === me ? 'You made this decision, so someone else confirms it.' : '';
-    if (type === 'propose' || type === 'drop') return u === 'anan' ? '' : 'Only a senior reviewer can ask for a new pass mark.';
-    if (type === 'okmark') return u === 'dara' ? '' : 'Only Compliance can approve a pass mark.';
+    if (['confirm', 'return'].includes(type)) return u !== 'anan' ? 'Sign in as Anan to do this.' : c && c.maker === me ? 'You made this decision, so someone else confirms it.' : '';
+    if (type === 'propose' || type === 'drop') return u === 'anan' ? '' : 'Sign in as Anan to ask for a new pass mark.';
+    if (type === 'okmark') return u === 'dara' ? '' : 'Sign in as Dara to approve a pass mark.';
     return '';
   };
   const PROBLEMS = { none: 'No problem', sharp: 'Blurry card photo', expiry: 'Card is out of date', face: 'Someone else’s selfie', live: 'A printed photo, not a person' };
@@ -89,6 +89,6 @@
     if (type === 'okmark' && s.change) return d.value === 'yes' ? log({ ...s, mark: s.change.mark, change: null }, me, `approved the selfie pass mark at ${s.change.mark}`) : log({ ...s, change: null }, me, 'refused the new pass mark');
     return s;
   };
-  const api = { PEOPLE, CLIENTS, SHARP, REASONS, PLAN, SHORT, PROBLEMS, SAMPLE, CASES, checkDigit, checks, failed, effect, clock, mask, start, next, may, get, queue };
+  const api = { PEOPLE, CLIENTS, SHARP, MARK, REASONS, PLAN, SHORT, PROBLEMS, SAMPLE, CASES, checkDigit, checks, failed, effect, clock, mask, start, next, may, get, queue };
   if (typeof module !== 'undefined') module.exports = api; else root.Identity = api;
 })(this);

@@ -95,6 +95,7 @@ label.f small,.help{font-weight:400;font-size:13px;color:var(--soft)}
 .facts small{font-size:13px;font-weight:400;color:var(--soft)}
 .note{padding:10px 12px;border-radius:var(--r);background:var(--warnbg);color:#573500}
 .note.bad{background:var(--badbg);color:#79190f}.note.ok{background:var(--sel);color:var(--ink)}
+.made{display:none}
 .empty{padding:36px 20px;color:var(--soft);text-align:center}
 .stack{display:grid;gap:12px}
 
@@ -168,6 +169,7 @@ dialog .df{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:8
   .btn,input,select,.seg button{min-height:44px}
   input[type=checkbox],input[type=radio]{width:20px;height:20px;min-height:0}
   .data thead th{position:static}
+  .made{display:block;padding:16px;color:var(--soft);font-size:13px;text-align:center}
 }
 @media (max-width:640px){
   .find,.crumb a,.crumb i{display:none}

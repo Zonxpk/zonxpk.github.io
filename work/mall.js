@@ -26,6 +26,7 @@
     U('K-01', 'Key and watch', 'Kiosk', 9, 14500, 10150, 145, 'M206 163h26v28h-26z', 219, 177),
     U('K-02', '', 'Kiosk', 9, 15000, 0, null, 'M396 163h26v28h-26z', 409, 177),
   ];
+  const SINCE = { 'B2-08': '30 Jun', 'K-02': '12 May' };
   const vacant = (u) => u.ends == null;
   const unit = (id) => UNITS.find((u) => u.id === id);
   const sum = (list, f) => list.reduce((t, x) => t + f(x), 0);
@@ -143,11 +144,11 @@
   // One place decides who may do what. The page shows the same answer beside a disabled button.
   const may = (s, type, l) => {
     const u = s.user, me = PEOPLE[u].name;
-    if (['correct', 'sendback'].includes(type)) return u === 'nida' ? '' : 'Only the HQ analyst changes figures.';
-    if (['approve', 'refuse', 'publish', 'okbook', 'nobook', 'assign'].includes(type)) return u === 'krit' ? '' : 'Only the regional manager can do this.';
-    if (['request', 'move'].includes(type)) return u === 'nida' ? 'Only leasing staff book spaces.' : '';
-    if (['call', 'view', 'close'].includes(type)) return u === 'krit' || (l && l.owner === me) ? '' : l && !l.owner ? 'Give this lead an owner first.' : `Only ${l ? l.owner : 'the owner'} or a manager can do this.`;
-    if (type === 'fix') return u === 'nida' ? 'Only leasing staff or a manager can mark this fixed.' : '';
+    if (['correct', 'sendback'].includes(type)) return u === 'nida' ? '' : 'Sign in as Nida to change figures.';
+    if (['approve', 'refuse', 'publish', 'okbook', 'nobook', 'assign'].includes(type)) return u === 'krit' ? '' : 'Sign in as Krit to do this.';
+    if (['request', 'move'].includes(type)) return u === 'nida' ? 'Sign in as Ploy or Krit to book a space.' : '';
+    if (['call', 'view', 'close'].includes(type)) return u === 'krit' || (l && l.owner === me) ? '' : l && !l.owner ? 'Give this lead an owner first.' : `Only ${l ? l.owner : 'the owner'} or Krit can do this.`;
+    if (type === 'fix') return u === 'nida' ? 'Sign in as Ploy or Krit to mark this fixed.' : '';
     return '';
   };
   const taken = (s, d) => s.leads.some((l) => l.stage === 'Viewing booked' && l.unit === d.unit && l.on === +d.on && l.time === d.time);
@@ -206,6 +207,6 @@
     }
     return s;
   };
-  const api = { PEOPLE, HOME, UNITS, FIELDS, REGIONS, BRANCHES, OWNERS, SPACES, CHECKS, WHY, TIMES, LIMIT, REMIND, date, unit, vacant, info, check, problem, active, late, signal, fits, wanting, span, clash, fee, start, next, may, taken, totals, counted, openReports, pending, area, let: let_ };
+  const api = { PEOPLE, HOME, UNITS, SINCE, FIELDS, REGIONS, BRANCHES, OWNERS, SPACES, CHECKS, WHY, TIMES, LIMIT, REMIND, date, unit, vacant, info, check, problem, active, late, signal, fits, wanting, span, clash, fee, start, next, may, taken, totals, counted, openReports, pending, area, let: let_ };
   if (typeof module !== 'undefined') module.exports = api; else root.Mall = api;
 })(this);
