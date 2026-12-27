@@ -48,7 +48,10 @@ h1{font-size:clamp(56px,min(6.9vw,12.4svh),108px);letter-spacing:-.05em;line-hei
 .fl{position:absolute;width:min(calc(var(--w)*1vw),calc(var(--w)*16.5px),calc(var(--w)*1.72svh));text-decoration:none;text-align:center;transform:translate(calc(var(--px,0)*1px),calc(var(--py,0)*1px)) rotate(var(--r));transition:transform .35s cubic-bezier(.2,.8,.3,1),box-shadow .35s;animation:deal .8s cubic-bezier(.2,.8,.25,1) calc(var(--i)*55ms) backwards}
 .fl:hover,.fl:focus-visible{transform:rotate(0) scale(1.05);z-index:2}
 .fl img,.fly{height:auto;aspect-ratio:8/5;object-fit:cover;object-position:top;border-radius:12px;box-shadow:0 0 0 1px rgba(20,22,30,.1),0 14px 34px rgba(24,20,40,.18)}.fl:hover img{box-shadow:0 0 0 1px rgba(20,22,30,.12),0 24px 50px rgba(24,20,40,.28)}.fl b{display:block;font-weight:600;font-size:15.5px;margin-top:9px;line-height:1.35}
-.fly{position:fixed;left:0;top:0;z-index:5;margin:0;pointer-events:none;transform-origin:0 0;will-change:transform}.gone img{opacity:0}
+.fly{position:fixed;left:0;top:0;z-index:5;margin:0;pointer-events:none;transform-origin:0 0;will-change:transform}.gone :is(img,b,h2),.gone.up .s{opacity:0}
+.ink{position:fixed;inset:0;z-index:6;pointer-events:none}.ink span{position:absolute;left:0;top:0;white-space:pre;line-height:1.2;will-change:transform}
+.pan{position:fixed;z-index:-1;overflow:hidden;background:#fff;pointer-events:none}.pan img{position:absolute;object-fit:cover;object-position:top}
+dialog.grow{background:none}dialog.grow>:not(.pan,.ink){opacity:var(--in,0)}dialog.grow :is(.im.first img,.dt h2,.dt .r){visibility:hidden}dialog.grow::backdrop{animation:dim .4s both}@keyframes dim{from{opacity:0}}
 @keyframes deal{from{opacity:0;transform:translate(calc(var(--dx)*-16vw),6vh) rotate(0) scale(.7)}}
 .st{overflow:visible;filter:drop-shadow(0 0 .012em rgba(24,20,40,.45)) drop-shadow(0 .035em .045em rgba(24,20,40,.26))}
 .stk{position:absolute;inset:0;z-index:2;pointer-events:none}.st{flex:none;font-size:calc(var(--s)*var(--z,1));width:1em;height:1em;transform:translate(calc(var(--tx,0)*1px),calc(var(--ty,0)*1px)) rotate(var(--r));transition:rotate .25s,scale .25s cubic-bezier(.3,1.8,.5,1);pointer-events:auto;cursor:grab;-webkit-user-select:none;user-select:none}
@@ -71,7 +74,7 @@ dialog{border:0;padding:0;margin:auto;width:min(1040px,calc(100vw - 48px));max-h
 .x{position:sticky;top:0;z-index:1;display:flex;justify-content:flex-end;height:0}.x button{margin:14px 14px 0 0;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 1px 8px rgba(0,0,0,.2);display:grid;place-items:center;flex:none}.x svg{width:18px;height:18px}
 .dt{padding:34px 40px 8px;padding-right:88px}.dt h2{font-size:32px}.dt .r{color:#565961;margin-top:4px}
 .db{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr);gap:40px;padding:12px 40px 28px}.db p+p{margin-top:12px}.db dt{font-weight:600}.db dd{margin:0 0 12px;color:#565961}.db .n{color:#565961;font-size:15.5px;margin-top:12px}.db .act{flex-wrap:wrap;margin-top:20px}
-.im{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:0 40px 40px}.im .full{grid-column:1/-1}.im img{border-radius:12px;box-shadow:0 0 0 1px rgba(20,22,30,.1)}.im .ph{max-width:330px;margin:auto}.im .one{grid-column:1/-1}.im:not(:last-child){padding-bottom:16px}
+.im{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:0 40px 40px}.im .full{grid-column:1/-1}.im img{height:auto;border-radius:12px;box-shadow:0 0 0 1px rgba(20,22,30,.1)}.im .ph{max-width:330px;margin:auto}.im .one{grid-column:1/-1}.im:not(:last-child){padding-bottom:16px}
 @media(max-width:980px){.hero{height:auto;min-height:min(100svh,780px);padding:calc(45vw + 62px) 0 calc(45vw + 66px)}.mid{grid-template-columns:36vw minmax(0,1fr);gap:0 18px;width:100%;padding:0 20px}.tx{display:contents}.tx>:not(h1){grid-column:1/-1}h1{font-size:clamp(50px,16.6vw,120px)}.me::after{border-radius:30px;inset:14% 0 0}.me span{border-radius:0 0 30px 30px}.me::before{filter:blur(34px)}.ln{font-size:clamp(23px,6.5vw,46px);margin-top:18px}.bio{font-size:16px;line-height:1.4;margin:8px 0 14px}.mid .act{gap:6px}.mid .btn{min-height:44px;padding:0 13px;font-size:15.5px}
 .fl{display:none;width:43vw;--r:var(--mr);left:var(--mleft,auto)!important;right:var(--mright,auto)!important;top:auto!important}.fl[data-m]{display:block}.fl[data-m=top]{top:8px!important}.fl[data-m=bottom]{bottom:12px!important}.fl b{font-size:14px;margin-top:6px}.fl img{border-radius:9px}.fl[data-m]>b{padding:0 3vw}
 .stk{--s:clamp(42px,12.6vw,84px)}.stk .st{display:none;left:var(--mx)}.stk .st[data-m]{display:block}.stk [data-m=t]{top:calc(var(--band,31vw) + 36px + var(--my))}.stk [data-m=b]{top:auto;bottom:calc(var(--band,31vw) + 40px + var(--my))}}
@@ -144,27 +147,27 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}
     <dialog id="mall" aria-labelledby="mall-t"><div class="x"><button type="button" aria-label="Close"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" /></svg></button></div>
       <div class="dt"><h2 id="mall-t">Digital Mall Management System</h2><p class="r">CP ORIGIN, Frontend Developer, Nov 2021–Jan 2026</p></div>
       <div class="db"><div><p>I built floorplan views that let leasing teams compare occupancy and revenue, check available inventory and review event bookings by space.</p><div class="act"><a class="btn k" href="work/floor.html">Open demo</a></div></div><div><dl><dt>Scope</dt><dd>10 integrated modules</dd><dt>Built with</dt><dd>React, Node.js, GCP, LINE OA</dd></dl><p class="n">I rebuilt these screens with invented data to keep employer information private. The demo adds a few controls of its own and says which.</p></div></div>
-      <div class="im first"><img class="full" src="assets/work/dmms.webp" alt="Mall floor plan with leased, ending and vacant units" loading="lazy" /></div><div class="im"><img class="full" src="assets/work/floor-events.webp" alt="The same plan showing spaces booked for events" loading="lazy" /></div></dialog>
+      <div class="im first"><img class="full" src="assets/work/dmms.webp" alt="Mall floor plan with leased, ending and vacant units" width="1500" height="950" loading="lazy" /></div><div class="im"><img class="full" src="assets/work/floor-events.webp" alt="The same plan showing spaces booked for events" width="1500" height="950" loading="lazy" /></div></dialog>
     <dialog id="space-twin" aria-labelledby="space-twin-t"><div class="x"><button type="button" aria-label="Close"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" /></svg></button></div>
       <div class="dt"><h2 id="space-twin-t">Space Twin</h2><p class="r">AI prototype, 2026</p></div>
       <div class="db"><div><p>A PDF floorplan can show a room but cannot tell a team whether it’s available now.</p><p>I used Gemini to identify spaces, mapped them onto an interactive floorplan and connected live status updates through WebSocket.</p><div class="act"><a class="btn k" href="https://space-twin.vercel.app/">Open live demo</a></div></div><div><dl><dt>Built with</dt><dd>Vue 3, Konva, Go, Gemini, WebSocket</dd></dl><p class="n">A prototype. The mall and its tenants are invented.</p></div></div>
-      <div class="im first"><img class="full" src="assets/work/twin.webp" alt="Space Twin home page above a mall floor plan" loading="lazy" /></div></dialog>
+      <div class="im first"><img class="full" src="assets/work/web-twin.webp" alt="Space Twin home page above a mall floor plan" width="1440" height="900" loading="lazy" /></div></dialog>
     <dialog id="when" aria-labelledby="when-t"><div class="x"><button type="button" aria-label="Close"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" /></svg></button></div>
       <div class="dt"><h2 id="when-t">When? <span lang="th">กี่โมง?</span></h2><p class="r">Full-stack product experiment, 2026</p></div>
       <div class="db"><div><p>A Thai super app where everything works except the arrival. The joke runs on real product work: food, dating, merch and vouchers share one engine that tracks every order and fails it on purpose.</p><div class="act"><a class="btn k" href="break-even/index.html">Order something</a><a class="btn" href="https://break-even-beta.vercel.app">Open the app</a></div></div><div><dl><dt>Built with</dt><dd>Expo, React Native, Supabase</dd></dl><p class="n">A joke and a demo, not a real service.</p></div></div>
-      <div class="im first"><img class="full" src="assets/work/when.webp" alt="When? home page: It’s on the way. It always is." loading="lazy" /></div></dialog>
+      <div class="im first"><img class="full" src="assets/work/web-when.webp" alt="When? home page: It’s on the way. It always is." width="1440" height="1031" loading="lazy" /></div></dialog>
     <dialog id="pay-reason" aria-labelledby="pay-reason-t"><div class="x"><button type="button" aria-label="Close"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" /></svg></button></div>
       <div class="dt"><h2 id="pay-reason-t">Pay Reason</h2><p class="r">Portfolio demo, 2026</p></div>
       <div class="db"><div><p>A review score is easy to give and hard to explain. I turned four views of one person into a raise, a bonus and a reason a manager can say out loud.</p><div class="act"><a class="btn k" href="performance-management/demo.html">Open demo</a><a class="btn" href="performance-management/index.html">Home page</a><a class="btn" href="performance-management/handoff.html">Engineering notes</a></div></div><div><dl><dt>Try</dt><dd>Move a score and watch the raise change</dd></dl><p class="n">A demo, not a real product. All data is invented.</p></div></div>
-      <div class="im first"><img class="full" src="assets/work/pay.webp" alt="Four review scores and a suggested raise" loading="lazy" /></div></dialog>
+      <div class="im first"><img class="full" src="assets/work/pay.webp" alt="Four review scores and a suggested raise" width="1500" height="950" loading="lazy" /></div></dialog>
     <dialog id="shelf-ready" aria-labelledby="shelf-ready-t"><div class="x"><button type="button" aria-label="Close"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" /></svg></button></div>
       <div class="dt"><h2 id="shelf-ready-t">Shelf Ready</h2><p class="r">Portfolio demo, 2026</p></div>
       <div class="db"><div><p>A marketplace needs sellers, fast pickup and shoppers who come back. I built one working prototype for each: a seller uploads a product file and it gets sorted into categories, a store holds an item for pickup, and a shopper gets a basket built around deals and points.</p><p>Each one has a second tab with the problem, the users, the target number and the system behind it.</p><div class="act"><a class="btn k" href="thaimart/original.html">Open the three prototypes</a><a class="btn" href="thaimart/03-vendorexpress.html">Seller</a><a class="btn" href="thaimart/02-localpick.html">Pickup</a><a class="btn" href="thaimart/01-smartrewards.html">Shopper</a><a class="btn" href="thaimart/index.html">Short version in English</a></div></div><div><dl><dt>Try</dt><dd>Upload the sample product file as a seller</dd></dl><p class="n">In Thai. A demo, not a real product. All data is invented.</p></div></div>
-      <div class="im first"><img class="full" src="assets/work/web-shelf.webp" alt="Seller product review table beside a shopper rewards screen, in Thai" loading="lazy" /></div></dialog>
+      <div class="im first"><img class="full" src="assets/work/web-shelf.webp" alt="Seller product review table beside a shopper rewards screen, in Thai" width="1440" height="900" loading="lazy" /></div></dialog>
     <dialog id="edusight" aria-labelledby="edusight-t"><div class="x"><button type="button" aria-label="Close"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" /></svg></button></div>
       <div class="dt"><h2 id="edusight-t">EduSight</h2><p class="r">Portfolio demo, 2026</p></div>
       <div class="db"><div><p>A coding academy sees the finished homework, not who got stuck. I built a monitor that reads each student’s editor session and flags what needs a teacher: a big paste, a panic delete, runs with almost no change.</p><p>Teachers get alerts and a question to ask. Parents get the same session as a progress story.</p><div class="act"><a class="btn k" href="edusight/original.html">Open the dashboard</a><a class="btn" href="edusight/index.html">Short version</a><a class="btn" href="edusight/demo.html">Record your own typing</a></div></div><div><dl><dt>Try</dt><dd>Switch between the teacher and parent views</dd></dl><p class="n">A demo, not a real product. All data is invented.</p></div></div>
-      <div class="im first"><img class="full" src="assets/work/web-edusight.webp" alt="A student’s editor session beside a teacher dashboard with an alert" loading="lazy" /></div></dialog>
+      <div class="im first"><img class="full" src="assets/work/web-edusight.webp" alt="A student’s editor session beside a teacher dashboard with an alert" width="1440" height="900" loading="lazy" /></div></dialog>
     <script>
       const grid = document.getElementById('grid');
       const filters = [...document.querySelectorAll('.tabs button')];
@@ -173,7 +176,66 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}
         grid.classList.toggle('all', !b.dataset.f);
         [...grid.children].forEach((li) => { li.hidden = Boolean(b.dataset.f) && li.dataset.k !== b.dataset.f; });
       }));
-      // A hero picture flies down to its own card while the page scrolls. Any scroll, touch or key ends the flight at once.
+      const glideIn = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const settle = (t) => 1 - Math.pow(1 - t, 3.2);
+      const still = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+      const cut = window.Intl && Intl.Segmenter ? new Intl.Segmenter('th') : null;
+      // Where every letter of an element sits on screen, by its centre.
+      const letters = (el) => {
+        const out = [];
+        const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        while (walk.nextNode()) {
+          const n = walk.currentNode;
+          const css = getComputedStyle(n.parentElement);
+          let i = 0;
+          for (const ch of cut ? [...cut.segment(n.data)].map((g) => g.segment) : [n.data]) {
+            const range = document.createRange();
+            range.setStart(n, i);
+            range.setEnd(n, i += ch.length);
+            const b = range.getBoundingClientRect();
+            if (ch.trim() && b.width) out.push({ ch, x: b.left + b.width / 2, y: b.top + b.height / 2, size: parseFloat(css.fontSize), css });
+          }
+        }
+        return out;
+      };
+      // Letters travel from one text to another. Equal letters move to their new place; the rest fade out or in.
+      const glide = (host, pairs, ease, lag) => {
+        const ink = document.createElement('div');
+        ink.className = 'ink';
+        ink.setAttribute('aria-hidden', 'true');
+        const all = [];
+        pairs.forEach(([a, b]) => {
+          const free = a.map((l, i) => ({ l, at: i / a.length }));
+          b.forEach((to, i) => {
+            const near = free.filter((f) => f.l.ch === to.ch).sort((m, n) => Math.abs(m.at - i / b.length) - Math.abs(n.at - i / b.length))[0];
+            if (near) free.splice(free.indexOf(near), 1);
+            all.push({ from: near && near.l, to, wait: lag * i / b.length });
+          });
+          free.forEach((f) => all.push({ from: f.l, wait: 0 }));
+        });
+        all.forEach((m) => {
+          const l = m.to || m.from;
+          m.el = document.createElement('span');
+          m.el.textContent = l.ch;
+          ['fontFamily', 'fontWeight', 'fontSize', 'color'].forEach((k) => { m.el.style[k] = l.css[k]; });
+          ink.append(m.el);
+        });
+        host.append(ink);
+        all.forEach((m) => { m.w = m.el.offsetWidth / 2; m.h = m.el.offsetHeight / 2; });
+        // t runs 0 to 1; dy moves the targets with the page; tilt is the angle the text starts at.
+        const draw = (t, dy = 0, tilt = 0) => all.forEach(({ from, to, wait, el, w, h }) => {
+          const p = ease(Math.max(0, (t - wait) / (1 - wait)));
+          const a = from || to;
+          const b = to || from;
+          const x = a.x + (b.x - a.x) * p;
+          const y = a.y + (b.y + (to ? dy : 0) - a.y) * p + (from ? 0 : (1 - p) * 60);
+          const size = a.size + (b.size - a.size) * p;
+          el.style.transform = `translate(${x - w}px,${y - h}px) rotate(${tilt * (1 - p)}deg) scale(${size / b.size})`;
+          el.style.opacity = from && to ? 1 : to ? Math.max(0, p * 5 - 4) : Math.max(0, 1 - t * 4);
+        });
+        return { el: ink, draw, remove: () => ink.remove() };
+      };
+      // A hero picture flies down to its own card while the page scrolls, then opens it. Any scroll, touch or key ends the flight at once.
       let land = null;
       document.querySelectorAll('[data-fly]').forEach((a) => a.addEventListener('click', (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
@@ -182,6 +244,7 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}
         const card = document.getElementById('card-' + a.dataset.fly);
         if (card.parentElement.hidden) filters[0].click();
         const pic = card.querySelector('img');
+        sheet(card.dataset.open).querySelector('.im.first img').loading = 'eager';
         const jump = (y) => scrollTo({ top: y, behavior: 'instant' });
         const y0 = scrollY;
         const r = card.getBoundingClientRect();
@@ -193,19 +256,22 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}
         const cx = box.left + box.width / 2;
         const cy = box.top + box.height / 2;
         const fly = src.cloneNode();
+        const label = [letters(a.querySelector('b')), letters(card.querySelector('h2'))];
         const stops = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'resize'];
         let frame = 0;
         const end = () => {
           cancelAnimationFrame(frame);
           stops.forEach((n) => removeEventListener(n, end));
           fly.remove();
+          ink.remove();
           card.classList.remove('gone');
           a.classList.remove('gone');
           land = null;
         };
-        if (matchMedia('(prefers-reduced-motion:reduce)').matches) { jump(y1); card.focus({ preventScroll: true }); return; }
+        if (still()) { jump(y1); open(card); return; }
         fly.className = 'fly';
         document.body.append(fly);
+        const ink = glide(document.body, [label], glideIn, 0.02);
         card.classList.add('gone');
         a.classList.add('gone');
         card.focus({ preventScroll: true });
@@ -215,7 +281,7 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}
         const time = Math.min(1100, 650 + (y1 - y0) * 0.25);
         const step = (now) => {
           const t = Math.min(1, Math.max(0, (now - t0) / time));
-          const p = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+          const p = glideIn(t);
           jump(y0 + (y1 - y0) * p);
           const to = pic.parentElement.getBoundingClientRect();
           const w = w0 + (to.width - w0) * p;
@@ -223,7 +289,8 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}
           const x = cx + (to.left + to.width / 2 - cx) * p;
           const y = cy + (to.top + to.height / 2 - cy) * p;
           fly.style.cssText = `width:${w}px;height:${h}px;border-radius:${12 + 4 * p}px;transform:translate(${x}px,${y}px) rotate(${tilt * (1 - p)}deg) translate(-50%,-50%)`;
-          if (t < 1) frame = requestAnimationFrame(step); else end();
+          ink.draw(t, y0 - scrollY, tilt);
+          if (t < 1) frame = requestAnimationFrame(step); else { end(); open(card); }
         };
         step(t0);
       }));
@@ -236,7 +303,71 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}
         document.querySelectorAll('dialog[open]').forEach((o) => o !== d && o.close());
         if (d && !d.open) { d.showModal(); d.scrollTop = 0; }
       };
-      document.addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) { b.focus({ preventScroll: true }); history.pushState(null, '', '#' + b.dataset.open); show(); } });
+      // The card's picture grows into the dialog: a white panel spreads from the card while the picture moves to its place inside.
+      const open = (card) => {
+        if (land) land();
+        const d = sheet(card.dataset.open);
+        const thumb = card.querySelector('img');
+        const real = d.querySelector('.im.first img');
+        const from = thumb.parentElement.getBoundingClientRect();
+        const edge = card.getBoundingClientRect();
+        const said = [card.querySelector('h2'), card.querySelector('.s')].map(letters);
+        card.focus({ preventScroll: true });
+        real.loading = 'eager';
+        history.pushState(null, '', '#' + d.id);
+        show();
+        if (still()) return;
+        const box = d.getBoundingClientRect();
+        const to = real.getBoundingClientRect();
+        const says = [d.querySelector('.dt h2'), d.querySelector('.dt .r')].map(letters);
+        const round = parseFloat(getComputedStyle(d).borderRadius) || 0;
+        const pan = document.createElement('div');
+        const near = thumb.cloneNode();
+        const far = real.cloneNode();
+        near.alt = far.alt = '';
+        pan.className = 'pan';
+        pan.append(near, far);
+        d.prepend(pan);
+        const ink = glide(d, said.map((l, i) => [l, says[i]]), settle, 0.12);
+        d.prepend(ink.el);
+        d.classList.add('grow');
+        card.classList.add('gone', 'up');
+        // If the large picture is still loading, the small one stands in for it.
+        if (!real.complete) real.style.background = `url("${thumb.src}") top/cover`;
+        const stops = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'resize'];
+        let frame = 0;
+        const end = () => {
+          cancelAnimationFrame(frame);
+          stops.forEach((n) => removeEventListener(n, end));
+          d.removeEventListener('close', end);
+          pan.remove();
+          ink.remove();
+          d.classList.remove('grow');
+          d.style.removeProperty('--in');
+          card.classList.remove('gone', 'up');
+          land = null;
+        };
+        land = end;
+        stops.forEach((n) => addEventListener(n, end, { passive: true }));
+        d.addEventListener('close', end);
+        const t0 = performance.now();
+        const step = (now) => {
+          const t = Math.min(1, Math.max(0, (now - t0) / 700));
+          const p = settle(t);
+          const mix = (a, b) => a + (b - a) * p;
+          const x = mix(edge.left, box.left);
+          const y = mix(edge.top, box.top);
+          pan.style.cssText = `left:${x}px;top:${y}px;width:${mix(edge.width, box.width)}px;height:${mix(edge.height, box.height)}px;border-radius:${mix(16, round)}px`;
+          const at = `left:${mix(from.left, to.left) - x}px;top:${mix(from.top, to.top) - y}px;width:${mix(from.width, to.width)}px;height:${mix(from.height, to.height)}px;border-radius:${mix(16, 12)}px`;
+          near.style.cssText = at;
+          far.style.cssText = at + `;opacity:${real.complete ? Math.min(1, p * 1.4) : 0}`;
+          ink.draw(t);
+          d.style.setProperty('--in', Math.max(0, (p - 0.93) * 14.3));
+          if (t < 1) frame = requestAnimationFrame(step); else end();
+        };
+        step(t0);
+      };
+      document.addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) open(b); });
       document.querySelectorAll('dialog').forEach((d) => {
         d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('.x button')) d.close(); });
         d.addEventListener('close', () => { if (location.hash.slice(1) === d.id) history.replaceState(null, '', location.pathname + location.search); });
