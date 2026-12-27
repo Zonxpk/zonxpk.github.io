@@ -5,10 +5,10 @@ Personal GitHub Pages site for Pakawat Smutkun.
 This repository is a collection of static portfolio pages and product case-study prototypes:
 
 - `/index.html` is the main portfolio landing page.
-- `/break-even/` is the **When? / กี่โมง?** cross-platform parody super-app case study with a live embedded build and architecture walkthrough.
-- `/edusight/` contains the CognitiveReplay / EduSight prototype and supporting assets.
-- `/thaimart/` contains the ThaiMart product-management case study prototype.
-- `/performance-management/` contains the performance-review decision-report prototype.
+- `/break-even/` is **When?**, a parody Thai super app: a home page with a playable order, plus how the real app is built.
+- `/edusight/` is **Code Replay** (first called EduSight): replay how a student wrote their code.
+- `/thaimart/` is **Shelf Ready** (first called ThaiMart): follow one bag from seller to store to shopper.
+- `/performance-management/` is **Pay Reason**: turn a 360 degree review into a raise and a reason.
 
 ## What’s inside
 
@@ -61,4 +61,4 @@ Then visit:
 
 - There is no build step for the root site.
 - The `edusight` folder has its own `package.json` for targeted testing and local serving.
-- Some `.bak` files are kept as backups while iterating on the ThaiMart prototype.
+- Some `.bak` files are kept as backups while iterating on the first Shelf Ready prototype.
