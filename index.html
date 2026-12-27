@@ -47,8 +47,8 @@ h1{font-size:clamp(56px,min(6.9vw,12.4svh),108px);letter-spacing:-.05em;line-hei
 .deal{position:absolute;inset:0}
 .fl{position:absolute;width:min(calc(var(--w)*1vw),calc(var(--w)*16.5px),calc(var(--w)*1.72svh));text-decoration:none;text-align:center;transform:translate(calc(var(--px,0)*1px),calc(var(--py,0)*1px)) rotate(var(--r));transition:transform .35s cubic-bezier(.2,.8,.3,1),box-shadow .35s;animation:deal .8s cubic-bezier(.2,.8,.25,1) calc(var(--i)*55ms) backwards}
 .fl:hover,.fl:focus-visible{transform:rotate(0) scale(1.05);z-index:2}
-.fl img,.fly{height:auto;aspect-ratio:8/5;object-fit:cover;object-position:top;border-radius:12px;box-shadow:0 0 0 1px rgba(20,22,30,.1),0 14px 34px rgba(24,20,40,.18)}.fl:hover img{box-shadow:0 0 0 1px rgba(20,22,30,.12),0 24px 50px rgba(24,20,40,.28)}.fl b{display:block;font-weight:600;font-size:15.5px;margin-top:9px;line-height:1.35}
-.fly{position:fixed;left:0;top:0;z-index:5;margin:0;pointer-events:none;transform-origin:0 0;will-change:transform}.gone :is(img,b,h2),.gone.up .s{opacity:0}
+.fl img{height:auto;aspect-ratio:8/5;object-fit:cover;object-position:top;border-radius:12px;box-shadow:0 0 0 1px rgba(20,22,30,.1),0 14px 34px rgba(24,20,40,.18)}.fl:hover img{box-shadow:0 0 0 1px rgba(20,22,30,.12),0 24px 50px rgba(24,20,40,.28)}.fl b{display:block;font-weight:600;font-size:15.5px;margin-top:9px;line-height:1.35}
+.gone :is(img,b,h2),.gone.up .s{opacity:0}
 .ink{position:fixed;inset:0;z-index:6;pointer-events:none}.ink>*{position:absolute;left:0;top:0;margin:0!important;transform-origin:0 0;will-change:transform}
 .pan{position:fixed;z-index:-1;overflow:hidden;background:#fff;pointer-events:none}.pan>*{position:absolute}.pan img{object-fit:cover;object-position:top}
 dialog.grow{background:none}dialog.grow>:not(.pan,.ink){opacity:var(--in,0)}dialog.grow>:is(.dt,.db),dialog.grow .im.first img{visibility:hidden}dialog.grow::backdrop{animation:dim .4s both}@keyframes dim{from{opacity:0}}
@@ -81,7 +81,7 @@ dialog{border:0;padding:0;margin:auto;width:min(1040px,calc(100vw - 48px));max-h
 @media(min-width:701px) and (max-width:980px){.fl{width:29vw}.stk{--s:68px;--band:21vw}.hero{padding:calc(21vw + 130px) 0 calc(21vw + 134px)}.fl[data-m]>b{padding:0 4px}}
 @media(max-width:700px){.w{padding:0 16px}body{font-size:16.5px}.tabs{gap:clamp(12px,5vw,22px);margin:8px 0 14px}.tabs button{font-size:clamp(15px,4.2vw,16.5px)}.tabs a{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.all li:first-child{grid-column:auto;grid-row:auto}.all li:first-child .t{aspect-ratio:8/5;flex:none;height:auto}.card .t{border-radius:12px}.card h2{font-size:15.5px;margin-top:7px}.card span.s{font-size:14.5px}
 section{grid-template-columns:1fr;margin-top:72px}section>h2{font-size:26px}.job,.sk{grid-template-columns:1fr}footer{margin-top:80px;padding:52px 0}.go{margin-top:28px}.sheet{--s:58px;gap:12px}
-dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}.dt{padding:24px 76px 4px 18px}.dt h2{font-size:26px}.db{grid-template-columns:1fr;gap:18px;padding:10px 18px 22px}.im{padding:0 18px 36px;gap:12px}dialog[open]{display:flex;flex-direction:column}dialog>*{flex:none}.db{order:1}.im:not(.first){order:2}.im.first{padding:14px 18px 8px}.im .ph{max-width:250px}.dt .r{text-wrap:balance}}
+html:has(dialog[open]){overflow:hidden}dialog{width:calc(100vw - 28px);max-width:none;max-height:calc(100dvh - 96px);border-radius:20px}.dt{padding:24px 76px 4px 18px}.dt h2{font-size:26px}.db{grid-template-columns:1fr;gap:18px;padding:10px 18px 22px}.im{padding:0 18px 36px;gap:12px}dialog[open]{display:flex;flex-direction:column}dialog>*{flex:none}.db{order:1}.im:not(.first){order:2}.im.first{padding:14px 18px 8px}.im .ph{max-width:250px}.dt .r{text-wrap:balance}}
 @media(min-width:981px) and (max-width:1300px){.mid{left:-1.3vw}.mid .act{gap:6px}.mid .btn{padding:0 14px;font-size:15px}}
 @media(min-width:981px) and (max-width:1120px){.mid{--pw:19vw;left:-.3vw}}
 @media(min-width:981px) and (max-height:700px){.stk .st:nth-child(7),.stk .st:nth-child(9){display:none}.stk .st:nth-child(10),.stk .st:nth-child(14){--y:84%!important}.stk .st:nth-child(5){--x:75%!important}}
@@ -176,7 +176,6 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}
         grid.classList.toggle('all', !b.dataset.f);
         [...grid.children].forEach((li) => { li.hidden = Boolean(b.dataset.f) && li.dataset.k !== b.dataset.f; });
       }));
-      const glideIn = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
       const settle = (t) => 1 - Math.pow(1 - t, 3.2);
       const still = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
       const words = (el) => {
@@ -185,8 +184,9 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}
         return range.getBoundingClientRect();
       };
       const spot = (el) => ({ el, box: words(el), size: parseFloat(getComputedStyle(el).fontSize) });
+      const rows = (el) => Math.round(el.offsetHeight / parseFloat(getComputedStyle(el).lineHeight));
       // Whole text blocks travel together, one block per pair. If the words or line breaks differ, one block fades into the other on the way.
-      const carry = (host, pairs, ease) => {
+      const carry = (host, pairs) => {
         const ink = document.createElement('div');
         ink.className = 'ink';
         ink.setAttribute('aria-hidden', 'true');
@@ -202,89 +202,25 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}
           return { el: c, size: from.size, x: b.left, y: b.top };
         };
         const all = pairs.map(([a, b]) => {
-          const same = a.el.textContent === b.el.textContent && Math.round(a.box.height / a.size) === Math.round(b.box.height / b.size);
-          return { a, b, near: same ? null : copy(a), far: copy(b) };
+          const same = !a.el || a.el.textContent === b.el.textContent && rows(a.el) === rows(b.el);
+          return { a, b, fade: !a.el || !same, near: same ? null : copy(a), far: copy(b) };
         });
-        // t runs 0 to 1; dy moves the targets with the page; tilt is the angle the text starts at.
-        const draw = (t, dy = 0, tilt = 0) => {
-          const p = ease(t);
+        // p runs 0 to 1; tilt is the angle the text starts at.
+        const draw = (p, tilt) => {
           const put = (c, x, y, size) => { c.el.style.transform = `translate(${x - c.x * size / c.size}px,${y - c.y * size / c.size}px) rotate(${tilt * (1 - p)}deg) scale(${size / c.size})`; };
-          all.forEach(({ a, b, near, far }) => {
+          all.forEach(({ a, b, fade, near, far }) => {
             const x = a.box.left + (b.box.left - a.box.left) * p;
-            const y = a.box.top + (b.box.top + dy - a.box.top) * p;
+            const y = a.box.top + (b.box.top - a.box.top) * p;
             const size = a.size + (b.size - a.size) * p;
             put(far, x, y, size);
+            if (fade) far.el.style.opacity = Math.max(0, p * 2 - 1);
             if (!near) return;
             put(near, x, y, size);
             near.el.style.opacity = Math.max(0, 1 - p * 2);
-            far.el.style.opacity = Math.max(0, p * 2 - 1);
           });
         };
         return { draw, remove: () => ink.remove() };
       };
-      // A hero picture flies down to its own card while the page scrolls, then opens it. Any scroll, touch or key ends the flight at once.
-      let land = null;
-      document.querySelectorAll('[data-fly]').forEach((a) => a.addEventListener('click', (e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-        e.preventDefault();
-        if (land) land();
-        const card = document.getElementById('card-' + a.dataset.fly);
-        if (card.parentElement.hidden) filters[0].click();
-        const pic = card.querySelector('img');
-        sheet(card.dataset.open).querySelector('.im.first img').loading = 'eager';
-        const jump = (y) => scrollTo({ top: y, behavior: 'instant' });
-        const y0 = scrollY;
-        const r = card.getBoundingClientRect();
-        const y1 = Math.max(0, Math.min(y0 + r.top - Math.max(24, (innerHeight - r.height) / 2), document.documentElement.scrollHeight - innerHeight));
-        const src = a.querySelector('img');
-        const box = src.getBoundingClientRect();
-        const tilt = parseFloat(getComputedStyle(a).getPropertyValue('--r')) || 0;
-        const w0 = src.offsetWidth;
-        const cx = box.left + box.width / 2;
-        const cy = box.top + box.height / 2;
-        const fly = src.cloneNode();
-        const label = [spot(a.querySelector('b')), spot(card.querySelector('h2'))];
-        const stops = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'resize'];
-        let frame = 0;
-        let late = 0;
-        const end = () => {
-          cancelAnimationFrame(frame);
-          clearTimeout(late);
-          stops.forEach((n) => removeEventListener(n, end));
-          fly.remove();
-          ink.remove();
-          card.classList.remove('gone');
-          a.classList.remove('gone');
-          land = null;
-        };
-        if (still()) { jump(y1); open(card); return; }
-        fly.className = 'fly';
-        document.body.append(fly);
-        const ink = carry(document.body, [label], glideIn);
-        card.classList.add('gone');
-        a.classList.add('gone');
-        card.focus({ preventScroll: true });
-        land = end;
-        stops.forEach((n) => addEventListener(n, end, { passive: true }));
-        const t0 = performance.now();
-        const time = Math.min(1100, 650 + (y1 - y0) * 0.25);
-        // If the browser stops drawing, the project still opens.
-        late = setTimeout(() => { end(); jump(y1); open(card); }, time + 500);
-        const step = (now) => {
-          const t = Math.min(1, Math.max(0, (now - t0) / time));
-          const p = glideIn(t);
-          jump(y0 + (y1 - y0) * p);
-          const to = pic.parentElement.getBoundingClientRect();
-          const w = w0 + (to.width - w0) * p;
-          const h = w0 * 0.625 + (to.height - w0 * 0.625) * p;
-          const x = cx + (to.left + to.width / 2 - cx) * p;
-          const y = cy + (to.top + to.height / 2 - cy) * p;
-          fly.style.cssText = `width:${w}px;height:${h}px;border-radius:${12 + 4 * p}px;transform:translate(${x}px,${y}px) rotate(${tilt * (1 - p)}deg) translate(-50%,-50%)`;
-          ink.draw(t, y0 - scrollY, tilt);
-          if (t < 1) frame = requestAnimationFrame(step); else { end(); open(card); }
-        };
-        step(t0);
-      }));
       // Each project has its own address (#pay-reason), so a card can be linked to directly.
       const sheet = (id) => { const d = id && document.getElementById(id); return d && d.matches('dialog') ? d : null; };
       const show = () => {
@@ -294,41 +230,65 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}
         document.querySelectorAll('dialog[open]').forEach((o) => o !== d && o.close());
         if (d && !d.open) { d.showModal(); d.scrollTop = 0; }
       };
-      // The card rearranges into the dialog: panel, picture, title and text move as whole blocks, together.
-      const open = (card) => {
+      let land = null;
+      const jump = (y) => scrollTo({ top: y, behavior: 'instant' });
+      // A hero picture or a card rearranges into the dialog: panel, picture, title and text move as whole blocks, together.
+      // From the hero, the page scrolls to the project's card behind it at the same time. Any scroll, touch or key finishes at once.
+      const open = (from, card) => {
         if (land) land();
+        const hero = from !== card;
+        if (hero && card.parentElement.hidden) filters[0].click();
         const d = sheet(card.dataset.open);
-        const thumb = card.querySelector('img');
         const real = d.querySelector('.im.first img');
-        const from = thumb.parentElement.getBoundingClientRect();
-        const edge = card.getBoundingClientRect();
-        const said = [card.querySelector('h2'), card.querySelector('.s')].map(spot);
+        const thumb = from.querySelector('img');
+        const title = spot(from.querySelector(hero ? 'b' : 'h2'));
+        const turn = new DOMMatrix(getComputedStyle(from).transform);
+        const tilt = Math.atan2(turn.b, turn.a) * 180 / Math.PI;
+        const zoom = Math.hypot(turn.a, turn.b);
+        // The tile and its picture as they would sit without the tilt.
+        const out = from.getBoundingClientRect();
+        const wide = from.offsetWidth * zoom;
+        const tall = from.offsetHeight * zoom;
+        const edge = { left: out.left + (out.width - wide) / 2, top: out.top + (out.height - tall) / 2, width: wide, height: tall };
+        const pic = hero ? { left: edge.left, top: edge.top, width: wide, height: thumb.offsetHeight * zoom } : thumb.parentElement.getBoundingClientRect();
+        const y0 = scrollY;
+        const r = card.getBoundingClientRect();
+        const y1 = hero ? Math.max(0, Math.min(y0 + r.top - Math.max(24, (innerHeight - r.height) / 2), document.documentElement.scrollHeight - innerHeight)) : y0;
+        const quote = hero ? null : spot(card.querySelector('.s'));
         card.focus({ preventScroll: true });
         real.loading = 'eager';
+        // The address changes while the page is at the card, so Back returns there.
+        jump(y1);
         history.pushState(null, '', '#' + d.id);
         show();
         if (still()) return;
+        jump(y0);
         const box = d.getBoundingClientRect();
         const to = real.getBoundingClientRect();
-        const says = [d.querySelector('.dt h2'), d.querySelector('.dt .r')].map(spot);
-        const round = parseFloat(getComputedStyle(d).borderRadius) || 0;
         const main = d.querySelector('.db');
         const seat = main.getBoundingClientRect();
+        const says = [d.querySelector('.dt h2'), d.querySelector('.dt .r')].map(spot);
+        // The subtitle and description hang under the title, so they never cross it.
+        const dx = title.box.left - says[0].box.left;
+        const dy = title.box.top - says[0].box.top;
+        const said = [title, quote || { box: { left: says[1].box.left + dx, top: says[1].box.top + dy }, size: says[1].size }];
+        const round = parseFloat(getComputedStyle(d).borderRadius) || 0;
         const text = main.cloneNode(true);
-        const pan = document.createElement('div');
-        pan.inert = true;
         const near = thumb.cloneNode();
         const far = real.cloneNode();
         near.alt = far.alt = '';
+        const pan = document.createElement('div');
         pan.className = 'pan';
+        pan.inert = true;
         pan.append(text, near, far);
         d.prepend(pan);
-        const ink = carry(d, said.map((l, i) => [l, says[i]]), settle);
+        const ink = carry(d, said.map((a, i) => [a, says[i]]));
         d.classList.add('grow');
-        card.classList.add('gone', 'up');
+        from.classList.add('gone', 'up');
         // The small picture stays behind the large one, in case that is still loading.
         real.style.background = `url("${thumb.src}") top/cover`;
         const stops = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'resize'];
+        const time = hero ? 850 : 600;
         let frame = 0;
         let late = 0;
         const end = () => {
@@ -340,33 +300,40 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}
           ink.remove();
           d.classList.remove('grow');
           d.style.removeProperty('--in');
-          card.classList.remove('gone', 'up');
+          from.classList.remove('gone', 'up');
+          if (hero) jump(y1);
           land = null;
         };
         land = end;
         stops.forEach((n) => addEventListener(n, end, { passive: true }));
         d.addEventListener('close', end);
-        late = setTimeout(end, 1100);
+        // If the browser stops drawing, the dialog still finishes opening.
+        late = setTimeout(end, time + 500);
         const t0 = performance.now();
         const step = (now) => {
-          const t = Math.min(1, Math.max(0, (now - t0) / 600));
+          const t = Math.min(1, Math.max(0, (now - t0) / time));
           const p = settle(t);
           const mix = (a, b) => a + (b - a) * p;
+          if (hero) jump(mix(y0, y1));
           const x = mix(edge.left, box.left);
           const y = mix(edge.top, box.top);
-          pan.style.cssText = `left:${x}px;top:${y}px;width:${mix(edge.width, box.width)}px;height:${mix(edge.height, box.height)}px;border-radius:${mix(16, round)}px`;
-          const at = `left:${mix(from.left, to.left) - x}px;top:${mix(from.top, to.top) - y}px;width:${mix(from.width, to.width)}px;height:${mix(from.height, to.height)}px;border-radius:${mix(16, 12)}px`;
+          pan.style.cssText = `left:${x}px;top:${y}px;width:${mix(edge.width, box.width)}px;height:${mix(edge.height, box.height)}px;border-radius:${mix(16, round)}px;background:rgba(255,255,255,${Math.min(1, p * 8)});transform:rotate(${tilt * (1 - p)}deg)`;
+          const at = `left:${mix(pic.left, to.left) - x}px;top:${mix(pic.top, to.top) - y}px;width:${mix(pic.width, to.width)}px;height:${mix(pic.height, to.height)}px;border-radius:${mix(hero ? 12 : 16, 12)}px`;
           near.style.cssText = at;
           far.style.cssText = at + `;opacity:${real.complete ? Math.min(1, p * 1.4) : 0}`;
-          ink.draw(t);
-          // The description hangs under the title, so the two never cross.
-          text.style.cssText = `left:${seat.left + (said[0].box.left - says[0].box.left) * (1 - p) - x}px;top:${seat.top + (said[0].box.top - says[0].box.top) * (1 - p) - y}px;width:${seat.width}px;opacity:${Math.min(1, Math.max(0, p * 2 - 0.6))}`;
+          ink.draw(p, tilt);
+          text.style.cssText = `left:${seat.left + dx * (1 - p) - x}px;top:${seat.top + dy * (1 - p) - y}px;width:${seat.width}px;opacity:${Math.min(1, Math.max(0, p * 2 - 0.6))}`;
           d.style.setProperty('--in', Math.max(0, (p - 0.93) * 14.3));
           if (t < 1) frame = requestAnimationFrame(step); else end();
         };
         step(t0);
       };
-      document.addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) open(b); });
+      document.querySelectorAll('[data-fly]').forEach((a) => a.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        e.preventDefault();
+        open(a, document.getElementById('card-' + a.dataset.fly));
+      }));
+      document.addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) open(b, b); });
       document.querySelectorAll('dialog').forEach((d) => {
         d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('.x button')) d.close(); });
         d.addEventListener('close', () => { if (location.hash.slice(1) === d.id) history.replaceState(null, '', location.pathname + location.search); });
