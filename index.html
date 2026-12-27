@@ -246,8 +246,10 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}
         const label = [spot(a.querySelector('b')), spot(card.querySelector('h2'))];
         const stops = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'resize'];
         let frame = 0;
+        let late = 0;
         const end = () => {
           cancelAnimationFrame(frame);
+          clearTimeout(late);
           stops.forEach((n) => removeEventListener(n, end));
           fly.remove();
           ink.remove();
@@ -266,6 +268,8 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}
         stops.forEach((n) => addEventListener(n, end, { passive: true }));
         const t0 = performance.now();
         const time = Math.min(1100, 650 + (y1 - y0) * 0.25);
+        // If the browser stops drawing, the project still opens.
+        late = setTimeout(() => { end(); jump(y1); open(card); }, time + 500);
         const step = (now) => {
           const t = Math.min(1, Math.max(0, (now - t0) / time));
           const p = glideIn(t);
@@ -326,8 +330,10 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}
         real.style.background = `url("${thumb.src}") top/cover`;
         const stops = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'resize'];
         let frame = 0;
+        let late = 0;
         const end = () => {
           cancelAnimationFrame(frame);
+          clearTimeout(late);
           stops.forEach((n) => removeEventListener(n, end));
           d.removeEventListener('close', end);
           pan.remove();
@@ -340,6 +346,7 @@ dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}
         land = end;
         stops.forEach((n) => addEventListener(n, end, { passive: true }));
         d.addEventListener('close', end);
+        late = setTimeout(end, 1100);
         const t0 = performance.now();
         const step = (now) => {
           const t = Math.min(1, Math.max(0, (now - t0) / 600));
