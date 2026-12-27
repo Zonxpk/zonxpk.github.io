@@ -1,0 +1,34 @@
+/* Shared by the three company demos. Grey is normal. Colour means a person is needed. */
+*{box-sizing:border-box;margin:0}
+:root{--bg:#e9ebed;--panel:#fff;--soft:#f4f5f6;--ink:#1a1e23;--mut:#555d66;--line:#cdd2d7;--warn:#8a4b00;--warnbg:#ffe9c2;--warnfill:#f0a020;--bad:#a8200f;--badbg:#fde4df;--badfill:#d9381e}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.45 "IBM Plex Sans","IBM Plex Sans Thai",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-weight:600;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}p{text-wrap:pretty}
+ul,ol,dl{list-style:none;padding:0}dd{margin:0}a{color:inherit}
+button,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #1d5fd1;outline-offset:2px}
+.top{background:#1f252b;color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding:6px 24px}
+.top b{font-weight:600;font-size:16px;margin-right:auto}.top a{min-height:44px;display:inline-flex;align-items:center;font-size:14px}
+.as{display:flex;align-items:center;gap:8px;font-size:14px}.as select{min-height:36px;background:#323a42;color:#fff;border:1px solid #68727c;border-radius:4px;padding:0 8px}
+.note{background:#d9dde0;padding:7px 24px;font-size:13.5px}
+.page{max-width:1480px;margin:auto;padding:20px 24px 48px}
+.head{display:flex;flex-wrap:wrap;align-items:end;gap:12px 32px;margin-bottom:16px}.head>div:first-child{flex:1 1 420px}.head h1{font-size:28px}.head p{color:var(--mut);margin-top:4px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;min-width:0}.panel>h2{font-size:15px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.btn{min-height:40px;padding:0 14px;border-radius:4px;border:1px solid #8a939c;background:#fff;font-weight:500}.btn:hover{background:var(--soft)}
+.btn.k{background:var(--ink);border-color:var(--ink);color:#fff}.btn.k:hover{background:#363d45}
+.btn:disabled,.btn.k:disabled:hover{background:#e4e7ea;border-color:#d0d5d9;color:#626a73;cursor:not-allowed}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.why{font-size:14px;color:var(--mut);margin-top:8px}
+.tag{display:inline-block;padding:2px 8px;border-radius:3px;font-size:13.5px;font-weight:500;background:#e6e9ec;white-space:nowrap}.tag.warn{background:var(--warnbg);color:var(--warn)}.tag.bad{background:var(--badbg);color:var(--bad)}
+.rows button{display:grid;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #e3e6e9;padding:10px 16px;gap:2px 14px;align-items:center;min-height:52px}
+.rows li:last-child button{border-bottom:0}.rows button:hover{background:var(--soft)}.rows [aria-current=true]{background:#e4e9ee;box-shadow:inset 4px 0 var(--ink)}
+.rows small,.sub{font-size:14px;color:var(--mut)}
+.body{padding:16px}.body h3{font-size:20px}.body h4{font-size:15px;font-weight:600;margin:20px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:15px}th{font-weight:500;color:var(--mut);text-align:left}th,td{padding:7px 8px;border-bottom:1px solid #e3e6e9}th:first-child,td:first-child{padding-left:0}.n{text-align:right}
+.hit td,.hit th{background:var(--badbg);color:var(--bad);font-weight:600}.hit th:first-child{box-shadow:-8px 0 var(--badbg)}
+.log li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid #e3e6e9;font-size:14.5px}.log time{color:var(--mut)}
+textarea,.field{width:100%;border:1px solid #8a939c;border-radius:4px;padding:8px;background:#fff;min-height:40px}label.l{display:block;font-weight:500;margin:14px 0 4px}
+.stick{position:sticky;top:16px}
+.brief{max-width:1480px;margin:auto;padding:0 24px 64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px}.brief h2{font-size:22px;margin-bottom:8px}.brief p+p{margin-top:8px}.brief li{padding:7px 0;border-bottom:1px solid var(--line)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1000px){.stick{position:static}}
+@media(max-width:760px){.top,.note{padding-left:16px;padding-right:16px}.page{padding:16px 12px 32px}.head h1{font-size:24px}.btn{min-height:44px}.as{width:100%;order:1;padding-bottom:8px}.as select{flex:1;min-height:44px}.brief{grid-template-columns:1fr;padding:0 16px 48px;gap:28px}}

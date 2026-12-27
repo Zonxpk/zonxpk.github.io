@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Branch reporting: a rebuilt CP ORIGIN workflow</title>
+<meta name="description" content="A working rebuild of monthly occupancy reporting for 2,000+ branches, with invented data.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="desk.css">
+<style>
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:16px;align-items:start}
+.big{display:flex;flex-wrap:wrap;gap:4px 32px;padding:14px 16px 0;align-items:baseline}.big b{font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1.1}.big span{color:var(--mut)}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px;padding:14px 16px 18px}.map h3{font-size:14px;font-weight:500;color:var(--mut);margin-bottom:6px}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,8px);gap:2px}.cells i,.cells button{width:8px;height:8px;background:#c3c9cf;border:0;padding:0;display:block}
+.cells button{background:var(--badfill);transform:scale(1.9);border-radius:1px;box-shadow:0 0 0 1px #fff;position:relative}.cells button[data-s=missing]{background:var(--warnfill)}.cells button[data-s=approve],.cells button[data-s=branch]{background:#fff;box-shadow:0 0 0 1.5px var(--ink)}.cells button[data-s=clear]{background:var(--ink);transform:none;box-shadow:none}.cells button[aria-current=true]{outline:2px solid var(--ink);outline-offset:2px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;padding:0 16px 14px;font-size:14px;color:var(--mut)}.key i{display:inline-block;width:11px;height:11px;margin-right:6px;background:#c3c9cf}
+.rows button{grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) 124px}.rows .tag{justify-self:end}.rows b{font-weight:600;display:block}
+.left{display:grid;gap:16px}.rep td,.rep th{padding-left:16px!important}.rep td:last-child,.rep th:last-child{padding-right:16px}.rep{overflow-x:auto}
+@media(max-width:1000px){.desk{grid-template-columns:minmax(0,1fr)}.left{display:contents}.left>:last-child{order:1}}
+@media(max-width:760px){.map{grid-template-columns:1fr 1fr;gap:12px 16px}.cells{grid-template-columns:repeat(auto-fill,5px);gap:1.5px}.cells i,.cells button{width:5px;height:5px}.rows button{grid-template-columns:minmax(0,1fr) auto}.rows button>span:nth-child(2){grid-row:2;grid-column:1/-1}.rep td,.rep th{padding:8px 6px!important;font-size:14px}.rep td:first-child,.rep th:first-child{padding-left:14px!important}.rep .opt{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><b>Branch reporting</b><span class="as"><label for="user">Working as</label><select id="user"><option value="nida">Nida, HQ analyst</option><option value="krit">Krit, approver</option></select></span><a href="../index.html#mall">Back to portfolio</a></header>
+<p class="note">Rebuilt for this portfolio with invented branches, people and figures. It is not CP ORIGIN’s real system.</p>
+<main class="page">
+  <div class="head"><div><h1>July 2026 occupancy report</h1><p id="line" role="status"></p></div><div id="lock"></div></div>
+  <div class="desk">
+    <div class="left">
+      <section class="panel" aria-label="All branches"><div class="big" id="big"></div><div class="map" id="map"></div>
+        <p class="key"><span><i></i>Passed every rule</span><span><i style="background:var(--badfill)"></i>Failed a rule</span><span><i style="background:var(--warnfill)"></i>Not sent</span><span><i style="background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)"></i>Waiting on someone</span><span><i style="background:var(--ink)"></i>Fixed</span></p></section>
+      <section class="panel"><h2>Needs a person</h2><ul class="rows" id="list"></ul></section>
+      <section class="panel"><h2>Report so far</h2><div class="rep" id="report"></div></section>
+    </div>
+    <section class="panel stick" id="detail" aria-label="Selected branch"></section>
+  </div>
+</main>
+<section class="brief">
+  <div><h2>What I built at CP ORIGIN</h2><p>Headquarters needed one occupancy report from 2,000+ branches. Teams copied figures between spreadsheets by hand.</p><p>I automated the branch templates, tracked who had sent theirs, checked records against common rules and combined them into one report.</p></div>
+  <div><h2>What I added for this demo</h2><ul><li>Two people. Whoever changes a figure cannot approve it.</li><li>A history that only grows. A refused change stays on record.</li><li>A lock. The approver can close July only when nothing is open.</li></ul></div>
+</section>
+<script src="desk.js"></script><script src="reporting.js"></script>
+<script>
+const R = Reporting, $ = (id) => document.getElementById(id), num = (n) => n.toLocaleString('en');
+let s = R.start();
+const label = (r) => ({ open: R.info(r.id).sent ? ['Failed a rule', 'bad'] : ['Not sent', 'warn'], approve: ['Needs approval', ''], branch: ['With the branch', ''], clear: ['Fixed', ''] }[r.state]);
+// 2,016 squares, one per branch. They are drawn once; only the six exceptions change.
+$('map').innerHTML = Object.entries(R.REGIONS).map(([name, [n]]) => {
+  const spots = Object.fromEntries(R.BRANCHES.filter((b) => b.region === name).map((b) => [b.spot, b.id]));
+  return `<div><h3>${name}, ${n}</h3><div class="cells">${Array.from({ length: n }, (_, i) => (spots[i] ? `<button type="button" tabindex="-1" data-pick="${spots[i]}" aria-label="${spots[i]}"></button>` : '<i></i>')).join('')}</div></div>`;
+}).join('');
+function detail(r) {
+  const b = R.info(r.id), hist = s.history.filter((h) => h.id === r.id), krit = s.user === 'krit';
+  const btn = (act, text, k, off) => `<button class="btn ${k ? 'k' : ''}" type="button" data-act="${act}" data-key="${act}" ${off ? 'disabled' : ''}>${text}</button>`;
+  let acts = '', why = '';
+  if (s.locked) why = 'July is locked. Figures can no longer change.';
+  else if (r.state === 'open') { acts = (b.fix !== undefined ? btn('fix', `Change to ${num(b.fix)}`, 1) : '') + btn('ask', b.sent ? 'Send back to branch' : 'Send reminder', b.fix === undefined); if (b.fix !== undefined) why = 'A change needs approval from a second person.'; }
+  else if (r.state === 'approve') { acts = btn('approve', 'Approve change', 1, !krit || r.maker === s.user) + btn('refuse', 'Refuse', 0, !krit || r.maker === s.user); why = r.maker === s.user ? 'You made this change, so someone else must approve it.' : krit ? `${R.PEOPLE[r.maker].name} made this change.` : 'Only the approver can approve this.'; }
+  if (r.state === 'approve' && !s.locked) acts += `<button class="btn" type="button" data-user="${krit ? 'nida' : 'krit'}" data-key="user">Work as ${krit ? 'Nida' : 'Krit'}</button>`;
+  if (!s.locked && r.state === 'branch') { acts = btn('reply', 'Play the branch’s reply', 1); why = 'In real use you would wait. Here you can skip ahead.'; }
+  else if (!s.locked && r.state === 'clear') why = 'Nothing left to do. This branch is counted in the report.';
+  const [text, tone] = label(r);
+  return `<div class="body"><span class="tag ${tone}">${text}</span><h3 style="margin-top:10px" tabindex="-1" data-fallback>${b.name}</h3><p class="sub">${b.id}, ${b.region}</p>
+    <h4>${b.problem}</h4><p>${b.hint}</p>
+    <table style="margin-top:12px"><thead><tr><th scope="col">Figure</th><th class="n" scope="col">June</th><th class="n" scope="col">July</th></tr></thead><tbody>${R.FIELDS.map((f, i) => `<tr class="${r.state === 'open' && i === b.bad ? 'hit' : ''}"><th scope="row">${f}</th><td class="n">${num(b.june[i])}</td><td class="n">${r.data ? (b.sent && r.data[i] !== b.sent[i] ? `<s>${num(b.sent[i])}</s> <b>${num(r.data[i])}</b>` : num(r.data[i])) : 'Not sent'}</td></tr>`).join('')}</tbody></table>
+    ${acts ? `<div class="acts">${acts}</div>` : ''}<p class="why">${why}</p>
+    <h4>History</h4>${hist.length ? Desk.lines(hist) : '<p class="sub">No one has touched this branch yet.</p>'}</div>`;
+}
+function render() {
+  const left = R.left(s), rep = R.report(s), sum = (k) => rep.reduce((t, r) => t + r[k], 0), krit = s.user === 'krit';
+  $('line').textContent = s.locked ? 'Locked by Krit. This is the final version.' : left ? `Only ${left} of 2,016 branches ${left === 1 ? 'needs' : 'need'} a person. The rest passed.` : 'Every branch is in. The approver can lock the report.';
+  Desk.draw($('lock'), `<button class="btn k" type="button" data-act="lock" data-key="lock" ${left || !krit || s.locked ? 'disabled' : ''}>${s.locked ? 'July is locked' : 'Lock July report'}</button><p class="why">${s.locked ? '' : left ? `${left} still open` : krit ? 'Ready to lock' : '<button class="btn" type="button" data-user="krit" data-key="locker">Work as Krit</button>'}</p>`);
+  $('big').innerHTML = `<div><b>${(sum('occupied') / sum('leasable') * 100).toFixed(2)}%</b> <span>occupied</span></div><div><b>${num(sum('counted'))}</b> <span>of 2,016 branches counted</span></div>`;
+  s.rows.forEach((r) => { const c = $('map').querySelector(`[data-pick="${r.id}"]`); c.dataset.s = r.state === 'open' && !R.info(r.id).sent ? 'missing' : r.state; c.setAttribute('aria-current', r.id === s.pick); });
+  Desk.draw($('list'), s.rows.map((r) => { const b = R.info(r.id), [t, tone] = label(r); return `<li><button type="button" data-pick="${r.id}" data-key="${r.id}" aria-current="${r.id === s.pick}"><span><b>${b.name}</b><small>${b.id}</small></span><span>${b.problem}</span><span class="tag ${tone}">${t}</span></button></li>`; }).join(''));
+  $('report').innerHTML = `<table><thead><tr><th scope="col">Region</th><th class="n" scope="col">Counted</th><th class="n opt" scope="col">Leasable sqm</th><th class="n" scope="col">Occupied sqm</th><th class="n" scope="col">Occupied</th></tr></thead><tbody>${rep.map((r) => `<tr><td>${r.name}</td><td class="n">${r.counted} of ${r.branches}</td><td class="n opt">${num(r.leasable)}</td><td class="n">${num(r.occupied)}</td><td class="n">${(r.occupied / r.leasable * 100).toFixed(2)}%</td></tr>`).join('')}</tbody></table>`;
+  Desk.draw($('detail'), detail(s.rows.find((r) => r.id === s.pick)));
+}
+document.addEventListener('click', (e) => {
+  const u = e.target.closest('[data-user]'), p = e.target.closest('[data-pick]'), a = e.target.closest('[data-act]');
+  if (p) { s = R.next(s, 'pick', { id: p.dataset.pick }); render(); if (innerWidth <= 1000) $('detail').scrollIntoView({ block: 'start' }); }
+  if (u) as(u.dataset.user);
+  if (a) { s = R.next(s, a.dataset.act); render(); }
+});
+const as = (user) => { s = R.next(s, 'user', { user }); $('user').value = user; render(); };
+$('user').addEventListener('change', (e) => as(e.target.value));
+as('nida');
+</script>
+</body>
+</html>

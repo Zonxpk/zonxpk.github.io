@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Identity review: a rebuilt blockfint prototype</title>
+<meta name="description" content="A working rebuild of an identity check review desk, with invented people.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="desk.css">
+<style>
+.desk{display:grid;grid-template-columns:300px minmax(0,1fr) 360px;gap:16px;align-items:start}
+.rows button{grid-template-columns:minmax(0,1fr) auto}.rows b{display:block;font-weight:600}.rows .tag{justify-self:end}
+.pics{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);gap:12px;margin-top:14px}.pics figure{margin:0}.pics svg{display:block;width:100%;height:auto;border-radius:4px;background:#dfe3e7}.pics figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.chk{margin-top:18px;border-top:1px solid #e3e6e9}.chk li{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1.3fr);gap:2px 10px;padding:9px 0;border-bottom:1px solid #e3e6e9;align-items:baseline}.chk li span:last-child{color:var(--mut)}
+.chk .no{background:var(--badbg);box-shadow:-16px 0 var(--badbg),16px 0 var(--badbg);color:var(--bad);font-weight:600}.chk .no span:last-child{color:var(--bad);font-weight:400}
+.idn{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:12px}.idn b{font-size:17px;font-weight:600}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600;padding:0;margin-bottom:8px}.opt{display:flex;gap:10px;align-items:center;min-height:44px;border-bottom:1px solid #e3e6e9;cursor:pointer}.opt input{width:18px;height:18px;accent-color:var(--ink);margin:0}
+@media(max-width:1180px){.desk{grid-template-columns:260px minmax(0,1fr)}.desk>#decide{grid-column:2}}
+@media(max-width:760px){.desk{grid-template-columns:minmax(0,1fr)}.desk>#decide{grid-column:auto}.chk li{grid-template-columns:20px minmax(0,1fr)}.chk li span:last-child{grid-column:2}}
+</style>
+</head>
+<body>
+<header class="top"><b>Identity review</b><span class="as"><label for="user">Working as</label><select id="user"><option value="mali">Mali, reviewer</option><option value="anan">Anan, senior reviewer</option></select></span><a href="../index.html#ekyc">Back to portfolio</a></header>
+<p class="note">Rebuilt for this portfolio. Every person, card and score is invented. It is not a blockfint or bank system.</p>
+<main class="page">
+  <div class="head"><div><h1>Cases that need a person</h1><p id="line" role="status"></p></div></div>
+  <div class="desk">
+    <section class="panel"><h2>Least time left first</h2><ul class="rows" id="list"></ul></section>
+    <section class="panel" id="detail" aria-label="Evidence"></section>
+    <section class="panel stick" id="decide" aria-label="Decision"></section>
+  </div>
+</main>
+<section class="brief">
+  <div><h2>What I did at blockfint</h2><p>Banking and lending clients needed to see how identity checks would fit their sign-up flow.</p><p>I turned their requirements into web and phone prototypes, and supported the integration talks.</p></div>
+  <div><h2>What I added for this demo</h2><ul><li>Approving past a failed check needs a second person.</li><li>Every decision needs a reason from a short list.</li><li>The ID number stays hidden. Opening it is recorded.</li></ul></div>
+</section>
+<script src="desk.js"></script><script src="identity.js"></script>
+<script>
+const I = Identity, $ = (id) => document.getElementById(id);
+let s = I.start(), plan = '', reason = '';
+const time = (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min`);
+const failed = (c) => I.checks(c).find((x) => !x.ok);
+const state = (r) => ({ open: [`${time(I.info(r.id).left)} left`, I.info(r.id).left < 60 ? 'warn' : ''], second: ['Second check', ''], done: [{ approve: 'Approved', reject: 'Rejected', retake: 'New photos' }[r.plan], ''] }[r.state]);
+const face = (x, y, k, c) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-46 62c4-30 24-38 46-38s42 8 46 38z" fill="#7d8791"/><path d="M-9 12h18v18c0 6-18 6-18 0z" fill="#aab2ba"/><ellipse rx="23" ry="28" cy="-6" fill="#c2c9cf"/><path d="${c % 2 ? 'M-26 4c-6-30 6-44 26-44s32 14 26 44c-2-16-8-24-14-26-10 6-26 6-32 4-4 6-6 14-6 22z' : 'M-25-6c-2-24 10-34 25-34s27 10 25 34c-4-10-8-14-12-16-12 4-24 2-30 0-4 4-6 8-8 16z'}" fill="#4a535c"/></g>`;
+const evidence = (c, r) => { const n = I.CASES.indexOf(c), num = r.seen.includes(s.user) ? c.idno : I.mask(c.idno);
+  return `<div class="body"><h3 tabindex="-1">${c.name}</h3><p class="sub">${c.id}</p>
+  <div class="pics"><figure><svg viewBox="0 0 316 200" role="img" aria-label="Drawing of an ID card for ${c.card}"><rect x="8" y="8" width="300" height="184" rx="10" fill="#f7f8f9" stroke="#aeb6bd"/><rect x="8" y="8" width="300" height="34" rx="10" fill="#cfd5da"/><text x="22" y="30" font-size="13" font-weight="600" fill="#1a1e23">Sample ID card</text><text x="22" y="70" font-size="12" fill="#555d66">Name</text><text x="22" y="87" font-size="14.5" font-weight="600" fill="#1a1e23">${c.card}</text><text x="22" y="112" font-size="12" fill="#555d66">ID number</text><text x="22" y="129" font-size="14.5" font-weight="600" fill="#1a1e23">${num}</text><text x="22" y="154" font-size="12" fill="#555d66">Expires</text><text x="22" y="171" font-size="14.5" font-weight="600" fill="#1a1e23">${c.expiry}</text><rect x="208" y="66" width="84" height="108" fill="#e1e5e8"/><svg x="208" y="66" width="84" height="108" viewBox="0 0 84 108">${face(42, 54, .9, n)}</svg></svg><figcaption>Card photo</figcaption></figure>
+  <figure><svg viewBox="0 0 200 200" role="img" aria-label="Drawing of a selfie with a face outline">${face(100, 112, 1.5, n)}<ellipse cx="100" cy="98" rx="52" ry="64" fill="none" stroke="#1a1e23" stroke-width="2" stroke-dasharray="7 6"/></svg><figcaption>Selfie, match ${c.face} of 100</figcaption></figure></div>
+  <div class="idn"><span>ID number</span><b>${num}</b>${r.seen.includes(s.user) ? '<span class="sub">Your view was recorded</span>' : '<button class="btn" type="button" data-act="reveal" data-key="reveal">Show full number</button>'}</div>
+  <ul class="chk">${I.checks(c).map((k) => `<li class="${k.ok ? '' : 'no'}"><span aria-hidden="true">${k.ok ? '✓' : '✕'}</span><span>${k.label}<span class="sr">${k.ok ? ', passed' : ', failed'}</span></span><span>${k.note}</span></li>`).join('')}</ul></div>`; };
+function decision(c, r) {
+  const hist = s.history.filter((h) => h.id === r.id), senior = s.user === 'anan', mine = r.maker === s.user;
+  let top;
+  if (r.state === 'open') top = `<fieldset><legend>Your decision</legend>${Object.entries({ approve: 'Approve', retake: 'Ask for new photos', reject: 'Reject' }).map(([k, t]) => `<label class="opt"><input type="radio" name="plan" value="${k}" data-key="p-${k}" ${plan === k ? 'checked' : ''}>${t}</label>`).join('')}</fieldset>
+    <label class="l" for="reason">Reason</label><select class="field" id="reason" data-key="reason" ${plan ? '' : 'disabled'}><option value="">Choose a reason</option>${(I.REASONS[plan] || []).map((t) => `<option ${t === reason ? 'selected' : ''}>${t}</option>`).join('')}</select>
+    <div class="acts"><button class="btn k" type="button" data-act="decide" data-key="decide" ${reason ? '' : 'disabled'}>${!plan ? 'Save decision' : plan === 'approve' ? 'Send for second check' : I.WORDS[plan][0].toUpperCase() + I.WORDS[plan].slice(1)}</button></div>
+    <p class="why">${plan === 'approve' ? `${failed(c).label}, so a senior reviewer must confirm.` : plan ? 'This takes effect at once.' : 'Pick a decision, then a reason.'}</p>`;
+  else if (r.state === 'second') top = `<h3 tabindex="-1" data-fallback>Waiting for a second check</h3><p>${I.PEOPLE[r.maker].name} wants to approve. Reason: ${r.reason}.</p><div class="acts"><button class="btn k" type="button" data-act="confirm" data-key="confirm" ${senior && !mine ? '' : 'disabled'}>Confirm approval</button><button class="btn" type="button" data-act="return" data-key="return" ${senior && !mine ? '' : 'disabled'}>Return case</button>${senior ? '' : '<button class="btn" type="button" data-user="anan" data-key="user">Work as Anan</button>'}</div><p class="why">${mine ? `You asked for this, so ${senior ? 'another senior reviewer' : 'someone else'} must confirm it.` : senior ? 'Look at the evidence yourself before you confirm.' : 'Only a senior reviewer can confirm.'}</p>`;
+  else top = `<h3 tabindex="-1" data-fallback>${state(r)[0]}</h3><p>Reason: ${r.reason}.</p><p class="why">This case is closed.</p>`;
+  return `<div class="body">${top}<h4>History</h4>${hist.length ? Desk.lines(hist) : '<p class="sub">No one has touched this case yet.</p>'}</div>`;
+}
+function render() {
+  const r = s.rows.find((x) => x.id === s.pick), c = I.info(s.pick), n = s.rows.filter((x) => x.state !== 'done').length;
+  $('line').textContent = n ? `${n} open. Each one failed exactly one check.` : 'Every case is closed.';
+  Desk.draw($('list'), s.rows.map((x) => { const k = I.info(x.id), [t, tone] = state(x); return `<li><button type="button" data-pick="${x.id}" data-key="${x.id}" aria-current="${x.id === s.pick}"><span><b>${k.name}</b><small>${failed(k).label}</small></span><span class="tag ${tone}">${t}</span></button></li>`; }).join(''));
+  Desk.draw($('detail'), evidence(c, r)); Desk.draw($('decide'), decision(c, r));
+}
+const as = (user) => { s = I.next(s, 'user', { user }); $('user').value = user; render(); };
+document.addEventListener('click', (e) => {
+  const u = e.target.closest('[data-user]'), p = e.target.closest('[data-pick]'), a = e.target.closest('[data-act]');
+  if (u) as(u.dataset.user);
+  if (p) { s = I.next(s, 'pick', { id: p.dataset.pick }); plan = ''; reason = ''; render(); if (innerWidth <= 760) $('detail').scrollIntoView({ block: 'start' }); }
+  if (a) { s = I.next(s, a.dataset.act, { plan, reason }); if (a.dataset.act !== 'reveal') { plan = ''; reason = ''; } render(); }
+});
+document.addEventListener('change', (e) => {
+  if (e.target.name === 'plan') { plan = e.target.value; reason = ''; render(); }
+  if (e.target.id === 'reason') { reason = e.target.value; render(); }
+  if (e.target.id === 'user') as(e.target.value);
+});
+as('mali');
+</script>
+</body>
+</html>
