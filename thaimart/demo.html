@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shelf Ready demo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23D62327'/%3E%3Cpath d='M6 13h12M8 9h8M10 17h4' stroke='%23fff' stroke-width='2.500' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shelf.css">
+<style>
+.track{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 0}.track::before{content:"";position:absolute;left:16.6%;right:16.6%;top:52px;border-top:6px dotted #d5dae3}
+.track button{border:0;background:none;padding:92px 6px 14px;font-weight:700;font-size:18px;border-radius:20px 20px 0 0;line-height:1.25}.track button small{display:block;font-size:14px;font-weight:600;opacity:.85}.track [aria-pressed=true]{color:#fff;background:var(--navy)}.track [data-tab=store][aria-pressed=true]{background:var(--red)}.track [data-tab=shopper][aria-pressed=true]{background:var(--grey);color:var(--ink)}
+.track .bag{position:absolute;top:10px;left:calc(16.6% + var(--at)*33.35%);width:62px;margin-left:-31px;transition:left .7s cubic-bezier(.3,.9,.3,1);pointer-events:none;transform:rotate(-6deg)}.track .bag svg{display:block}
+.panel{border-radius:0 0 24px 24px;padding:36px 40px 40px;min-height:430px;background:var(--navy);color:#fff}.panel.store{background:var(--red)}.panel.shopper{background:var(--grey);color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px}.panel h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}.panel .say{max-width:520px;margin-bottom:22px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 92px 210px 84px;gap:14px;align-items:center;min-height:62px;border-top:1px solid #ffffff2e;font-weight:600}.item b{text-align:right;font-size:15px}.item.odd{background:var(--mango);color:var(--ink);border-radius:12px;margin-inline:-14px;padding-inline:14px;border-color:transparent}
+.item select,.item input{height:46px;width:100%;border-radius:10px;border:1px solid #8794ab;background:#243044;color:#fff;padding:0 10px;font-weight:600;font-size:16px}.item.odd select{background:#fff;color:var(--ink);border-color:var(--ink)}.item select:disabled,.item input:disabled{opacity:.75}
+.do{align-self:start}.do .btn{width:100%;margin-top:16px}.panel .btn.white{background:#fff;color:var(--ink)}.do p{font-size:16px}.do .num{font-size:60px;font-weight:800;letter-spacing:-.035em;line-height:1}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;text-align:left;border:2px solid #ffffff66;background:none;border-radius:16px;min-height:68px;padding:8px 18px;margin-bottom:10px;font-weight:700}.opt small{display:block;font-weight:600;font-size:14px}.opt i{width:22px;height:22px;border-radius:50%;border:2px solid currentColor}.opt[aria-pressed=true],.opt[aria-checked=true]{background:#fff;color:var(--ink);border-color:#fff}.opt[aria-pressed=true] i,.opt[aria-checked=true] i{background:var(--red);box-shadow:inset 0 0 0 4px #fff}.opt:disabled{cursor:not-allowed}.opt:disabled:not([aria-pressed=true]):not([aria-checked=true]){border-style:dashed;opacity:.8}
+.qty{display:flex;align-items:center;gap:12px;margin:18px 0 0;font-weight:700}.qty button{width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:22px;line-height:1}.qty button:disabled{opacity:.5;cursor:not-allowed}.qty output{min-width:70px;text-align:center}
+.ticket{background:#fff;border-radius:20px;padding:26px 28px;box-shadow:0 16px 40px #1a233220}.ticket .code{font-size:clamp(38px,5vw,56px);font-weight:800;letter-spacing:-.02em;line-height:1.1}.ticket dl{margin:16px 0 0}.ticket dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid #dfe3ea}.ticket dd{margin:0;font-weight:700;text-align:right}
+.bar{position:relative;height:20px;border-radius:20px;background:#d3d9e2;margin:16px 0 10px;overflow:hidden}.bar i,.bar u{position:absolute;inset:0 auto 0 0;background:var(--navy)}.bar u{background:var(--mango);transition:width .6s}
+.wait{max-width:460px}.wait .btn{margin-top:20px}.foot{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:18px 0 60px;flex-wrap:wrap}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:28px}.panel{padding:26px 20px 28px}.item{grid-template-columns:minmax(0,1fr) 92px;padding-block:12px;gap:8px 12px}.item b{grid-column:2;grid-row:2;align-self:center}.item select,.item .cat{grid-column:1;grid-row:2}.item.odd{margin-inline:-10px;padding-inline:10px}.track button{font-size:16px;padding-inline:2px}.track button small{font-size:13px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <nav class="nav" aria-label="Main"><a class="name" href="index.html">Shelf Ready</a><a class="btn small line" href="index.html">About this demo</a></nav>
+  <h1 class="sr">Shelf Ready demo</h1>
+  <p class="demo-note">Portfolio demo, not a real product. All people and data are invented.</p>
+  <div class="track" id="track" role="group" aria-label="Who you are"><button data-tab="seller"></button><button data-tab="store"></button><button data-tab="shopper"></button><span class="bag" data-bag></span></div>
+  <div class="panel" id="panel"></div>
+  <p class="sr" id="news" role="status"></p>
+  <div class="foot"><p class="demo-note">Nothing you do here is saved, sold or sent.</p><button class="btn line small" data-act="restart">Start again</button></div>
+</main>
+<footer><div class="wrap"><p>Shelf Ready is a portfolio demo by Pakawat Smutkun. It is not a real product, and all people and data are invented.</p><nav aria-label="More"><a href="original.html">First version, in Thai</a></nav></div></footer>
+<script src="shop.js"></script><script src="art.js"></script>
+<script>
+const $ = id => document.getElementById(id), TABS = ['seller', 'store', 'shopper'];
+let shop = SHOP.start(), tab = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'seller';
+const bags = n => `${n} ${n === 1 ? 'bag' : 'bags'}`, clock = ms => new Date(ms).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+const wait = (title, text, to, label) => `<div class="wait"><h2>${title}</h2><p>${text}</p><button class="btn" style="background:#fff;color:#18191F" data-tab="${to}">${label}</button></div>`;
+
+const VIEWS = {
+  seller() {
+    const left = SHOP.unsorted(shop), off = shop.published ? 'disabled' : '';
+    return `<h2>${shop.published ? 'Six items are on sale.' : left ? 'One item needs you.' : 'All six are ready.'}</h2><p class="say">Shelf Ready filled in the rest. Change the mango price too, if you like: it follows the bag.</p>
+    <div class="two"><div>${shop.items.map((x, i) => `<div class="item${x.category ? '' : ' odd'}"><span>${x.name}</span>${i === SHOP.MANGO ? `<input id="price" type="number" min="1" max="9999" step="1" inputmode="numeric" aria-label="Price of dried mango in baht" value="${Number.isNaN(x.price) ? '' : x.price}" ${off}>` : `<span>฿${x.price}</span>`}${x.sure < 80 ? `<select id="sort" aria-label="Category for ${x.name}" data-item="${i}" ${off}><option value="">Choose one</option>${SHOP.CATEGORIES.map(c => `<option ${c === x.category ? 'selected' : ''}>${c}</option>`).join('')}</select>` : `<span class="cat">${x.category}</span>`}<b>${x.checked ? 'By you' : `${x.sure}% sure`}</b></div>`).join('')}</div>
+    <div class="do"><div class="num">${6 - left} of 6</div><p>${left ? 'Chili shrimp paste was only a 58% guess, so a person decides.' : 'Every item has a price and a category.'}</p>${shop.published ? '<button class="btn" data-tab="store">See it in the stores</button>' : `<button class="btn" id="publish" data-act="publish" ${left || !SHOP.priced(shop) ? 'disabled' : ''}>Put all six on sale</button>`}</div></div>`;
+  },
+  store() {
+    if (!shop.published) return wait('Nothing on the shelf yet.', 'The seller still has to put the mango on sale.', 'seller', 'Go to the seller');
+    if (!shop.heldUntil) return `<h2>Which store should hold it?</h2><p class="say">Dried mango, ฿${shop.items[SHOP.MANGO].price} a bag. Pay when you collect it.</p><div class="two"><div>${SHOP.STORES.map((s, i) => `<button class="opt" data-act="store" data-index="${i}" aria-pressed="${i === shop.store}" ${SHOP.canHold(shop, i) ? '' : 'disabled'}><i></i><span>${s.name}<small>${s.km} km away</small></span><span>${s.stock ? `${s.stock} left` : 'None left'}</span></button>`).join('')}</div>
+      <div class="do"><div class="num">฿${SHOP.total(shop)}</div><div class="qty" role="group" aria-label="Bags"><button data-act="qty" data-value="${shop.qty - 1}" aria-label="One bag fewer" ${shop.qty === 1 ? 'disabled' : ''}>−</button><output>${bags(shop.qty)}</output><button data-act="qty" data-value="${shop.qty + 1}" aria-label="One bag more" ${shop.qty === 5 ? 'disabled' : ''}>+</button></div><button class="btn white" data-act="hold">Hold it for 2 hours</button></div></div>`;
+    const s = SHOP.STORES[shop.store], n = shop.checks.filter(Boolean).length;
+    return `<h2>${SHOP.ready(shop) ? 'Ready to collect.' : 'Now you work at the store.'}</h2><p class="say">${s.name} is holding ${bags(shop.qty)} until ${clock(shop.heldUntil)}. ${shop.picked ? 'It has been collected.' : `Look on shelf ${s.bin}.`}</p><div class="two"><div>${SHOP.CHECKS.map((c, i) => `<button class="opt" role="checkbox" data-act="check" data-index="${i}" aria-checked="${shop.checks[i]}" ${shop.picked ? 'disabled' : ''}><i></i><span>${c}</span><span></span></button>`).join('')}</div><div class="do"><div class="num">${n} of 3</div><p>The shopper can come once all three are done.</p><button class="btn white" data-tab="shopper" ${SHOP.ready(shop) ? '' : 'disabled'}>Go to the shopper</button></div></div>`;
+  },
+  shopper() {
+    if (!SHOP.ready(shop)) return wait('No bag to collect yet.', shop.heldUntil ? 'The store is still getting it ready.' : shop.published ? 'No store is holding one for you yet.' : 'The seller still has to put the mango on sale.', shop.published ? 'store' : 'seller', shop.published ? 'Go to the store' : 'Go to the seller').replace('background:#fff;color:#18191F', 'background:#1A2332');
+    const n = SHOP.points(shop), { points, gold } = SHOP.MEMBER, now = points + (shop.picked ? n : 0);
+    return `<h2>${shop.picked ? `Collected. +${n} points.` : 'Your mango is ready.'}</h2><p class="say">${shop.picked ? 'One bag, three people, one record. Start again and try another price.' : `Show this code at ${SHOP.STORES[shop.store].name} before ${clock(shop.heldUntil)}.`}</p><div class="two"><div class="ticket"><div class="code">MANGO ${SHOP.STORES[shop.store].bin}</div><dl><div><dt>Dried mango</dt><dd>${bags(shop.qty)}</dd></div><div><dt>${shop.picked ? 'Paid' : 'Pay at the store'}</dt><dd>฿${SHOP.total(shop)}</dd></div><div><dt>Points for this</dt><dd>${n}</dd></div></dl></div>
+      <div class="do"><div class="num">${now.toLocaleString('en')}</div><p>points, worth ฿${Math.floor(now / 100) * 10}</p><div class="bar"><u style="width:${Math.min(100, now / gold * 100)}%"></u><i style="width:${points / gold * 100}%"></i></div><p>${SHOP.toGold(shop) ? `${SHOP.toGold(shop)} left to Gold` : 'You reached Gold'}</p>${shop.picked ? '<button class="btn" data-act="restart">Start again</button>' : '<button class="btn" data-act="pick">Pay and collect</button>'}</div></div>`;
+  },
+};
+function draw(focus) {
+  const done = { seller: shop.published ? 'On sale' : 'Not on sale yet', store: SHOP.ready(shop) ? 'Bag is ready' : shop.heldUntil ? 'Holding it' : 'No hold yet', shopper: shop.picked ? 'Collected' : 'Waiting' };
+  $('track').querySelectorAll('button').forEach(b => { b.innerHTML = `${b.dataset.tab[0].toUpperCase()}${b.dataset.tab.slice(1)}<small>${done[b.dataset.tab]}</small>`; b.setAttribute('aria-pressed', b.dataset.tab === tab); });
+  $('track').querySelector('.bag').style.setProperty('--at', SHOP.ready(shop) ? 2 : shop.published ? 1 : 0);
+  $('panel').className = `panel ${tab}`; $('panel').innerHTML = VIEWS[tab]();
+  $('news').textContent = $('panel').querySelector('h2').textContent;
+  if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const { act, index, value } = b.dataset;
+  if (b.dataset.tab) { tab = b.dataset.tab; history.replaceState(null, '', `#${tab}`); draw(`#track [data-tab=${tab}]`); $('track').scrollIntoView({ block: 'nearest' }); return; }
+  if (!act) return;
+  shop = SHOP.next(shop, act, { index: +index, value: +value, now: Date.now() });
+  if (act === 'restart') { tab = 'seller'; history.replaceState(null, '', '#seller'); }
+  const same = act === 'qty' ? `[data-act=qty][data-value="${+value === 5 ? 4 : +value === 1 ? 2 : +value + (b.ariaLabel.endsWith('more') ? 1 : -1)}"]` : index ? `[data-act=${act}][data-index="${index}"]` : act === 'publish' ? '#panel [data-tab=store]' : act === 'hold' ? '[data-act=check]' : '#panel .btn';
+  draw(same);
+});
+document.addEventListener('change', e => { if (e.target.id === 'sort') { shop = SHOP.next(shop, 'sort', { item: +e.target.dataset.item, category: e.target.value }); draw('#sort'); } });
+document.addEventListener('input', e => { if (e.target.id === 'price') { shop = SHOP.next(shop, 'price', { value: e.target.valueAsNumber }); $('publish').disabled = Boolean(SHOP.unsorted(shop)) || !SHOP.priced(shop); } });
+addEventListener('hashchange', () => { const to = location.hash.slice(1); if (TABS.includes(to)) { tab = to; draw(); } });
+draw();
+</script>
+</body>
+</html>

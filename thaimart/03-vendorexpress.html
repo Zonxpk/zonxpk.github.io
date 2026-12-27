@@ -3,16 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ThaiMart VendorExpress</title>
+    <title>Shelf Ready VendorExpress</title>
     <!--
 ========================================================================
-ThaiMart VendorExpress — clickable prototype (single file)
+Shelf Ready VendorExpress — clickable prototype (single file)
 ========================================================================
 SCREENS (Prototype view, JS show/hide):
   1. onboarding   — 3-step wizard: Business info -> KYC docs -> Bank/payout.
                     Per-step validation (Thai tax ID 13 digits, required fields).
   2. upload       — Bulk CSV drag-drop (faked file) -> processing -> AI
-                    column mapping table (vendor col -> ThaiMart field + confidence).
+                    column mapping table (vendor col -> Shelf Ready field + confidence).
   3. review       — Imported products table, AI category + status chips
                     (Ready / Needs review). Inline fix one row. Bulk Publish.
   4. dashboard    — Onboarding progress ring, time-to-live counter
@@ -1155,13 +1155,14 @@ STATE (persisted to localStorage key tm_vx_state):
     </style>
   </head>
   <body>
+    <p style="margin:0;padding:10px 20px;background:#1A2332;color:#fff;font:13px/1.5 system-ui,sans-serif;text-align:center">First version, in Thai. Portfolio demo, not a real product. All people, brands and data are invented. <a href="index.html" style="color:#fff">See Shelf Ready</a></p>
     <div class="frame">
       <!-- Browser chrome -->
       <div class="chrome">
         <div class="dots"><i></i><i></i><i></i></div>
         <div class="urlbar">
           <span class="lock">&#00a63e;</span
-          ><b>vendor.thaimart.co</b>/onboarding
+          ><b>vendor.shelfready.example</b>/onboarding
         </div>
       </div>
 
@@ -1171,7 +1172,7 @@ STATE (persisted to localStorage key tm_vx_state):
           <div class="brand">
             <span class="logo">TM</span>
             <span
-              >ThaiMart VendorExpress<small
+              >Shelf Ready VendorExpress<small
                 >ลงทะเบียนผู้ขายด้วยตนเอง</small
               ></span
             >
@@ -1432,7 +1433,7 @@ STATE (persisted to localStorage key tm_vx_state):
               <!-- step 3 -->
               <div id="step-3" style="display: none">
                 <p class="sub" style="margin-top: -12px">
-                  ThaiMart จะโอนยอดขายของคุณไปที่บัญชีใด? โอนทุก 7 วัน
+                  Shelf Ready จะโอนยอดขายของคุณไปที่บัญชีใด? โอนทุก 7 วัน
                 </p>
                 <div class="field half">
                   <label for="b-bank">ธนาคาร <span class="req">*</span></label>
@@ -1583,14 +1584,14 @@ STATE (persisted to localStorage key tm_vx_state):
                   </div>
                   <p class="sub" style="margin: 10px 0 18px">
                     ตรวจสอบการจับคู่คอลัมน์ในไฟล์ของคุณกับฟิลด์สินค้าของ
-                    ThaiMart และปรับแก้รายการที่ไม่ถูกต้อง
+                    Shelf Ready และปรับแก้รายการที่ไม่ถูกต้อง
                   </p>
                   <table>
                     <thead>
                       <tr>
                         <th>คอลัมน์ของคุณ</th>
                         <th></th>
-                        <th>ฟิลด์ ThaiMart</th>
+                        <th>ฟิลด์ Shelf Ready</th>
                         <th>ความมั่นใจ</th>
                       </tr>
                     </thead>
@@ -1696,7 +1697,7 @@ STATE (persisted to localStorage key tm_vx_state):
 
               <h1 class="title">ร้านบ้านขนม ไทยสวีท</h1>
               <p class="sub">
-                ใกล้เปิดร้านบน ThaiMart แล้ว นี่คือสถานะปัจจุบันของคุณ
+                ใกล้เปิดร้านบน Shelf Ready แล้ว นี่คือสถานะปัจจุบันของคุณ
               </p>
 
               <div class="dash-grid">
@@ -1820,7 +1821,7 @@ STATE (persisted to localStorage key tm_vx_state):
             กรณีศึกษาจากมุมมอง PM VendorExpress
             เปลี่ยนการตั้งค่าร้านแบบทำมือที่ใช้เวลา 14 วันและพึ่งทีมปฏิบัติการ
             ให้กลายเป็นขั้นตอนแบบทำเองภายใน 48 ชั่วโมง โดยใช้ API ยืนยันตัวตนและ
-            API สินค้าเดิมของ ThaiMart ที่มีอยู่แล้ว และเพิ่ม AI pipeline
+            API สินค้าเดิมของ Shelf Ready ที่มีอยู่แล้ว และเพิ่ม AI pipeline
             สำหรับนำเข้าข้อมูลแทนงานคัดลอกข้อมูลที่เคยใช้คนทำ
           </p>
 
@@ -1861,7 +1862,7 @@ STATE (persisted to localStorage key tm_vx_state):
                   NA
                 </div>
                 <div>
-                  <b>คุณนัท — หัวหน้าทีมปฏิบัติการ ThaiMart</b>
+                  <b>คุณนัท — หัวหน้าทีมปฏิบัติการ Shelf Ready</b>
                   <p>
                     ดูแลคิวการตั้งค่าร้านของผู้ขาย
                     จมอยู่กับการกรอกข้อมูลสินค้าด้วยมือ
@@ -1997,7 +1998,7 @@ STATE (persisted to localStorage key tm_vx_state):
         <div class="check">&#10003;</div>
         <h3 id="modal-title">เผยแพร่ขึ้นแพลตฟอร์ม?</h3>
         <p id="modal-body">
-          สินค้าที่พร้อมขาย 5 รายการจะแสดงในการค้นหาของ ThaiMart ภายในไม่กี่นาที
+          สินค้าที่พร้อมขาย 5 รายการจะแสดงในการค้นหาของ Shelf Ready ภายในไม่กี่นาที
           ส่วนสินค้า 1 รายการที่ต้องตรวจสอบจะถูกเก็บเป็นฉบับร่าง
         </p>
         <div class="row">
@@ -2170,7 +2171,7 @@ STATE (persisted to localStorage key tm_vx_state):
         // restore styled path
         const bar = document.querySelector(".urlbar");
         bar.innerHTML =
-          '<span class="lock">&#00a63e;</span><b>vendor.thaimart.co</b>/' + s;
+          '<span class="lock">&#00a63e;</span><b>vendor.shelfready.example</b>/' + s;
         if (s === "review") renderReview();
         if (s === "dashboard") renderDashboard();
         if (s === "upload") restoreUploadStage();
@@ -2492,7 +2493,7 @@ STATE (persisted to localStorage key tm_vx_state):
           (p) => p.status === "review",
         ).length;
         document.getElementById("modal-body").textContent =
-          `สินค้าที่เลือก ${selected.size} รายการจะแสดงในการค้นหาของ ThaiMart ภายในไม่กี่นาที` +
+          `สินค้าที่เลือก ${selected.size} รายการจะแสดงในการค้นหาของ Shelf Ready ภายในไม่กี่นาที` +
           (review
             ? ` ส่วนสินค้า ${review} รายการที่ต้องตรวจสอบจะถูกเก็บเป็นฉบับร่าง`
             : "");
@@ -2548,7 +2549,7 @@ STATE (persisted to localStorage key tm_vx_state):
           { label: "เผยแพร่สินค้าขึ้นแพลตฟอร์มแล้ว", done: state.published },
           {
             label:
-              "ตรวจสอบ compliance ขั้นสุดท้าย (ทีมปฏิบัติการ ThaiMart — " +
+              "ตรวจสอบ compliance ขั้นสุดท้าย (ทีมปฏิบัติการ Shelf Ready — " +
               review +
               " รายการ)",
             done: false,
@@ -2578,7 +2579,7 @@ STATE (persisted to localStorage key tm_vx_state):
       function dashCta() {
         if (!state.uploadDone) goScreen("upload");
         else if (!state.published) goScreen("review");
-        else toast("ร้านของคุณเปิดขายแล้วที่ thaimart.co/baan-khanom", "ok");
+        else toast("ร้านของคุณเปิดขายแล้วที่ shelfready.example/baan-khanom", "ok");
       }
       function startTtl() {
         if (ttlTimer) clearInterval(ttlTimer);

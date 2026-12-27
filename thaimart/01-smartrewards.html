@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ThaiMart SmartRewards &amp; ตะกร้าอัจฉริยะ</title>
+    <title>Shelf Ready SmartRewards &amp; ตะกร้าอัจฉริยะ</title>
     <!--
 ================================================================================
-ThaiMart — SmartRewards & Predictive Cart  (PM case-study prototype)
+Shelf Ready — SmartRewards & Predictive Cart  (PM case-study prototype)
 ================================================================================
 SCREENS (single-file, JS show/hide):
   S1 rewards-home   : points balance, Silver->Gold progress, persona toggle,
@@ -1370,12 +1370,13 @@ INTERACTIONS WIRED:
     </style>
   </head>
   <body>
+    <p style="margin:0;padding:10px 20px;background:#1A2332;color:#fff;font:13px/1.5 system-ui,sans-serif;text-align:center">First version, in Thai. Portfolio demo, not a real product. All people, brands and data are invented. <a href="index.html" style="color:#fff">See Shelf Ready</a></p>
     <div class="page">
       <!-- ===== Persistent top bar ===== -->
       <header class="topbar">
         <div class="brand">
           <span class="logo">T</span>
-          <span>ThaiMart <small>SmartRewards</small></span>
+          <span>Shelf Ready <small>SmartRewards</small></span>
         </div>
         <a
           class="profile-link"
@@ -1416,7 +1417,7 @@ INTERACTIONS WIRED:
         <div
           class="device"
           role="application"
-          aria-label="ตัวอย่างแอป ThaiMart"
+          aria-label="ตัวอย่างแอป Shelf Ready"
         >
           <div class="statusbar">
             <span>9:41</span>
@@ -1793,7 +1794,7 @@ INTERACTIONS WIRED:
           <div class="eyebrow">ปัญหา</div>
           <h2>ลูกค้าซื้อครั้งเดียวจบ ส่วนลดกัดกินกำไร</h2>
           <p>
-            ลูกค้าบนแอป ThaiMart ถึง 58% ไม่เคยกลับมาสั่งซื้อครั้งที่สอง
+            ลูกค้าบนแอป Shelf Ready ถึง 58% ไม่เคยกลับมาสั่งซื้อครั้งที่สอง
             และเครื่องมือรักษาลูกค้าเดียวที่มีอยู่ตอนนี้คือ
             <b>คูปองลด 10% แบบหว่านให้ทุกคน</b>
             รวมถึงลูกค้าที่ยังไงก็ซื้ออยู่แล้ว วิธีนี้สอนให้ลูกค้าเทียบราคา
@@ -1809,7 +1810,7 @@ INTERACTIONS WIRED:
 
         <div class="how-card">
           <div class="eyebrow">กลุ่มผู้ใช้ — สลับดูได้สดในตัวอย่าง</div>
-          <h2>เหตุผลสองแบบที่คนช้อป ThaiMart</h2>
+          <h2>เหตุผลสองแบบที่คนช้อป Shelf Ready</h2>
           <div class="persona-cards">
             <div class="pc">
               <h4>💸 น้อง — นักช้อปสายคุ้ม</h4>
@@ -1932,7 +1933,7 @@ INTERACTIONS WIRED:
           </ul>
         </div>
         <div class="foot">
-          ThaiMart SmartRewards · ตัวอย่างกรณีศึกษาสำหรับ PM ·
+          Shelf Ready SmartRewards · ตัวอย่างกรณีศึกษาสำหรับ PM ·
           ตัวเลขทั้งหมดเป็นเพียงตัวอย่าง
         </div>
       </div>
@@ -1944,7 +1945,7 @@ INTERACTIONS WIRED:
    DATA
    ============================================================ */
       const PRODUCTS = {
-        mama: { name: "MAMA บะหมี่ต้มยำ", emoji: "🍜", price: 6, unit: "ซอง" },
+        mama: { name: "บะหมี่ต้มยำ", emoji: "🍜", price: 6, unit: "ซอง" },
         rice: {
           name: "ข้าวหอมมะลิ 5 กก.",
           emoji: "🍚",
@@ -1952,19 +1953,19 @@ INTERACTIONS WIRED:
           unit: "ถุง",
         },
         singha: {
-          name: "น้ำดื่ม Singha 1.5 ล.",
+          name: "น้ำดื่ม 1.5 ล.",
           emoji: "💧",
           price: 14,
           unit: "ขวด",
         },
         chang: {
-          name: "เบียร์ Chang 620 มล.",
+          name: "เบียร์ลาเกอร์ 620 มล.",
           emoji: "🍺",
           price: 42,
           unit: "ขวด",
         },
         nescafe: {
-          name: "Nescafé 3-in-1",
+          name: "กาแฟ 3-in-1",
           emoji: "☕",
           price: 89,
           unit: "กล่อง",
@@ -1976,7 +1977,7 @@ INTERACTIONS WIRED:
           unit: "ขวด",
         },
         lays: {
-          name: "Lay's สาหร่ายโนริ",
+          name: "มันฝรั่งทอด สาหร่ายโนริ",
           emoji: "🥔",
           price: 20,
           unit: "ถุง",
@@ -2551,7 +2552,7 @@ INTERACTIONS WIRED:
           const nbaBar = document.getElementById("nba-bar");
           const nbaBtn = document.getElementById("nba-btn");
           if (togo > 0) {
-            nbaText.innerHTML = `อีก <b>฿${togo}</b> ก็ <b>ส่งฟรี</b> เพิ่มอีกหนึ่งรายการ — น้ำดื่ม Singha แพ็ก 6 (฿78) ก็ถึงแล้ว`;
+            nbaText.innerHTML = `อีก <b>฿${togo}</b> ก็ <b>ส่งฟรี</b> เพิ่มอีกหนึ่งรายการ — น้ำดื่ม แพ็ก 6 (฿78) ก็ถึงแล้ว`;
             nbaBtn.textContent = "เพิ่มอีก 1 ชิ้น — กลับไปดูสินค้าแนะนำ";
           } else {
             nbaText.innerHTML = `🎉 ออเดอร์นี้ปลดล็อก <b>ส่งฟรี</b> แล้ว! รักษาสถิติไว้ — สั่งซื้อซ้ำสัปดาห์หน้าในแตะเดียว`;

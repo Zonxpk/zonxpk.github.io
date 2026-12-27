@@ -1,0 +1,14 @@
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+:root{--ink:#18191F;--navy:#1A2332;--red:#D62327;--muted:#596273;--grey:#F1F3F6;--mango:#F7A823;--wrap:min(1120px,100% - 40px)}
+body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.5 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.04em;line-height:1.03;font-weight:800;text-wrap:balance}h2{font-size:clamp(36px,4.8vw,58px)}h3{letter-spacing:-.025em;line-height:1.15}
+a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #2563EB;outline-offset:3px;border-radius:8px}
+.wrap{width:var(--wrap);margin-inline:auto}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nav{display:flex;align-items:center;gap:8px 26px;padding:18px 0;font-size:15px;font-weight:600}.nav a{text-decoration:none}.nav .name{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;margin-right:auto;min-height:44px}.nav .link{min-height:44px;display:inline-flex;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}.btn:hover{filter:brightness(1.1)}.btn.dark{background:var(--navy)}.btn.small{min-height:44px;padding:0 18px;font-size:15px}.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 1px #94a3b8}.btn:disabled{background:#dfe3ea;color:#5c6575;cursor:not-allowed;filter:none}
+.demo-note{font-size:13px;line-height:1.45;color:var(--muted)}
+footer{padding:32px 0 44px;font-size:15px;border-top:1px solid #dfe3ea}footer .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between}footer p{max-width:560px;color:var(--muted)}footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}footer nav a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:560px){:root{--wrap:calc(100% - 32px)}.nav .link{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
