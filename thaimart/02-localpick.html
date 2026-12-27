@@ -1372,13 +1372,19 @@ Reactive sub-state: shopper confirmed screen reflects staff progress
         color: var(--muted);
         max-width: 390px;
       }
+          @media (max-width: 720px) {
+        .top, .topbar { flex-wrap: wrap; row-gap: 12px; }
+        .top .profile-link, .topbar .profile-link { display: none; }
+        .top .logo, .topbar .logo { flex: none; }
+        .top h1, .topbar .brand { white-space: nowrap; }
+      }
     </style>
   </head>
   <body>
-    <p style="margin:0;padding:10px 20px;background:#1A2332;color:#fff;font:13px/1.5 system-ui,sans-serif;text-align:center">First version, in Thai. Portfolio demo, not a real product. All people, brands and data are invented. <a href="index.html" style="color:#fff">See Shelf Ready</a></p>
+    <p style="margin:0;padding:10px 20px;background:#1A2332;color:#fff;font:13px/1.5 system-ui,sans-serif;text-align:center">Portfolio demo in Thai, not a real product. All people, brands and data are invented. <a href="index.html" style="color:#fff">Short version in English</a></p>
     <header class="topbar">
       <div class="brand">
-        <span class="logo">ก</span>
+        <span class="logo">S</span>
         <span>Shelf Ready<small>LocalPick · โครงการนำร่อง</small></span>
       </div>
       <a
@@ -1650,7 +1656,7 @@ Reactive sub-state: shopper confirmed screen reflects staff progress
                 <span>9:41</span><span>แอปพนักงาน ●</span>
               </div>
               <div class="staff-hdr">
-                <div class="logo">ก</div>
+                <div class="logo">S</div>
                 <div>
                   <h1>LocalPick · พนักงานจัดสินค้า</h1>
                   <div class="sub" id="staff-store-name">Shelf Ready นำร่อง</div>

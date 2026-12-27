@@ -1152,16 +1152,23 @@ STATE (persisted to localStorage key tm_vx_state):
           margin-right: 0;
         }
       }
+          @media (max-width: 720px) {
+        .top, .topbar { flex-wrap: wrap; row-gap: 12px; }
+        .top .profile-link, .topbar .profile-link { display: none; }
+        .top .logo, .topbar .logo { flex: none; }
+        .top h1, .topbar .brand { white-space: nowrap; }
+        .topbar .brand { flex: 1 0 100%; }
+      }
     </style>
   </head>
   <body>
-    <p style="margin:0;padding:10px 20px;background:#1A2332;color:#fff;font:13px/1.5 system-ui,sans-serif;text-align:center">First version, in Thai. Portfolio demo, not a real product. All people, brands and data are invented. <a href="index.html" style="color:#fff">See Shelf Ready</a></p>
+    <p style="margin:0;padding:10px 20px;background:#1A2332;color:#fff;font:13px/1.5 system-ui,sans-serif;text-align:center">Portfolio demo in Thai, not a real product. All people, brands and data are invented. <a href="index.html" style="color:#fff">Short version in English</a></p>
     <div class="frame">
       <!-- Browser chrome -->
       <div class="chrome">
         <div class="dots"><i></i><i></i><i></i></div>
         <div class="urlbar">
-          <span class="lock">&#00a63e;</span
+          <span class="lock">&#128274;</span
           ><b>vendor.shelfready.example</b>/onboarding
         </div>
       </div>
@@ -1170,7 +1177,7 @@ STATE (persisted to localStorage key tm_vx_state):
         <!-- Top bar -->
         <header class="topbar">
           <div class="brand">
-            <span class="logo">TM</span>
+            <span class="logo">S</span>
             <span
               >Shelf Ready VendorExpress<small
                 >ลงทะเบียนผู้ขายด้วยตนเอง</small
@@ -1526,7 +1533,7 @@ STATE (persisted to localStorage key tm_vx_state):
                     }
                   "
                 >
-                  <div class="ic">&#00a63e;</div>
+                  <div class="ic">&#128196;</div>
                   <h3>ลากไฟล์ CSV มาวางที่นี่</h3>
                   <p>
                     หรือคลิกเพื่อเลือกไฟล์ — รองรับไฟล์ .csv และ .xlsx จากระบบ
@@ -2171,7 +2178,7 @@ STATE (persisted to localStorage key tm_vx_state):
         // restore styled path
         const bar = document.querySelector(".urlbar");
         bar.innerHTML =
-          '<span class="lock">&#00a63e;</span><b>vendor.shelfready.example</b>/' + s;
+          '<span class="lock">&#128274;</span><b>vendor.shelfready.example</b>/' + s;
         if (s === "review") renderReview();
         if (s === "dashboard") renderDashboard();
         if (s === "upload") restoreUploadStage();
