@@ -39,6 +39,12 @@ footer{padding:32px 0 44px;font-size:15px;border-top:1px solid #e4e1da}footer .w
 @media(max-width:860px){.engine,.built{padding:80px 0}.road{grid-template-columns:1fr;gap:26px;margin-top:40px}.road::before{left:9px;right:auto;top:12px;bottom:40px;border-top:0;border-left:6px dotted var(--ink)}.road li{padding:0 0 0 46px}.real{padding-top:80px}.real .wrap,.faq .wrap{grid-template-columns:1fr;gap:34px}.built dl div{grid-template-columns:1fr;gap:4px}.faq{padding-bottom:80px}.screens{height:420px}}
 @media(max-width:560px){:root{--wrap:calc(100% - 24px)}.nav{padding-inline:8px}.nav .link{display:none}.map{padding:24px 20px 0}.map>svg{margin-inline:-20px;width:calc(100% + 40px)}.screens{gap:10px;height:330px}.screens figcaption{font-size:15px}.screens div{border-radius:18px 18px 0 0}.engine .wrap,.built .wrap,.faq .wrap,.real .wrap,footer .wrap{padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+.late{background:#17181c;color:#fff;padding:120px 0 0;overflow:clip}.late .lead{font-size:19px;color:#bfc1c9;max-width:560px;margin:16px 0 54px}
+.stairs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end}
+.stairs li{height:var(--h);min-height:var(--h);background:var(--c);color:#141517;border-radius:26px 26px 0 0;padding:22px 24px;display:flex;flex-direction:column}
+.stairs small{font:700 19px/1.2 var(--hand)}.stairs b{font-size:clamp(48px,5.8vw,84px);font-weight:800;letter-spacing:-.06em;line-height:1;margin:8px 0 10px}.stairs b em{font:700 22px/1 var(--hand);letter-spacing:0;margin-left:8px}.stairs p{font-size:16px;line-height:1.4;font-weight:600;max-width:230px}
+.stairs svg{display:block;width:100%;margin-top:auto}
+@media(max-width:860px){.late{padding-top:76px}.stairs{grid-template-columns:1fr;gap:10px;padding-bottom:0}.stairs li{height:auto;min-height:0;border-radius:22px;width:var(--w)}.stairs li:last-child{border-radius:22px 22px 0 0;width:100%}.stairs p{max-width:none}}
 </style>
 </head>
 <body>
@@ -63,6 +69,8 @@ footer{padding:32px 0 44px;font-size:15px;border-top:1px solid #e4e1da}footer .w
   </div>
 </div>
 
+<section class="late"><div class="wrap"><h2>Every delay has a reason.</h2><p class="lead">When? always says why your order is late. It has never once helped.</p><ol class="stairs" id="stairs"></ol></div></section>
+
 <section class="engine" id="how"><div class="wrap"><h2>One engine. Five ways to be let down.</h2><p class="lead">Food, a ride, a parcel, groceries or a date: each becomes the same kind of order, and each one goes wrong the same careful way.</p>
   <ol class="road"><li style="--c:#529969"><b>Create</b><p>Any request becomes an order.</p></li><li style="--c:#fff"><b>Route</b><p>A believable path moves the rider along.</p></li><li style="--c:#F1A123"><b>Script</b><p>A seed picks the trouble, so tests can repeat it.</p></li><li style="--c:#165CE6"><b>Track</b><p>You watch it happen, live, with hope.</p></li><li style="--c:#a9cdf0"><b>Fail</b><p>Every order ends in a proper finale.</p></li></ol></div></section>
 
@@ -86,6 +94,8 @@ footer{padding:32px 0 44px;font-size:15px;border-top:1px solid #e4e1da}footer .w
 <footer><div class="wrap"><p>When? is a joke and a portfolio demo by Pakawat Smutkun. It is not a real service, and all people, places and riders are invented.</p><nav aria-label="More"><a href="https://break-even-beta.vercel.app">Real app, in Thai</a><a href="../index.html">Portfolio</a></nav></div></footer>
 <script src="order.js"></script>
 <script>
+document.getElementById('stairs').innerHTML = [['cook', 'Promised', '#8fcaa2', 300, 62], ['nap', 'Then a nap', '#F1A123', 380, 76], ['wrong', 'Then a wrong turn', '#7fa8ff', 470, 90], ['canal', 'Then the canal', '#a9cdf0', 540, 100]]
+  .map(([key, title, color, h, w]) => { const s = ORDER.STAGES[key]; return `<li style="--c:${color};--h:${h}px;--w:${w}%"><small>${title}</small><b>${s.eta ? `${s.eta}<em>min</em>` : 'Never'}</b><p>${s.line}</p>${s.end ? '<svg viewBox="0 0 240 110" aria-hidden="true"><path d="M20 70q16-16 32 0t32 0 32 0 32 0 32 0 32 0M44 96q16-16 32 0t32 0 32 0 32 0" fill="none" stroke="#141517" stroke-width="4" stroke-linecap="round"/><path d="M104 52l14-30M126 50l26-20M88 50L72 28" stroke="#141517" stroke-width="4" stroke-linecap="round"/></svg>' : ''}</li>`; }).join('');
 const $ = id => document.getElementById(id), map = $('map'), calm = matchMedia('(prefers-reduced-motion: reduce)');
 let stage = null, raf = 0, timer = 0, trail = [], last = null;
 

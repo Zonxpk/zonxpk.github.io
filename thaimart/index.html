@@ -26,6 +26,10 @@
 @media(max-width:860px){.top{grid-template-columns:1fr;gap:18px}.jobs>section{padding:70px 0}.jobs .wrap,.faq .wrap{grid-template-columns:1fr;gap:34px}.goals{padding:80px 0}.faq{padding-bottom:76px}.shelf{margin-top:26px}}
 @media(max-width:700px){.shelf{display:block;height:auto;overflow:visible}.path{display:none}.col,.col:nth-child(2),.col:nth-child(3){height:auto;min-height:126px;border-radius:20px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr) 84px;column-gap:12px;align-content:center;padding:16px 20px}.col>:not(.one){grid-column:1}.col .one{display:block;grid-column:2;grid-row:1/4;align-self:center}.col .one svg{display:block;width:84px}.col b{font-size:22px}}
 @media(max-width:560px){.rows div{grid-template-columns:minmax(0,1fr) auto}.rows em{display:none}.goals dl div{grid-template-columns:1fr;gap:4px}.goals dd{text-align:left}}
+.hold .desk{grid-column:1/-1;background:#fff;color:var(--ink);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);box-shadow:0 34px 60px -30px #4b0508}
+.desk h3{font-size:19px;padding:24px 28px 14px}.queue{border-right:1px solid #dfe3ea}.queue button{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:2px 16px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid #dfe3ea;padding:14px 28px;min-height:76px}.queue button[aria-pressed=true]{background:var(--grey);box-shadow:inset 5px 0 var(--red)}.queue i{font:800 15px/44px Montserrat,sans-serif;width:56px;text-align:center;border-radius:12px;background:var(--navy);color:#fff}.queue b,.queue small{display:block}.queue small{font-size:14px;color:var(--muted)}.queue em{font-style:normal;font-size:14px;font-weight:700;text-align:right}.queue em.ok{color:#0a7a4b}
+.job{padding:26px 34px 30px;display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:0 24px;align-content:start}.job .bin{font-size:clamp(64px,8vw,104px);font-weight:800;letter-spacing:-.06em;line-height:1}.job .pic svg{display:block;width:100%}.job label{grid-column:1/-1;display:flex;align-items:center;gap:14px;min-height:54px;border-top:1px solid #dfe3ea;font-weight:600;cursor:pointer}.job label:first-of-type{margin-top:18px}.job input{width:24px;height:24px;accent-color:var(--red)}.job .done{grid-column:1/-1;margin-top:14px;border-radius:14px;padding:14px 18px;background:var(--grey);font-weight:700}.job .done.ok{background:#d9f3e5;color:#075e39}
+@media(max-width:860px){.hold .desk{grid-template-columns:1fr}.queue{border-right:0}.queue button{padding:12px 18px;gap:2px 12px}.desk h3{padding:20px 18px 12px}.job{padding:22px 18px 24px;grid-template-columns:minmax(0,1fr) 92px;border-top:8px solid var(--grey)}}
 </style>
 </head>
 <body>
@@ -43,7 +47,8 @@
 
 <div class="jobs" id="how">
   <section class="sell"><div class="wrap"><div><h2>The seller fixes one thing, not six.</h2><p class="say">Shelf Ready guesses each category and says how sure it is. Only the doubtful one needs a person.</p></div><div class="rows" id="rows"></div></div></section>
-  <section class="hold"><div class="wrap"><div class="near" id="near"></div><div><h2>The store that has it gets the visit.</h2><p class="say">Shoppers see stock and distance first. A store with none can’t take a hold, so nobody walks 1.8 km for an empty shelf.</p></div></div></section>
+  <section class="hold"><div class="wrap"><div class="near" id="near"></div><div><h2>The store that has it gets the visit.</h2><p class="say">Shoppers see stock and distance first. A store with none can’t take a hold, so nobody walks 1.8 km for an empty shelf.</p></div>
+    <div class="desk"><div class="queue"><h3>Riverside store, 4 pickups</h3><div id="queue"></div></div><div class="job" id="job"></div></div></div></section>
   <section class="earn"><div class="wrap"><div><h2>The shopper gets a reason to return.</h2><p class="say">Points come from what was paid, so they are easy to check. 100 points are worth ฿10.</p><div class="step" role="group" aria-label="Bags of mango"><button id="less" aria-label="One bag fewer">−</button><output id="bags" aria-live="polite"></output><button id="more" aria-label="One bag more">+</button></div></div><div class="meter"><div class="n" id="points"></div><div class="bar"><u id="new"></u><i id="old"></i></div><p id="gold" style="font-weight:600"></p></div></div></section>
 </div>
 
@@ -98,6 +103,20 @@ function showPoints() {
 $('less').addEventListener('click', () => { shop = SHOP.next(shop, 'qty', { value: shop.qty - 1 }); showPoints(); });
 $('more').addEventListener('click', () => { shop = SHOP.next(shop, 'qty', { value: shop.qty + 1 }); showPoints(); });
 showPoints();
+
+// The store's own screen. Same three checks as the demo; the shoppers are invented.
+const PICKUPS = [{ who: 'Mali', item: 'Dried mango', qty: 1, bin: SHOP.STORES[0].bin, left: '1 h 42 min' }, { who: 'Ton', item: 'Coconut crisps', qty: 3, bin: 'A07', left: '1 h 15 min' }, { who: 'Praew', item: 'Pandan layer cake', qty: 2, bin: 'C02', left: '48 min' }, { who: 'Win', item: 'Golden egg sweets', qty: 1, bin: 'C05', left: '20 min', done: 3 }]
+  .map(p => ({ ...p, checks: SHOP.CHECKS.map((_, i) => i < (p.done || 0)) }));
+let open = 0;
+const isReady = p => p.checks.every(Boolean);
+function desk() {
+  const p = PICKUPS[open], left = p.checks.filter(c => !c).length;
+  document.getElementById('queue').innerHTML = PICKUPS.map((q, i) => `<button data-i="${i}" aria-pressed="${i === open}"><i>${q.bin}</i><span><b>${q.who}</b><small>${q.item}, ${q.qty}</small></span><em class="${isReady(q) ? 'ok' : ''}">${isReady(q) ? 'Ready' : `${q.left} left`}</em></button>`).join('');
+  document.getElementById('job').innerHTML = `<div><small>Shelf</small><div class="bin">${p.bin}</div><p>${p.qty} × ${p.item} for ${p.who}</p></div><div class="pic">${p.item === 'Dried mango' ? `<svg viewBox="-56 -66 112 140" aria-hidden="true">${ART.bag}</svg>` : ''}</div>${SHOP.CHECKS.map((c, i) => `<label><input type="checkbox" data-c="${i}" ${p.checks[i] ? 'checked' : ''}>${c}</label>`).join('')}<div class="done ${left ? '' : 'ok'}" role="status">${left ? `${left} ${left === 1 ? 'check' : 'checks'} before ${p.who} is told to come` : `${p.who} can come and get it`}</div>`;
+}
+document.getElementById('queue').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; open = +b.dataset.i; desk(); document.querySelector(`#queue [data-i="${open}"]`).focus(); });
+document.getElementById('job').addEventListener('change', e => { const c = e.target.dataset.c; PICKUPS[open].checks[c] = e.target.checked; desk(); document.querySelector(`#job [data-c="${c}"]`).focus(); });
+desk();
 </script>
 </body>
 </html>
