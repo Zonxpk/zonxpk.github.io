@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mall floor plan</title><meta name="description" content="A rebuilt mall floor plan with invented data: leases, sales, rent and event bookings on one plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17201d;--soft:#55605b;--line:#dde3e0;--line2:#c3ccc8;--hover:#f3f6f4;--sel:#e4efea;--accent:#0b5c46;--accent2:#08493a}
+*{box-sizing:border-box}
+body{margin:0;font:400 14px/1.45 "Public Sans",system-ui,sans-serif;color:var(--ink);background:#fff;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,p,dl,dd,ul{margin:0;padding:0}ul{list-style:none}
+h1{font-size:20px;line-height:1.3;font-weight:650;letter-spacing:-.01em}h2{font-size:14px;font-weight:650;margin-bottom:10px}
+a{color:var(--accent);text-underline-offset:2px}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.soft{color:var(--soft)}.num{text-align:right!important}
+#app{display:flex;flex-direction:column;height:100dvh}
+header{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line)}
+header>div:first-child{margin-right:auto}header p{color:var(--soft)}
+.facts{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.facts>div{flex:1 1 150px;padding:11px 20px;box-shadow:-1px 0 var(--line)}
+.facts dt{color:var(--soft);font-size:13px}.facts dd{font-size:18px;font-weight:600}.facts small{font-size:13px;font-weight:400;color:var(--soft)}
+.split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 360px}
+.split>*{min-width:0;overflow:auto}.left{display:flex;flex-direction:column}
+.pane{border-left:1px solid var(--line)}.pane section{padding:16px 20px;border-bottom:1px solid var(--line)}
+.bar{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;padding:12px 20px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-left:1px solid var(--line2);background:#fff;min-height:34px;padding:4px 12px;font-weight:500}
+.seg button:first-child{border-left:0}.seg button:hover{background:var(--hover)}.seg button[aria-pressed=true]{background:var(--sel);font-weight:650;color:var(--accent2)}.seg button:focus-visible{outline-offset:-2px}
+input{border:1px solid var(--line2);border-radius:6px;min-height:36px;padding:5px 10px;width:230px;max-width:100%}input::placeholder{color:#69746f}
+.key{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-left:auto}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px;border:1px solid rgb(0 0 0/.14)}
+.box{flex:1;min-height:360px;padding:0 20px 16px;overflow:auto}
+.plan{display:block;width:100%;height:100%}
+.plan .u{stroke:#fff;stroke-width:2;cursor:pointer;transition:fill .18s}
+.plan text{text-anchor:middle;pointer-events:none}.t{font-size:9.5px;font-weight:600;fill:var(--ink)}.t2,.way{font-size:8.5px;fill:#46524c}
+.plan .inv{fill:#fff}.plan .dim{opacity:.22}.plan a:focus-visible{outline:none}.plan a:focus-visible .u{stroke:var(--ink);stroke-width:3}
+.on{fill:none;stroke:var(--ink);stroke-width:2.5;pointer-events:none}
+table{width:100%;border-collapse:collapse}th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:13px;font-weight:500;color:var(--soft)}th button{border:0;background:none;padding:0;color:inherit}th[aria-sort] button{color:var(--ink);font-weight:650}
+th[aria-sort=ascending] button::after{content:" ↑"}th[aria-sort=descending] button::after{content:" ↓"}
+.list thead th{position:sticky;top:0;background:#fff;box-shadow:inset 0 -1px var(--line2);z-index:2;white-space:nowrap}
+.list :is(th,td):first-child{padding-left:20px}.list :is(th,td):last-child{padding-right:20px}
+.list tr{position:relative}.list tbody tr:hover{background:var(--hover)}.list tr[aria-selected=true]{background:var(--sel)}
+.list a{color:var(--ink);font-weight:600;text-decoration:none}.list a::after{content:"";position:absolute;inset:0}
+.kv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:7px 14px}.kv dt{color:var(--soft)}
+.st{display:inline-flex;align-items:center;gap:7px}.st::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.leased{color:#17694a}.ending{color:#855000;font-weight:550}.ending::before{border-radius:1px}.vacant::before,.ask::before{background:none;border:2px solid currentColor}.vacant{color:var(--soft)}.ask{color:#3c5878}
+.pick li{border-bottom:1px solid var(--line)}.pick a{display:flex;justify-content:space-between;gap:12px;padding:8px 0;color:var(--ink);text-decoration:none}.pick a:hover b{text-decoration:underline}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.days li{border:1px solid var(--line);border-radius:4px;padding:5px 0;text-align:center;font-size:13px}.days .full{background:var(--accent);border-color:var(--accent);color:#fff}.days .maybe{border:1.5px solid var(--accent);color:var(--accent2);font-weight:600}
+.empty{padding:36px 20px;text-align:center;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:9px 20px;font-size:13px;color:var(--soft);display:flex;gap:6px 20px;flex-wrap:wrap}footer a{margin-left:auto}
+@media(max-width:900px){#app{height:auto}.split{display:block}.split>*{overflow:visible}.pane{border-left:0;border-top:1px solid var(--line);scroll-margin-top:0}.seg button,input{min-height:44px}.box{min-height:0;padding:0 12px 14px}.plan{min-width:560px;height:auto}}
+@media(max-width:640px){header,.bar,footer{padding-left:16px;padding-right:16px}.facts>div{flex-basis:46%;padding:10px 16px}.pane section{padding:16px}input{width:100%}.key{margin-left:0}.bar .seg{width:100%}.bar .seg button{flex:1;padding:4px 6px}.x{display:none}.list :is(th,td){padding-left:8px;padding-right:8px}.list :is(th,td):first-child{padding-left:16px}footer a{margin-left:0;width:100%;padding:8px 0}}
+@media(prefers-reduced-motion:reduce){.plan .u{transition:none}}
+</style>
+</head>
+<body><div id="app"></div>
+<script src="floor.js"></script>
+<script>
+(() => {
+  const F = Floor, app = document.getElementById('app'), T = F.totals, ui = { view: 'lease', as: 'plan', q: '', sort: 0, up: true };
+  const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), n = (v) => Math.round(v).toLocaleString('en-US'), baht = (v) => '฿' + n(v);
+  const LIGHT = '#e3eee9', MID = '#a5cbb9', DARK = '#1c6e54', NONE = '#fff';
+  const steps = (get, a, b) => ({ key: [[LIGHT, `Under ${baht(a)}`], [MID, `${baht(a)} to ${baht(b)}`], [DARK, `Over ${baht(b)}`], [NONE, 'Vacant']], fill: (u) => (u.ends == null ? NONE : get(u) < a ? LIGHT : get(u) <= b ? MID : DARK), text: (u) => (u.ends == null ? 'Vacant' : baht(get(u))) });
+  const VIEWS = {
+    lease: { name: 'Lease', key: [['#cfe3d9', 'Leased'], ['#f3cf8d', 'Ends within 90 days'], [NONE, 'Vacant']], fill: (u) => ({ leased: '#cfe3d9', ending: '#f3cf8d', vacant: NONE }[F.lease(u)]), text: (u) => ({ leased: u.name, ending: `${u.ends} days left`, vacant: 'Vacant' }[F.lease(u)]) },
+    sales: { name: 'Sales', ...steps((u) => u.sales, 5000, 8000) },
+    rent: { name: 'Rent', ...steps(F.perSqm, 500, 900) },
+    events: { name: 'Events', key: [[DARK, 'Booked today'], [MID, 'Booked later'], [NONE, 'Free']], fill: () => '#edf0ef', text: (u) => u.name || 'Vacant' },
+  };
+  const spaceFill = (s) => (F.busy(s, 0) ? DARK : s.events.some((e) => e.from > 0) ? MID : NONE);
+  const status = (u) => `<span class="st ${F.lease(u)}">${{ leased: 'Leased', ending: `Ends ${F.date(u.ends)}`, vacant: 'Vacant' }[F.lease(u)]}</span>`;
+  const match = (u) => !ui.q.trim() || `${u.id} ${u.name || 'vacant'} ${u.use || ''}`.toLowerCase().includes(ui.q.trim().toLowerCase());
+  const area = (x, fill, sub, dash) => { const small = x.area < 10, inv = fill === DARK ? ' inv' : '', ev = !!x.events; return `<a href="#${x.id}" data-key="${x.id}" class="${match(x) ? '' : 'dim'}" aria-label="${x.id}, ${esc(x.name || 'vacant')}, ${esc(sub)}"><path class="u" d="${x.shape}" fill="${fill}"${dash ? ' style="stroke:#75827c;stroke-width:1.2;stroke-dasharray:4 3"' : ''}/><text class="t${inv}" x="${x.x}" y="${small ? x.y + 3 : ev && x.id === 'EV-1' ? x.y + 3 : x.y - 2}"${small || ev ? ' style="font-size:8.5px"' : ''}>${ev ? x.name : x.id}</text>${small || x.id === 'EV-1' ? '' : `<text class="t2${inv}" x="${x.x}" y="${x.y + 10}">${esc(sub)}</text>`}</a>`; };
+  const plan = (sel) => { const v = VIEWS[ui.view], ev = ui.view === 'events'; return `<svg class="plan" viewBox="10 6 540 416" role="group" aria-label="Floor plan of level 2"><path d="M18 14h444l80 80v312H18z" fill="#f1f3f2" stroke="#c3ccc8"/>${ev ? '' : '<text class="way" x="110" y="180">Market walk</text><text class="way" transform="translate(275 330) rotate(-90)">Main concourse</text>'}<path d="M316 165h58v24h-58zM324 165v24M332 165v24M340 165v24M348 165v24M356 165v24" fill="#fff" stroke="#c3ccc8"/><path d="M297 337h70v68h-70z" fill="#fff" stroke="#c3ccc8"/><text class="t2" x="332" y="369">Lifts and</text><text class="t2" x="332" y="380">toilets</text><text class="way" x="272" y="417">Main entrance</text>${F.UNITS.map((u) => area(u, v.fill(u), v.text(u), u.ends == null)).join('')}${ev ? F.SPACES.map((s) => area(s, spaceFill(s), F.busy(s, 0) ? 'Booked' : `${s.events.length} event${s.events.length > 1 ? 's' : ''}`)).join('') : ''}<path class="on" d="${sel.shape}"/></svg>`; };
+  const COLS = [['Unit', (u) => u.id, (u) => u.id], ['Shop', (u) => u.name || '~', (u) => esc(u.name) || '<span class="soft">Empty</span>'], ['Use', (u) => u.use, (u) => u.use, 'x'], ['Sqm', (u) => u.area, (u) => n(u.area), 'num'], ['Rent', (u) => u.rent, (u) => baht(u.rent), 'num x'], ['Sales per sqm', (u) => u.sales, (u) => (u.sales ? baht(u.sales) : ''), 'num x'], ['Lease', (u) => u.ends ?? -1, status]];
+  const list = (sel) => { const f = COLS[ui.sort][1], rows = F.UNITS.filter(match).sort((a, b) => (f(a) < f(b) ? -1 : f(a) > f(b) ? 1 : 0) * (ui.up ? 1 : -1)); return rows.length ? `<table class="list"><caption class="sr">Units</caption><thead><tr>${COLS.map((c, i) => `<th scope="col" class="${c[3] || ''}"${ui.sort === i ? ` aria-sort="${ui.up ? 'ascending' : 'descending'}"` : ''}><button type="button" data-sort="${i}" data-key="s${i}">${c[0]}</button></th>`).join('')}</tr></thead><tbody>${rows.map((u) => `<tr${u === sel ? ' aria-selected="true"' : ''}>${COLS.map((c, i) => `<td class="${c[3] || ''}">${i ? c[2](u) : `<a href="#${u.id}" data-key="${u.id}">${u.id}</a>`}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '<p class="empty">No unit matches.</p>'; };
+  const kv = (rows) => `<dl class="kv">${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
+  const pick = (title, items) => `<section><h2>${title}</h2><ul class="pick">${items.map(([id, a, b]) => `<li><a href="#${id}" data-key="p-${id}"><b>${a}</b><span class="soft">${b}</span></a></li>`).join('')}</ul></section>`;
+  const unitPane = (u) => `<section><h2>${u.id}${u.name ? `, ${esc(u.name)}` : ''}</h2>${kv([['Lease', status(u)], ...(u.since ? [['Empty since', u.since]] : [['Lease ends', F.date(u.ends)]]), ['Use', u.use], ['Area', `${n(u.area)} sqm`], [u.since ? 'Asking rent' : 'Rent', `${baht(u.rent)} a month`], ['Rent per sqm', baht(F.perSqm(u))]])}</section>${u.since ? '' : `<section><h2>Sales in July</h2>${kv([['Per sqm', `<b>${baht(u.sales)}</b>`], ['Floor average', baht(T.average)], ['Difference', `${u.sales >= T.average ? '+' : '−'}${n(Math.abs(u.sales / T.average - 1) * 100)}%`], ['Rent is', `${(u.rent / (u.sales * u.area) * 100).toFixed(1)}% of sales`]])}</section>`}${pick('Vacant now', T.vacant.map((x) => [x.id, x.id, `${x.area} sqm, ${baht(x.rent)}`]))}${pick('Leases ending soon', T.ending.map((x) => [x.id, `${x.id}, ${x.name}`, F.date(x.ends)]))}`;
+  const spacePane = (s) => { const d = F.nextFree(s); return `<section><h2>${s.name}</h2>${kv([['Space', `${s.id}, ${s.area} sqm`], ['Price', `${baht(s.rate)} a day`], ['Next free day', d ? F.date(d) : 'Today']])}</section><section><h2>Next 14 days</h2><ul class="days">${Array.from({ length: 14 }, (_, i) => { const e = F.busy(s, i); return `<li class="${e ? (e.sure ? 'full' : 'maybe') : ''}"${e ? ` title="${esc(e.title)}"` : ''}>${F.date(i).split(' ')[0]}<span class="sr"> ${e ? (e.sure ? 'booked' : 'requested') : 'free'}</span></li>`; }).join('')}</ul></section><section><h2>Events here</h2><ul class="pick">${s.events.map((e) => `<li style="padding:8px 0"><b>${esc(e.title)}</b><br>${F.span(e)}<br><span class="st ${e.sure ? 'leased' : 'ask'}">${e.sure ? 'Confirmed' : 'Requested'}</span></li>`).join('')}</ul></section>${pick('Other spaces', F.SPACES.filter((x) => x !== s).map((x) => [x.id, x.name, `${x.area} sqm`]))}`; };
+  let last = null;
+  const draw = () => {
+    const a = document.activeElement, key = app.contains(a) && a.dataset.key, caret = key === 'q' ? a.selectionStart : null, id = location.hash.slice(1), keep = ['.left', '.box'].map((q) => { const e = app.querySelector(q); return e ? [q, e.scrollTop, e.scrollLeft] : null; });
+    let sel = F.find(id); if (sel && sel.events) { ui.view = 'events'; ui.as = 'plan'; }
+    if (!sel) sel = ui.view === 'events' ? F.SPACES[1] : F.find('B2-08');
+    const v = VIEWS[ui.view], table = ui.as === 'table';
+    app.innerHTML = `<header><div><h1>Riverside Walk, level 2</h1><p>${F.UNITS.length} units, ${n(T.area)} sqm. 4 Aug 2026.</p></div><input type="search" data-key="q" value="${esc(ui.q)}" placeholder="Find a shop, unit or use" aria-label="Find a shop, unit or use"><div class="seg" role="group" aria-label="Show as">${[['plan', 'Plan'], ['table', 'Table']].map(([k, t]) => `<button type="button" data-as="${k}" data-key="as-${k}" aria-pressed="${ui.as === k}">${t}</button>`).join('')}</div></header>
+    <dl class="facts"><div><dt>Occupied</dt><dd>${(T.share * 100).toFixed(1)}% <small>${n(T.occupied)} sqm</small></dd></div><div><dt>Rent this month</dt><dd>${baht(T.rent)}</dd></div><div><dt>Vacant</dt><dd>${T.vacant.length} <small>${T.vacant.map((u) => u.id).join(', ')}</small></dd></div><div><dt>Leases ending in 90 days</dt><dd>${T.ending.length} <small>${baht(T.ending.reduce((t, u) => t + u.rent, 0))} a month</small></dd></div></dl>
+    <main class="split"><div class="left">${table ? list(sel) : `<div class="bar"><div class="seg" role="group" aria-label="Colour the plan by">${Object.entries(VIEWS).map(([k, x]) => `<button type="button" data-view="${k}" data-key="v-${k}" aria-pressed="${ui.view === k}">${x.name}</button>`).join('')}</div><div class="key">${ui.view === 'sales' || ui.view === 'rent' ? '<span>Per sqm, a month</span>' : ''}${v.key.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('')}</div></div><div class="box">${plan(sel)}</div>`}</div><aside class="pane" aria-label="Details">${sel.events ? spacePane(sel) : unitPane(sel)}</aside></main>
+    <footer><span>I rebuilt this from my floor plan work at CP ORIGIN. All shops and figures are invented. The search and table are additions for this demo.</span><a href="../index.html">Back to portfolio</a></footer>`;
+    keep.forEach((k) => { const e = k && app.querySelector(k[0]); if (e) { e.scrollTop = k[1]; e.scrollLeft = k[2]; } });
+    if (key) { const f = app.querySelector(`[data-key="${key}"]`); if (f) { f.focus({ preventScroll: true }); if (caret != null) f.setSelectionRange(caret, caret); } }
+    if (last !== null && last !== id && id && innerWidth <= 900) app.querySelector('.pane').scrollIntoView();
+    last = id;
+  };
+  const clear = () => { history.replaceState(null, '', location.pathname + location.search); last = ''; };
+  app.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.view) { if ((d.view === 'events') !== (ui.view === 'events')) clear(); ui.view = d.view; } if (d.as) { if (d.as === 'table' && ui.view === 'events') { clear(); ui.view = 'lease'; } ui.as = d.as; } if (d.sort) { ui.up = ui.sort === +d.sort ? !ui.up : true; ui.sort = +d.sort; } draw(); });
+  app.addEventListener('input', (e) => { ui.q = e.target.value; draw(); });
+  addEventListener('hashchange', draw); draw();
+})();
+</script>
+</body>
+</html>

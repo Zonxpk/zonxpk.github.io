@@ -1,0 +1,10 @@
+const assert = require('node:assert'), F = require('./floor.js');
+assert.deepEqual([F.totals.area, F.totals.occupied], [2346, 2295]);
+assert.deepEqual(F.totals.vacant.map((u) => u.id), ['B2-08', 'K-02']);
+assert.deepEqual(F.totals.ending.map((u) => u.id), ['B2-02', 'B2-09', 'B2-12']);
+assert.equal(F.date(0), '4 Aug'); assert.equal(F.date(150), '1 Jan 2027');
+const walk = F.find('EV-1');
+assert.equal(F.nextFree(walk), 4, 'the first day after the running event');
+assert.ok(F.busy(walk, 3)); assert.ok(!F.busy(walk, 4));
+F.SPACES.forEach((s) => s.events.forEach((a, i) => s.events.slice(i + 1).forEach((b) => assert.ok(a.from + a.days <= b.from || b.from + b.days <= a.from, `${s.name} is booked twice`))));
+console.log('floor rules pass');

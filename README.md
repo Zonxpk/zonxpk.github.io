@@ -9,7 +9,7 @@ This repository is a collection of static portfolio pages and product case-study
 - `/edusight/` is **Code Replay** (first called EduSight): replay how a student wrote their code.
 - `/thaimart/` is **Shelf Ready** (first called ThaiMart): follow one bag from seller to store to shopper.
 - `/performance-management/` is **Pay Reason**: turn a 360 degree review into a raise and a reason.
-- `/work/` holds two rebuilt internal tools with invented data. `mall.html` is Mall Ops (CP ORIGIN): floor plan, event bookings, leads, monthly report, branches, site visits and approvals. `identity.html` is Identity checks (blockfint): review queue, cases, customer capture, check rules and quality. They share `console.css` and `console.js`. Rules, screens and tests are separate: `bun work/mall.test.js`.
+- `/work/floor.html` is the rebuilt mall floor plan from CP ORIGIN, with invented data: leases, sales, rent and events on one plan. Rules are in `floor.js`; test with `bun work/floor.test.js`.
 
 ## What’s inside
 
