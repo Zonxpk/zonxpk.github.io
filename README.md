@@ -6,7 +6,7 @@ This repository is a collection of static portfolio pages and product case-study
 
 - `/index.html` is the main portfolio landing page.
 - `/break-even/` is **When?**, a parody Thai super app: a home page with a playable order, plus how the real app is built.
-- `/edusight/` is **Code Replay** (first called EduSight): replay how a student wrote their code.
+- `/edusight/` is **Code Replay** (first called EduSight): student monitoring for a coding academy. The home page opens `original.html`, the teacher and parent dashboard.
 - `/thaimart/` is **Shelf Ready** (first called ThaiMart): follow one bag from seller to store to shopper.
 - `/performance-management/` is **Pay Reason**: turn a 360 degree review into a raise and a reason.
 - `/work/floor.html` is the rebuilt mall floor plan from CP ORIGIN, with invented data: leases, sales, rent and events on one plan. Rules are in `floor.js`; test with `bun work/floor.test.js`.
