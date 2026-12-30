@@ -7,6 +7,8 @@ Status: waiting for the owner's approval. This replaces the earlier versions.
 
 - The Thai Nippon Seiki slide is removed.
 - New tenants now shows the owner's idea: one QR center where each branch comes, downloads and prints, instead of signs made one by one. A map of Thailand shows the reach.
+- The map is one flat color with a hand-drawn line. Dots and low poly triangles were both rejected.
+- Slides keep their full text, but each step shows its sentence only while it plays. Afterwards only its key word stays, so there is less to read at any moment.
 - The Space Twin diagram slide is removed. The interactive plan is the next showcase after the big picture, with an ease-out transition from company work to the owner's project.
 - Still valid: old way above new way, sample data set in Thailand, quick hero frames that return at their section, nothing that follows the scrollbar, and the showcase above the grid.
 - The owner's presentation is the reference for the workflows. It contains client material, so it stays out of this repository.
@@ -15,7 +17,7 @@ The terms are explained in the [word list](2026-12-30-playful-company-work-refra
 
 ## Page order
 
-![All six slides, and the QR center after Download](2026-12-30-playful-company-work/showcase.jpg)
+![Each story while the old way plays, while the new way plays, and at rest](2026-12-30-playful-company-work/showcase.jpg)
 
 1. **Profile hero.** Same content.
 2. **One deck.** Four company stories, the big picture, then Space Twin.
@@ -24,9 +26,12 @@ The terms are explained in the [word list](2026-12-30-playful-company-work-refra
 
 ## Company stories
 
-- The title says what changed. A colored note says what the team stopped doing.
+- The title says what changed. It stays on screen.
 - **Before** is a row of icons. A red mark shows where it gets stuck. **After** is a row of cards with small pieces of interface.
-- When a slide opens, one job runs through the old row and gets stuck, then runs through the new row. This takes about three seconds and uses fades only. "Play it again" repeats it.
+- When a slide opens, its steps play one at a time for about 11 seconds. The step that is playing shows its full sentence, for example "Copy numbers by hand". When it ends, the sentence fades and "Copy" stays. No text moves the layout.
+- At the end, a colored note says what the team stopped doing, and the step that waits for the visitor keeps its sentence.
+- One round button pauses, continues or replays. Pressing or pointing at any step brings its sentence back.
+- On a phone, the old steps are too narrow for a sentence, so it shows under the title. Cards sit two in a row. A few small labels inside the cards are left out.
 
 | Slide | Before gets stuck at | After | The visitor can |
 |---|---|---|---|
@@ -36,7 +41,7 @@ The terms are explained in the [word list](2026-12-30-playful-company-work-refra
 | Floor plans | Match files by eye | One live plan, answer, decision | Color the plan four ways |
 | Big picture | | The same move in every team | Email, open the resume |
 
-On the QR center slide, Download prints the sign, then a low poly Thailand of 50 flat triangles turns gold from Bangkok outward. Three lines lead from Chiang Mai, Khon Kaen and Hat Yai to one form. The Reports slide uses the same shape, small and green. The outline comes from Natural Earth, which is public domain. On a phone this waits until the map is in view. The QR code is a drawing and opens nothing.
+On the QR center slide, Download prints the sign, then a flat Thailand with a hand-drawn outline turns from gray to gold. Three lines lead from Chiang Mai, Khon Kaen and Hat Yai to one form. The Reports slide uses the same drawing, small and green. The outline comes from Natural Earth, which is public domain. On a phone this waits until the map is in view. The QR code is a drawing and opens nothing.
 
 ## Space Twin
 
@@ -64,7 +69,7 @@ On the QR center slide, Download prints the sign, then a low poly Thailand of 50
 ## Build
 
 - `index.html` gets the deck and its styles. The script goes in `assets/deck.js` and the Space Twin package in `assets/space-twin/`.
-- With reduced motion, nothing plays by itself. Without scripts, all slides show in a column in their finished state.
+- With reduced motion, nothing plays by itself and all sentences show. Without scripts, all slides show in a column in their finished state.
 - The visitor statistics script stays.
 
 ## Checks
