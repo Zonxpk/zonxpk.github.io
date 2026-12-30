@@ -9,6 +9,7 @@ Status: waiting for the owner's approval. This replaces the earlier versions.
 - Floor plans come before Space Twin.
 - The slides must show how the owner improved the business and its workflow, not what a product does. They should be simple diagrams with icons and some interface, where an old pipeline turns into a good flow.
 - The owner's presentation is the reference for the workflows. It contains client material, so it stays out of this repository.
+- Sample data is set in Thailand.
 - Still valid: quick hero frames that return at their section, nothing that follows the scrollbar, the showcase above the grid, and no Start or Banks slides.
 
 The terms are explained in the [word list](2026-12-30-playful-company-work-reframe.md).
@@ -47,11 +48,18 @@ The terms are explained in the [word list](2026-12-30-playful-company-work-refra
 - It loads only when the window opens: 44 KB of compressed script and a 209 KB picture. The picture is also used on the slide.
 - The Space Twin repository does not change. The build files are saved in `tools/space-twin-hero/`.
 
+## Sample data
+
+- Branches use real Thai places: Chiang Mai, Khon Kaen and Hat Yai. Their figures are invented.
+- People, shops and events have invented Thai names, such as Siriporn's khanom shop, Waen Dee Optical and a durian fair. The LINE bots greet in Thai.
+- The floor plan demo in `work/floor.js` gets the same shop names, so the slide and the demo agree. Its pictures in the grid must be taken again.
+- The Space Twin window shows Rim Klong Mall with Thai shop names. Only names change; sizes, rents and findings stay as they are in the product. The public Space Twin demo still shows its own names.
+
 ## For the owner to confirm before publishing
 
 - The old steps for mall photos, new tenants, floor plans and documents are partly inferred, because the reference mostly shows the new flows.
 - "Temperature checks took the same path" comes from the reference.
-- Job titles, names, figures and chats are invented, and the deck says so.
+- Shops, people, figures and chats are invented, and the deck says so.
 - Naming CP ORIGIN, Thai Nippon Seiki and Softnix beside this work is acceptable.
 
 ## Build
