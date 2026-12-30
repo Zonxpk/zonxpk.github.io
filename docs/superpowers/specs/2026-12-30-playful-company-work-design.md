@@ -39,6 +39,7 @@ The terms are explained in the [word list](2026-12-30-playful-company-work-refra
 - Screens are rebuilt from the earlier portfolio demos in the profile's own style. The floor plan uses the data of the existing demo.
 - Facts come from the current site and earlier case texts. Names, figures and chats are invented, and each deck says so.
 - Slides change only when the visitor presses, swipes or uses arrow keys.
+- The last Stores button leads to Space Twin, so the two parts read as one story.
 
 ### For the owner to confirm
 
