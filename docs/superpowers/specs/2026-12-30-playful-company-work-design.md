@@ -36,7 +36,7 @@ The terms are explained in the [word list](2026-12-30-playful-company-work-refra
 | Floor plans | Match files by eye | One live plan, answer, decision | Color the plan four ways |
 | Big picture | | The same move in every team | Email, open the resume |
 
-On the QR center slide, Download prints the sign, then Thailand fills with 2,016 branch dots from Bangkok outward and lines lead to one form. On a phone this waits until the map is in view. The QR code is a drawing and opens nothing.
+On the QR center slide, Download prints the sign, then a low poly Thailand of 50 flat triangles turns gold from Bangkok outward. Three lines lead from Chiang Mai, Khon Kaen and Hat Yai to one form. The Reports slide uses the same shape, small and green. The outline comes from Natural Earth, which is public domain. On a phone this waits until the map is in view. The QR code is a drawing and opens nothing.
 
 ## Space Twin
 
