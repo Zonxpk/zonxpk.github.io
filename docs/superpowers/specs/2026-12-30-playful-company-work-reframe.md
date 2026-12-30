@@ -1,82 +1,73 @@
-# Words for "the exact Space Twin hero" and "company work as a pitch deck"
+# Words for "my background and habit first" and "more UI, more context, the big picture"
 
 Every link was opened on 30 December 2026 and uses the term this way. Earlier word lists are in this file's git history.
 
 ## Which problem is it?
 
-"Too less or too much (boring)" could be:
+"Purely conceptual, I want more context" could be:
 
 | Term | The sign that tells it apart |
 |---|---|
-| **No complication** | It is boring at any length. It says what was built, but not what was going wrong |
-| No progressive disclosure | Short versions feel empty and full versions feel heavy, but the content itself is interesting |
-| Weak visual hierarchy | The story is good when read aloud, but the eye does not know where to start |
+| **Missing system context** | You can read the idea, but not see what goes in, what was built and who receives the result |
+| Low fidelity | The flow is clear, but the screens look like sketches |
+| No proof | The screens look real, but nothing says who did the work or at what scale |
 
-The first fits best. The large mock-up was too much and the three small drawings were too little, so changing the amount did not help. Both skipped the business problem. The second is also partly true, and one idea per slide fixes it.
+The first fits best, because the request names the missing parts: Excel, documents and the big picture. The second is also true, so the drawings became working screens.
 
 ## The words, most useful first
 
-1. **Complication**: the thing that goes wrong and makes the listener want an answer. It is the C in SCQA: situation, complication, question, answer.
-   - Names: "boring" and "storytelling".
-   - Used by: [StrategyU](https://strategyu.co/scqa-a-framework-for-defining-problems-hypotheses/), a consulting course.
-   - Ask for: "Open every story with its complication. Show my work only after it."
-2. **Assertion-evidence**: the slide title is a full claim, and the picture proves it.
-   - Names: "pitchdeck that can explain my knowledge".
-   - Used by: [Assertion-Evidence](https://www.assertion-evidence.com/), for engineering and science talks.
-   - Ask for: "Write each title as a claim. Make the picture its evidence."
-3. **Explorable explanation**: the reader changes a value and sees the result, so they understand by trying.
-   - Names: "interaction", used to teach business.
-   - Used by: [Bret Victor](https://worrydream.com/ExplorableExplanations/).
-   - Ask for: "Let the reader move the trade-off themselves."
-4. **Attract mode**: a machine plays itself to invite people, then hands over the controls.
-   - Names: "exactly twin space hero interaction". Its pointer plays, then says "Your turn".
-   - Used by: [arcade games](https://en.wikipedia.org/wiki/Attract_mode).
-   - Ask for: "Run the attract mode in view. Stop it at the first touch."
-5. **Progressive disclosure**: show the main thing first and the rest when asked.
-   - Names: "too less or too much".
-   - Used by: [Nielsen Norman Group](https://www.nngroup.com/articles/progressive-disclosure/).
-   - Ask for: "One idea per slide. The next idea is one press away."
-6. **Value proposition**: why someone should choose you.
-   - Names: "not just dev".
-   - Used by: [marketing](https://en.wikipedia.org/wiki/Value_proposition).
-   - Ask for: "End with what I bring to a business, not a list of tools."
-7. **Pyramid principle**: put the main idea first, then the ideas that support it.
-   - Names: the first slide, which gives all four problems at once.
-   - Used by: [Untools](https://untools.co/minto-pyramid/), from Barbara Minto's work in consulting.
-   - Ask for: "Lead with the conclusion on slide one."
-8. **Management by exception**: staff look only at the cases that differ from normal.
-   - Names: "business field", in the 2,000-branch report.
-   - Used by: [business management](https://en.wikipedia.org/wiki/Management_by_exception).
-   - Ask for: "Show what people no longer have to check."
-9. **Perishability**: a service that is not sold today cannot be stored and sold later.
-   - Names: "business field", in the empty shop.
-   - Used by: [services marketing](https://en.wikipedia.org/wiki/Perishability).
-   - Ask for: "Show the rent an empty week loses."
+1. **System context diagram**: one picture of a system, what goes into it and who uses it.
+   - Names: "big picture as what I know and what I do".
+   - Used by: [the C4 model](https://c4model.com/diagrams/system-context), which says it lets you "step back and see the big picture".
+   - Ask for: "Show the inputs, my system and the people on every slide, with icons."
+2. **Origin story**: the background that explains how someone became who they are.
+   - Names: "tell my background", with Stores before Space Twin.
+   - Used by: [fiction](https://en.wikipedia.org/wiki/Origin_story), such as comic heroes.
+   - Ask for: "Put the Excel work first, as the origin of my own product."
+3. **Kaizen**: improving work continuously, in every part of it.
+   - Names: "how I improve as my own habit".
+   - Used by: [Japanese industry](https://en.wikipedia.org/wiki/Kaizen).
+   - Ask for: "Show the same habit twice: once at work, once in my product."
+4. **Muda**: work that uses time but adds no value.
+   - Names: the copying between files.
+   - Used by: [the Toyota Production System](https://en.wikipedia.org/wiki/Muda_(Japanese_term)).
+   - Ask for: "Let the visitor feel the waste before the fix."
+5. **Show, don't tell**: let people experience something instead of describing it.
+   - Names: "purely conceptual".
+   - Used by: [writers and film makers](https://en.wikipedia.org/wiki/Show,_don%27t_tell).
+   - Ask for: "Replace each explanation with a screen they can press."
+6. **Skeuomorph**: a new thing that copies a familiar look so people understand it quickly.
+   - Names: "Excel, documents as icon".
+   - Used by: [interface design](https://en.wikipedia.org/wiki/Skeuomorph).
+   - Ask for: "Make the sheet look like Excel and the chat look like a chat."
+7. **Value-stream map**: a drawing of every step from request to result, first as it is, then as it should be.
+   - Names: the before and after in Stores.
+   - Used by: [the Lean Enterprise Institute](https://www.lean.org/lexicon-terms/value-stream-mapping/).
+   - Ask for: "Draw the flow before and after with the same icons."
+8. **ETL (extract, transform, load)**: take data out of many places, clean it and put it in one place.
+   - Names: the branch files that become one report.
+   - Used by: [data engineering](https://en.wikipedia.org/wiki/Extract,_transform,_load).
+   - Ask for: "Show ETL as files, rules and one report. Do not write the abbreviation."
 
 ## Neighbouring fields
 
-**Management consulting**
-- Carries over: a problem first, then one claim per slide.
-- Breaks: a consultant is in the room to explain. This deck must work alone.
-- Words that come back: complication, pyramid principle.
+**Lean manufacturing**
+- Carries over: find the waste, remove it, repeat. Draw the current and future flow.
+- Breaks: a factory measures the saving in minutes. This profile has no measured result yet.
+- Words that come back: kaizen, muda, value-stream map.
 
-**Business school cases**
-- Carries over: the reader faces the decision before seeing what happened. A [decision-forcing case](https://en.wikipedia.org/wiki/Case_method) does this.
-- Breaks: a class has an hour and real records. A visitor has a minute, and these numbers are invented.
-- Words that come back: decision-forcing case, trade-off.
-
-**Arcade games**
-- Carries over: play itself, invite, hand over.
-- Breaks: an arcade wants another coin. A profile wants a message from an employer.
-- Words that come back: attract mode.
+**Job interviews**
+- Carries over: the [STAR method](https://en.wikipedia.org/wiki/Situation,_task,_action,_result) puts the situation before the action.
+- Breaks: an interviewer can ask questions. A page must answer them before they are asked.
+- Words that come back: situation, task, action, result.
 
 ## What the request did not mention
 
-- **Proof of results.** The deck shows scale (2,000+ branches, 200+ people, 10 modules) but no before-and-after result. One true result, such as hours saved, would make it much stronger.
-- **Who the reader is.** A recruiter may read only the first and last slides, so both make sense alone.
-- **Permission.** The deck names employers and describes their problems. The owner should confirm that is acceptable.
-- **Invented numbers.** They must be labelled, or they look like client data.
+- **The result.** STAR ends with one. "The report took three days, then one hour" would be stronger than any screen, if a true number exists.
+- **The link between the job and Space Twin.** The page says "same habit". The owner should confirm it.
+- **Employer privacy.** The screens are rebuilt with invented data and say so.
+- **Trademarks.** The Excel and LINE icons are simple drawings, not the official logos.
 
 ## The request, rewritten
 
-> Put the real Space Twin hero on my profile, unchanged, with its attract mode and its handover to the visitor. Below it, turn my company work into one visitor-controlled pitch deck. Lead with the four business problems. Give each one a slide with its complication, which the visitor can explore, then a slide with my answer. Write titles as assertions and use the pictures as evidence. Disclose one idea at a time, name the business idea behind it, and end with my value proposition.
+> Open my profile with an origin story. Show the Excel copying I found at work, let the visitor feel the waste, then show the rules that removed it. Follow it with Space Twin as the same habit in my own product. For sales, malls and factory documents, show, don't tell: use working screens that look like the real tools. Give each one a small system context diagram with icons. End with one big picture of what teams have, what I build and what they get.

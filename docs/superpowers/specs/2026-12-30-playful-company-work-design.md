@@ -1,72 +1,67 @@
-# The real Space Twin hero and a company pitch deck: design
+# Habit first, then Space Twin, then company work with real context: design
 
 Date: 30 December 2026
 Status: waiting for the owner's approval. This replaces the earlier versions.
 
 ## What the owner decided
 
-- The profile gets exactly the Space Twin hero interaction, not a simplified copy.
-- Company work was "too less or too much (boring)". It becomes a pitch deck that shows storytelling and business understanding, not only development.
-- Still valid: hero frames leave quickly to the sides and return at their section, nothing follows the scrollbar, and the showcase sits above the grid.
+- The Start and Banks slides are removed.
+- Stores moves above Space Twin, to show the owner's background and habit of improving work.
+- The other company projects need more context: more interface, and icons for Excel, documents and similar, as one big picture.
+- Still valid: the real Space Twin hero, quick hero frames that return at their section, nothing that follows the scrollbar, and the showcase above the grid.
 
 The terms are explained in the [word list](2026-12-30-playful-company-work-reframe.md).
 
 ## Page order
 
-![Space Twin hero and the ten slides](2026-12-30-playful-company-work/showcase.jpg)
+![All eight slides](2026-12-30-playful-company-work/showcase.jpg)
 
-1. **Profile hero.** Same content. Its frames leave in 0.15 seconds.
-2. **Space Twin.** The real hero, full width.
-3. **Pitch deck.** Ten slides.
-4. **Grid.** When?, EduSight, Shelf Ready, Pay Reason and the Digital Mall. Three of the hero frames return here.
-5. Experience, skills and contact do not change.
+1. **Profile hero.** Same content.
+2. **How I work.** Two Stores slides: before and after.
+3. **Space Twin.** The real hero, labelled "Same habit, my own product".
+4. **Company work.** Six slides: sales, malls, factory and the big picture.
+5. **Grid.** When?, EduSight, Shelf Ready, Pay Reason and the Digital Mall.
+6. Experience, skills and contact do not change. blockfint stays in Experience.
 
-## Space Twin
+## Slides
 
-- This is the actual `PlanHunt.vue` component and its sample plan, packaged as one file. The Space Twin repository does not change.
-- It keeps the self-playing tour, "Your turn", the five problems, splitting a shop, moving walls, the three color views and the phone zoom.
-- It has the site's own heading, text, "Try the demo" button and note. "Space Twin, my own product" and "How I built it" are added.
-- It uses the profile's font. It loads only when it is close: 44 KB of compressed script and a 209 KB picture.
-- When Space Twin's hero changes later, the package must be built again. The build files and the source commit are saved in `tools/space-twin-hero/`.
-
-## The deck
-
-| Slide | Title | Visitor does | Business idea |
+| Slide | Screen the visitor uses | Icons | Business idea |
 |---|---|---|---|
-| 1 | Four places where work got stuck. | Picks a business | |
-| 2 | Every check stops some fraud. It also stops some customers. | Changes how strict sign-up is | Risk against conversion |
-| 3 | So clients could try the flow before choosing one. | Watches the face check | Test the decision before building it |
-| 4 | One swapped digit can hide among 2,000 branches. | Finds the wrong number | The cost of a bad number |
-| 5 | Rules check every branch. People check the exceptions. | Watches the report finish | Management by exception |
-| 6 | Nobody decides to lose a customer. They just wait. | Lets days pass | Follow-up time |
-| 7 | Give every wait an owner, a limit and a reminder. | Watches the reminder | Escalation |
-| 8 | Nobody can rent yesterday's empty shop. | Keeps a shop empty | Perishable inventory |
-| 9 | Put the money on the floor plan. | Opens the demo | One view for one decision |
-| 10 | Before I build, I ask three questions. | Emails or opens the resume | |
+| My habit: find the copying, then remove it. | An Excel sheet with one wrong number | Branch files, copy by hand, one report | |
+| Rules check every branch. People check the exceptions. | A monthly report that clears its exceptions | Files, rules, people, report | Management by exception |
+| In a busy chat, a customer can scroll away. | A team chat where days pass | Team chat, who calls back? | Follow-up time |
+| Give every customer an owner and a reminder. | A lead list and a LINE bot to answer | LINE, ERP, lead list, manager | Escalation |
+| Nobody can rent yesterday's empty shop. | A floor plan and weeks of lost rent | Empty shop, time, lost rent | Perishable inventory |
+| Put the money on the floor plan. | A plan colored by leases, sales, rent or events | Floor plan, revenue, events, one view | One view for one decision |
+| A document should say whose desk it is on. | A request to sign, level by level | Request, sign-off, live status | One clear owner at each step |
+| What I know, and what I do with it. | All five kinds of work in one table | Excel, chat and ERP, floor plans, documents, privacy rules | |
 
-- The visitor controls it with Next, Back, chapter buttons, arrow keys or a swipe. It never advances by itself. Slides change with a 0.2 second fade, without sliding.
-- Problem slides are one full color with something to try. Answer slides have a picture on one side.
-- On phones and tablets the controls stay at the bottom of the screen while the deck is in view.
-- The last slide adds the Softnix data privacy project, which the owner led as product owner.
-- Pressing Next or swiping always brings the new title into view on a phone.
-- The deck says that names and example numbers are invented.
+- Screens are rebuilt from the earlier portfolio demos in the profile's own style. The floor plan uses the data of the existing demo.
+- Facts come from the current site and earlier case texts. Names, figures and chats are invented, and each deck says so.
+- Slides change only when the visitor presses, swipes or uses arrow keys.
 
 ### For the owner to confirm
 
-- Work facts come from the current site and earlier case texts. The business ideas and the three questions are new wording and must be true to the owner's own thinking.
-- Naming blockfint and CP ORIGIN beside these problems is acceptable.
+- "My habit" and "same habit" are new wording.
+- At Thai Nippon Seiki the site says electronic submission, several sign-off levels and live status. The job titles and the request are invented.
+- Naming CP ORIGIN, Thai Nippon Seiki and Softnix beside this work is acceptable.
+
+## Space Twin
+
+- This is the actual `PlanHunt.vue` component and its sample plan, packaged as one file: 44 KB of compressed script and a 209 KB picture, loaded when it is close. It uses the profile's font.
+- The Space Twin repository does not change. When its hero changes later, the package must be built again. The build files and the source commit are saved in `tools/space-twin-hero/`.
 
 ## Build
 
-- `index.html` gets the two sections and styles. The deck script goes in `assets/deck.js` and the hero package in `assets/space-twin/`.
-- With reduced motion, nothing plays by itself and slides change without a fade. Without scripts, all ten slides show in a column and the scanned plan replaces the Space Twin hero.
+- `index.html` gets the sections and styles. The deck script goes in `assets/deck.js` and the hero package in `assets/space-twin/`.
+- With reduced motion, nothing plays by itself. Without scripts, all slides show in a column in their finished state and the scanned plan replaces the Space Twin hero.
 - The visitor statistics script stays.
 
 ## Checks
 
-- Chromium and WebKit at 320 to 1920 px wide, and on a short phone screen.
-- The hero gives the same results as the live site for the same actions.
-- Every deck control, slide interaction, link, dialog and grid filter works by mouse, touch and keyboard. No sideways scroll, cut-off content, slow frames or page errors.
+- Chromium and WebKit from 320 to 1920 px wide, and on a short phone screen.
+- Every slide, screen, link, dialog and filter works by mouse, touch and keyboard. No sideways scroll, cut-off content, slow frames or page errors.
+- The Space Twin hero gives the same results as the live site.
 - A real phone has not been tested. The owner's phone is the final check.
 
 ## Release
