@@ -1,74 +1,82 @@
-# Words for "fly out left and right, jump back at the section, no dizziness"
+# Words for "the exact Space Twin hero" and "company work as a pitch deck"
 
 Every link was opened on 30 December 2026 and uses the term this way. Earlier word lists are in this file's git history.
 
 ## Which problem is it?
 
-"It makes me dizzy" could be:
+"Too less or too much (boring)" could be:
 
 | Term | The sign that tells it apart |
 |---|---|
-| **Scroll-linked motion** | Dizzy while scrolling, because pictures move, grow and turn in a different direction from the page |
-| Too much scaling | Dizzy only when one picture grows very large |
-| Jank | Uneven stutter, worse on a slow device |
+| **No complication** | It is boring at any length. It says what was built, but not what was going wrong |
+| No progressive disclosure | Short versions feel empty and full versions feel heavy, but the content itself is interesting |
+| Weak visual hierarchy | The story is good when read aloud, but the eye does not know where to start |
 
-The first fits best. In the last draft, four pictures moved for the whole scroll while the page moved the other way. One also grew to about three times its size. Frame times were steady, so it was not jank.
+The first fits best. The large mock-up was too much and the three small drawings were too little, so changing the amount did not help. Both skipped the business problem. The second is also partly true, and one idea per slide fixes it.
 
 ## The words, most useful first
 
-1. **Scroll-triggered**: scrolling past a point starts a short animation, which then plays by itself. The opposite is scrubbing, where the scrollbar drags the animation.
-   - Names: "jump back when scrolled to its section".
-   - Used by: [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/), which offers both.
-   - Ask for: "Trigger it once. Do not scrub it."
-2. **Exit and entrance**: two separate animations, one for leaving and one for arriving.
-   - Names: "fly out of screen" and "jump back".
-   - Used by: [Animate.css](https://animate.style/), which sorts its effects into entrances and exits.
-   - Ask for: "Exit to the nearest side. Enter from the same side."
-3. **Vestibular trigger**: movement that upsets the inner ear's sense of balance.
-   - Names: "it make me dizzy".
-   - Used by: [W3C accessibility guidance](https://www.w3.org/WAI/WCAG21/Understanding/animation-from-interactions.html), which names dizziness and scroll effects.
-   - Ask for: "Remove vestibular triggers: long travel, growing and turning."
-4. **Duration**: how long one animation lasts.
-   - Names: "faster".
-   - Used by: [Nielsen Norman Group](https://www.nngroup.com/articles/animation-duration/), which recommends 100 to 500 ms for most.
-   - Ask for: "Exit in 150 ms, enter in 450 ms."
-5. **Ease-out**: starts fast and slows at the end.
-   - Names: a jump back that lands softly.
-   - Used by: [web.dev](https://web.dev/articles/the-basics-of-easing).
-   - Ask for: "Ease out on entrance."
-6. **Threshold**: the exact point that starts the animation.
-   - Names: "when scrolled to it section".
-   - Used by: [Intersection Observer](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API).
-   - Ask for: "Enter when the card is 20% up the screen."
-7. **Hysteresis**: using different points for on and off, so it does not flicker between them.
-   - Names: what stops frames flying in and out if you scroll a little.
-   - Used by: [thermostats](https://en.wikipedia.org/wiki/Hysteresis).
-   - Ask for: "Add hysteresis to the exit."
-8. **Overshoot**: passing the target and coming back.
-   - Names: the kind of "jump" you did not like before.
-   - Used by: [Unity's SmoothDamp](https://docs.unity3d.com/ScriptReference/Vector3.SmoothDamp.html), which avoids it.
-   - Ask for: "Fast, with no overshoot."
-9. **Stagger**: a small delay between items.
-   - Names: whether cards arrive together or one by one.
-   - Used by: [GSAP](https://gsap.com/resources/getting-started/Staggers).
-   - Ask for: "No stagger. Each row arrives when I reach it."
-10. **Reduced motion**: a device setting that asks for less movement.
-    - Names: visitors who feel dizzy like you did.
-    - Used by: [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion).
-    - Ask for: "With reduced motion, nothing flies."
+1. **Complication**: the thing that goes wrong and makes the listener want an answer. It is the C in SCQA: situation, complication, question, answer.
+   - Names: "boring" and "storytelling".
+   - Used by: [StrategyU](https://strategyu.co/scqa-a-framework-for-defining-problems-hypotheses/), a consulting course.
+   - Ask for: "Open every story with its complication. Show my work only after it."
+2. **Assertion-evidence**: the slide title is a full claim, and the picture proves it.
+   - Names: "pitchdeck that can explain my knowledge".
+   - Used by: [Assertion-Evidence](https://www.assertion-evidence.com/), for engineering and science talks.
+   - Ask for: "Write each title as a claim. Make the picture its evidence."
+3. **Explorable explanation**: the reader changes a value and sees the result, so they understand by trying.
+   - Names: "interaction", used to teach business.
+   - Used by: [Bret Victor](https://worrydream.com/ExplorableExplanations/).
+   - Ask for: "Let the reader move the trade-off themselves."
+4. **Attract mode**: a machine plays itself to invite people, then hands over the controls.
+   - Names: "exactly twin space hero interaction". Its pointer plays, then says "Your turn".
+   - Used by: [arcade games](https://en.wikipedia.org/wiki/Attract_mode).
+   - Ask for: "Run the attract mode in view. Stop it at the first touch."
+5. **Progressive disclosure**: show the main thing first and the rest when asked.
+   - Names: "too less or too much".
+   - Used by: [Nielsen Norman Group](https://www.nngroup.com/articles/progressive-disclosure/).
+   - Ask for: "One idea per slide. The next idea is one press away."
+6. **Value proposition**: why someone should choose you.
+   - Names: "not just dev".
+   - Used by: [marketing](https://en.wikipedia.org/wiki/Value_proposition).
+   - Ask for: "End with what I bring to a business, not a list of tools."
+7. **Pyramid principle**: put the main idea first, then the ideas that support it.
+   - Names: the first slide, which gives all four problems at once.
+   - Used by: [Untools](https://untools.co/minto-pyramid/), from Barbara Minto's work in consulting.
+   - Ask for: "Lead with the conclusion on slide one."
+8. **Management by exception**: staff look only at the cases that differ from normal.
+   - Names: "business field", in the 2,000-branch report.
+   - Used by: [business management](https://en.wikipedia.org/wiki/Management_by_exception).
+   - Ask for: "Show what people no longer have to check."
+9. **Perishability**: a service that is not sold today cannot be stored and sold later.
+   - Names: "business field", in the empty shop.
+   - Used by: [services marketing](https://en.wikipedia.org/wiki/Perishability).
+   - Ask for: "Show the rent an empty week loses."
 
-## Fields that solved this already
+## Neighbouring fields
 
-- **Virtual reality.** Carries over: [teleporting](https://en.wikipedia.org/wiki/Virtual_reality_sickness) instead of gliding reduces sickness, so a short jump can feel better than a long smooth trip. Breaks: a web page fills much less of your view. Returns: vestibular trigger, duration.
-- **Theatre.** Carries over: performers wait in the [wings](https://en.wikipedia.org/wiki/Theater_drapes_and_stage_curtains), out of sight at the sides, then enter. Breaks: a visitor can scroll backward, but a play cannot. Returns: exit and entrance, threshold.
-- **Research on self-motion.** Carries over: large moving surroundings can make you feel that [you are moving](https://en.wikipedia.org/wiki/Illusions_of_self-motion). Breaks: those studies use much larger displays. Returns: scroll-linked motion.
+**Management consulting**
+- Carries over: a problem first, then one claim per slide.
+- Breaks: a consultant is in the room to explain. This deck must work alone.
+- Words that come back: complication, pyramid principle.
 
-## What you did not mention
+**Business school cases**
+- Carries over: the reader faces the decision before seeing what happened. A [decision-forcing case](https://en.wikipedia.org/wiki/Case_method) does this.
+- Breaks: a class has an hour and real records. A visitor has a minute, and these numbers are invented.
+- Words that come back: decision-forcing case, trade-off.
 
-- **Scrolling back up.** The frames should fly back into the hero.
-- **Fast scrolling.** A card must never stay missing.
-- **Phones.** Left and right are close, so the same trip is much shorter.
+**Arcade games**
+- Carries over: play itself, invite, hand over.
+- Breaks: an arcade wants another coin. A profile wants a message from an employer.
+- Words that come back: attract mode.
 
-## Your request, rewritten
+## What the request did not mention
 
-> Make the hero frames **exit** to the nearest side in about 150 ms once I start scrolling. When I reach the work section, **trigger** a fast **entrance** from the same side, with **ease-out** and no **overshoot**. Do not **scrub**, grow or turn anything. Turn it all off with **reduced motion**.
+- **Proof of results.** The deck shows scale (2,000+ branches, 200+ people, 10 modules) but no before-and-after result. One true result, such as hours saved, would make it much stronger.
+- **Who the reader is.** A recruiter may read only the first and last slides, so both make sense alone.
+- **Permission.** The deck names employers and describes their problems. The owner should confirm that is acceptable.
+- **Invented numbers.** They must be labelled, or they look like client data.
+
+## The request, rewritten
+
+> Put the real Space Twin hero on my profile, unchanged, with its attract mode and its handover to the visitor. Below it, turn my company work into one visitor-controlled pitch deck. Lead with the four business problems. Give each one a slide with its complication, which the visitor can explore, then a slide with my answer. Write titles as assertions and use the pictures as evidence. Disclose one idea at a time, name the business idea behind it, and end with my value proposition.

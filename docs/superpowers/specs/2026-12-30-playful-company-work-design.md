@@ -1,63 +1,71 @@
-# A showcase above the work grid, with a quick frame exit: design
+# The real Space Twin hero and a company pitch deck: design
 
 Date: 30 December 2026
 Status: waiting for the owner's approval. This replaces the earlier versions.
 
 ## What the owner decided
 
-- The hero frames fly off the left and right sides, faster than the last draft, and jump back when their section is reached.
-- The company showcase sits above the grid, as in the earlier draft.
-- Space Twin moves into the showcase, and visitors can use it on the profile.
-- The character and the works do not morph. Nothing follows the scrollbar, because that caused dizziness.
+- The profile gets exactly the Space Twin hero interaction, not a simplified copy.
+- Company work was "too less or too much (boring)". It becomes a pitch deck that shows storytelling and business understanding, not only development.
+- Still valid: hero frames leave quickly to the sides and return at their section, nothing follows the scrollbar, and the showcase sits above the grid.
 
-The motion terms are explained in the [word list](2026-12-30-playful-company-work-reframe.md).
+The terms are explained in the [word list](2026-12-30-playful-company-work-reframe.md).
 
 ## Page order
 
-![Showcase and grid](2026-12-30-playful-company-work/showcase.jpg)
+![Space Twin hero and the ten slides](2026-12-30-playful-company-work/showcase.jpg)
 
-1. **Hero.** Same content. When? and EduSight are at the top and Space Twin and Shelf Ready at the bottom on laptops. On phones the pairs swap.
-2. **Showcase.** Space Twin, then three company stories.
-3. **Grid.** When?, EduSight, Shelf Ready, Pay Reason and the Digital Mall. Space Twin leaves the grid.
-4. Experience, skills and contact do not change.
+1. **Profile hero.** Same content. Its frames leave in 0.15 seconds.
+2. **Space Twin.** The real hero, full width.
+3. **Pitch deck.** Ten slides.
+4. **Grid.** When?, EduSight, Shelf Ready, Pay Reason and the Digital Mall. Three of the hero frames return here.
+5. Experience, skills and contact do not change.
 
-## Frame movement
+## Space Twin
 
-- **Exit:** 0.15 seconds, starting after about 2.5% of a screen of scrolling. Scrolling back to the top returns the frames.
-- **Entrance:** under 0.5 seconds, from the nearest side, when the card is 20% up the screen. Space Twin's frame returns as the showcase plan. The other three return as grid cards.
-- Movement is only sideways, with no bounce, growing or turning.
+- This is the actual `PlanHunt.vue` component and its sample plan, packaged as one file. The Space Twin repository does not change.
+- It keeps the self-playing tour, "Your turn", the five problems, splitting a shop, moving walls, the three color views and the phone zoom.
+- It has the site's own heading, text, "Try the demo" button and note. "Space Twin, my own product" and "How I built it" are added.
+- It uses the profile's font. It loads only when it is close: 44 KB of compressed script and a 209 KB picture.
+- When Space Twin's hero changes later, the package must be built again. The build files and the source commit are saved in `tools/space-twin-hero/`.
 
-## Space Twin: "One shop pays too little. Find it."
+## The deck
 
-- A colored plan of an invented mall. Tapping a shop shows the space it uses, the space it pays for and two bars.
-- Lumen Optical uses 91.9 sqm and pays for 80.6. Finding it shows that ฿15,255 a month may be missing.
-- "Show me" reveals the answer. "How I built it" opens the existing dialog. "Open the full demo" goes to the live site.
-- The plan and results come from Space Twin's own sample and rules, saved as a small drawing. Nothing loads from the live site.
-- Every shop works with a mouse, touch or keyboard. On the narrowest phones the smallest shop is 20 px wide, so "Show me" is the easy way to the answer there.
+| Slide | Title | Visitor does | Business idea |
+|---|---|---|---|
+| 1 | Four businesses. Four places where work got stuck. | Picks a business | |
+| 2 | Every check stops some fraud. It also stops some customers. | Changes how strict sign-up is | Risk against conversion |
+| 3 | So clients could try the flow before choosing one. | Watches the face check | Test the decision before building it |
+| 4 | One swapped digit can hide among 2,000 branches. | Finds the wrong number | The cost of a bad number |
+| 5 | Rules check every branch. People check the exceptions. | Watches the report finish | Management by exception |
+| 6 | Nobody decides to lose a customer. They just wait. | Lets days pass | Follow-up time |
+| 7 | Give every wait an owner, a limit and a reminder. | Watches the reminder | Escalation |
+| 8 | Nobody can rent yesterday's empty shop. | Keeps a shop empty | Perishable inventory |
+| 9 | Put the money on the floor plan. | Opens the demo | One view for one decision |
+| 10 | Before I build, I ask three questions. | Emails or opens the resume | |
 
-## Company stories
+- The visitor controls it with Next, Back, chapter buttons, arrow keys or a swipe. It never advances by itself. Slides change with a 0.2 second fade, without sliding.
+- Problem slides are one full color with something to try. Answer slides have a picture on one side.
+- On phones and tablets the controls stay at the bottom of the screen while the deck is in view.
+- The deck says that names and example numbers are invented.
 
-| Story | Employer | What plays |
-|---|---|---|
-| Is it really me? | blockfint | A line scans the character's face, points appear, "It's me" |
-| 2,000+ branches. One report. | CP ORIGIN | Six open branches are fixed and the count reaches 2,016 |
-| Nobody forgets to call back. | CP ORIGIN | A waiting customer gets close to "Boss", LINE reminds, "I called" |
+### For the owner to confirm
 
-- Each has its own frame, plays once in about three seconds when it is in view, and stops on the finished picture. "Play again" replays it.
-- Below them: "Rebuilt with invented names and numbers."
+- Work facts come from the current site and earlier case texts. The business ideas and the three questions are new wording and must be true to the owner's own thinking.
+- Naming blockfint and CP ORIGIN beside these problems is acceptable.
 
 ## Build
 
-- `index.html` gets the section and styles. The script goes in `assets/showcase.js`.
-- With reduced motion, nothing flies or plays and the finished pictures show. Space Twin still works. Without scripts, the finished pictures and all cards still show.
+- `index.html` gets the two sections and styles. The deck script goes in `assets/deck.js` and the hero package in `assets/space-twin/`.
+- With reduced motion, nothing plays by itself and slides change without a fade. Without scripts, all ten slides show in a column.
 - The visitor statistics script stays.
 
 ## Checks
 
-- Chromium and WebKit at 320, 390, 768, 1024 and 1440 px, and on a tall window, scrolling slowly, fast and backward.
-- No card or plan in view is missing or out of place. No reversals, slow frames, sideways scroll or page errors.
-- The game, replay, filters, dialogs, direct links, keyboard, resizing, reduced motion and no-script all work.
-- A real phone has not been tested. The owner's phone is the final check, including whether it still feels dizzy.
+- Chromium and WebKit at 320 to 1920 px wide, and on a short phone screen.
+- The hero gives the same results as the live site for the same actions.
+- Every deck control, slide interaction, link, dialog and grid filter works by mouse, touch and keyboard. No sideways scroll, cut-off content, slow frames or page errors.
+- A real phone has not been tested. The owner's phone is the final check.
 
 ## Release
 
