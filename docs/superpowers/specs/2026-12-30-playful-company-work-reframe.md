@@ -1,84 +1,74 @@
-# Words for "morph from hero to below, and not jumpy"
+# Words for "fly out left and right, jump back at the section, no dizziness"
 
-> The owner later chose a simpler version: only the hero's project frames move. Terms 1, 6, 9 and 10 still apply; the container and halftone ideas are no longer used.
-
-Every link was opened on 30 December 2026 and uses the term this way. The earlier word list, about demos that play themselves, is in this file's git history.
+Every link was opened on 30 December 2026 and uses the term this way. Earlier word lists are in this file's git history.
 
 ## Which problem is it?
 
-"Morph from hero to below" could be:
+"It makes me dizzy" could be:
 
 | Term | The sign that tells it apart |
 |---|---|
-| **Shared element transition** | One thing you already see travels down and becomes the next section |
-| Match cut | The next section only has the same shape in the same place. Nothing travels. |
-| Page transition | The whole screen changes at once |
+| **Scroll-linked motion** | Dizzy while scrolling, because pictures move, grow and turn in a different direction from the page |
+| Too much scaling | Dizzy only when one picture grows very large |
+| Jank | Uneven stutter, worse on a slow device |
 
-"Jumpy" could be:
-
-| Term | The sign that tells it apart |
-|---|---|
-| **Overshoot and hard swaps** | It looks wrong even on a fast computer: things bounce, pop in or vanish |
-| Jank | Frames are dropped, so even a simple slide stutters |
-
-The first of each fits best. The last draft had bouncy easing, a hopping card, a white flash and three separate pictures. In the new draft, frames measured a steady 16.7 ms, so slowness is not the cause.
+The first fits best. In the last draft, four pictures moved for the whole scroll while the page moved the other way. One also grew to about three times its size. Frame times were steady, so it was not jank.
 
 ## The words, most useful first
 
-1. **Shared element transition**: one element moves from its old place to its new one, so both places feel connected.
-   - Names: "morph from hero to below section".
-   - Used by: [Android](https://developer.android.com/develop/ui/compose/animation/shared-elements).
-   - Ask for: "Make my hero character the shared element."
-2. **Object constancy**: the same thing stays trackable while it changes.
-   - Names: why three separate pictures felt like jumps.
-   - Used by: [Mike Bostock](https://bost.ocks.org/mike/constancy/).
-   - Ask for: "The same 2,016 dots make every picture."
-3. **Critically damped**: reaches the target quickly without passing it.
-   - Names: "not jumpy".
-   - Used by: [physics](https://en.wikipedia.org/wiki/Damping).
-   - Ask for: "Critically damped. No bounce."
-4. **Overshoot**: going past the target and coming back.
-   - Names: the bounce you saw.
-   - Used by: [Unity's SmoothDamp](https://docs.unity3d.com/ScriptReference/Vector3.SmoothDamp.html), which promises none.
-   - Ask for: "Zero overshoot anywhere."
-5. **Inbetweening**: creating the frames between two key frames.
-   - Names: "morph".
-   - Used by: [animation](https://en.wikipedia.org/wiki/Inbetweening).
-   - Ask for: "Show every in-between. Do not fade one picture into another."
-6. **Scrub**: scroll position controls the animation, like dragging a video's progress bar.
-   - Names: the trip from the hero to the section.
-   - Used by: [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
-   - Ask for: "Scrub the trip. Let each story play by itself."
-7. **Container transform**: a box changes size and shape to become the next box.
-   - Names: the coloured tile that grows into the stage.
-   - Used by: [Material motion](https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md).
-   - Ask for: "The hero tile is the container."
-8. **Halftone**: a picture made of dots.
-   - Names: how the character can become a map.
-   - Used by: [printing](https://en.wikipedia.org/wiki/Halftone).
-   - Ask for: "Turn the character into halftone, then move the dots."
-9. **Interruptible motion**: movement that can change direction at any moment.
-   - Names: scrolling back up in the middle.
-   - Used by: [Apple's Designing Fluid Interfaces](https://developer.apple.com/videos/play/wwdc2018/803/).
-   - Ask for: "If I scroll back, reverse from where it is."
-10. **Jank**: stutter from slow frames.
-    - Names: the other kind of "jumpy", on an old phone.
-    - Used by: [MDN](https://developer.mozilla.org/en-US/docs/Glossary/Jank).
-    - Ask for: "Measure frame times on both sizes."
+1. **Scroll-triggered**: scrolling past a point starts a short animation, which then plays by itself. The opposite is scrubbing, where the scrollbar drags the animation.
+   - Names: "jump back when scrolled to its section".
+   - Used by: [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/), which offers both.
+   - Ask for: "Trigger it once. Do not scrub it."
+2. **Exit and entrance**: two separate animations, one for leaving and one for arriving.
+   - Names: "fly out of screen" and "jump back".
+   - Used by: [Animate.css](https://animate.style/), which sorts its effects into entrances and exits.
+   - Ask for: "Exit to the nearest side. Enter from the same side."
+3. **Vestibular trigger**: movement that upsets the inner ear's sense of balance.
+   - Names: "it make me dizzy".
+   - Used by: [W3C accessibility guidance](https://www.w3.org/WAI/WCAG21/Understanding/animation-from-interactions.html), which names dizziness and scroll effects.
+   - Ask for: "Remove vestibular triggers: long travel, growing and turning."
+4. **Duration**: how long one animation lasts.
+   - Names: "faster".
+   - Used by: [Nielsen Norman Group](https://www.nngroup.com/articles/animation-duration/), which recommends 100 to 500 ms for most.
+   - Ask for: "Exit in 300 ms, enter in 450 ms."
+5. **Ease-out**: starts fast and slows at the end.
+   - Names: a jump back that lands softly.
+   - Used by: [web.dev](https://web.dev/articles/the-basics-of-easing).
+   - Ask for: "Ease out on entrance."
+6. **Threshold**: the exact point that starts the animation.
+   - Names: "when scrolled to it section".
+   - Used by: [Intersection Observer](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API).
+   - Ask for: "Enter when the card is 20% up the screen."
+7. **Hysteresis**: using different points for on and off, so it does not flicker between them.
+   - Names: what stops frames flying in and out if you scroll a little.
+   - Used by: [thermostats](https://en.wikipedia.org/wiki/Hysteresis).
+   - Ask for: "Add hysteresis to the exit."
+8. **Overshoot**: passing the target and coming back.
+   - Names: the kind of "jump" you did not like before.
+   - Used by: [Unity's SmoothDamp](https://docs.unity3d.com/ScriptReference/Vector3.SmoothDamp.html), which avoids it.
+   - Ask for: "Fast, with no overshoot."
+9. **Stagger**: a small delay between items.
+   - Names: whether cards arrive together or one by one.
+   - Used by: [GSAP](https://gsap.com/resources/getting-started/Staggers).
+   - Ask for: "No stagger. Each row arrives when I reach it."
+10. **Reduced motion**: a device setting that asks for less movement.
+    - Names: visitors who feel dizzy like you did.
+    - Used by: [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion).
+    - Ask for: "With reduced motion, nothing flies."
 
 ## Fields that solved this already
 
-- **Film editing.** Carries over: a [match cut](https://en.wikipedia.org/wiki/Match_cut) keeps the eye in one place. Breaks: viewers cannot scroll backward. Returns: object constancy.
-- **Game cameras.** Carries over: follow a target with damping instead of snapping. Breaks: a game controls its own pace, while a visitor may scroll past in a second. Returns: critically damped, overshoot.
-- **Print.** Carries over: dots can hold any picture. Breaks: print dots never move. Returns: halftone.
+- **Virtual reality.** Carries over: [teleporting](https://en.wikipedia.org/wiki/Virtual_reality_sickness) instead of gliding reduces sickness, so a short jump can feel better than a long smooth trip. Breaks: a web page fills much less of your view. Returns: vestibular trigger, duration.
+- **Theatre.** Carries over: performers wait in the [wings](https://en.wikipedia.org/wiki/Theater_drapes_and_stage_curtains), out of sight at the sides, then enter. Breaks: a visitor can scroll backward, but a play cannot. Returns: exit and entrance, threshold.
+- **Research on self-motion.** Carries over: large moving surroundings can make you feel that [you are moving](https://en.wikipedia.org/wiki/Illusions_of_self-motion). Breaks: those studies use much larger displays. Returns: scroll-linked motion.
 
 ## What you did not mention
 
-- **Order.** For the hero to flow into this section, it must come right after the hero. Your project cards move below it.
-- **Fast scrollers.** The motion must catch up smoothly instead of skipping.
-- **People who turn motion off.** They see finished pictures with no travel.
-- **Old phones.** Moving 2,016 dots needs a check on a real device.
+- **Scrolling back up.** The frames should fly back into the hero.
+- **Fast scrolling.** A card must never stay missing.
+- **Phones.** Left and right are close, so the same trip is much shorter.
 
 ## Your request, rewritten
 
-> Make my hero character a **shared element**. As I scroll, **scrub** its tile down into the section as a **container transform**. Then turn it into **halftone** dots that become each company story, so there is **object constancy** from start to end. All motion is **critically damped**, with no **overshoot**, and **interruptible**.
+> Make the hero frames **exit** to the nearest side in about 300 ms once I start scrolling. When I reach the work section, **trigger** a fast **entrance** from the same side, with **ease-out** and no **overshoot**. Do not **scrub**, grow or turn anything. Turn it all off with **reduced motion**.
