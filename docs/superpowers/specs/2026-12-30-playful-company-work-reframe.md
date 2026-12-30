@@ -1,44 +1,42 @@
-# Words for the QR center and the move to my own project
+# Words for hiding Before and revealing After
 
-Date: 30 December 2026. This list replaces the earlier ones, which stay in the git history. Every link was opened and checked for the use described here.
+Date: 31 December 2026. This list replaces the earlier ones, which stay in the git history. Every link was opened and checked for the use described here.
 
 ## Which problem is it?
 
 | It could be | Term | Sign that it is this one |
 |---|---|---|
-| Branches wait for someone to make each sign | **Self-service** | You talk about who does the work: "each branch can come > download > print" |
-| Every sign looks different | Brand consistency | You talk about logos, colors and wrong versions |
-| Nobody knows which sign brings customers | Attribution | You talk about scans and where they came from |
+| Two ideas share one stage | **Staging** | You say "it just look like one presentation that just highlight piece by piece" |
+| The change happens, but nobody feels it | Transition | Before is already gone, and you still ask what changed |
+| Both halves look alike | Contrast | They are separate, but a visitor cannot tell which is which |
 
-Self-service fits best, because you describe removing the handmade step. Attribution is the likely next step, since you also mention traffic.
+Staging fits best. The last version kept Before and After on one page and only changed what was bright. Transition is the second half of your request, so the terms below cover both.
 
 ## Terms, most useful first
 
 | # | Term and plain meaning | The part of your words it names | Used this way in | What to ask an agent for |
 |---|---|---|---|---|
-| 1 | **Self-service**: people get what they need themselves, without waiting for staff. | "each branch can come > download > print" | [Self-service](https://en.wikipedia.org/wiki/Self-service) | "Show three steps a branch does alone." |
-| 2 | **Variable data printing**: one design where some content changes on each copy. | One sign, a different QR for each branch | [Variable data printing](https://en.wikipedia.org/wiki/Variable_data_printing) | "Keep one template and change only the QR and branch name." |
-| 3 | **Shared services**: one team or system provides what many parts of a company used to do separately. | "make center qr code" | [Shared services](https://en.wikipedia.org/wiki/Shared_services) | "Draw one center serving every branch." |
-| 4 | **Progressive disclosure**: show a little at first, and more when it is needed. | "hide text when sequence is gone" | [Progressive disclosure](https://en.wikipedia.org/wiki/Progressive_disclosure) | "Show each step's sentence only while that step plays." |
-| 5 | **Footfall**: how many people pass or enter a place. | "how large the traffic is" | [People counter](https://en.wikipedia.org/wiki/People_counter) | "Show scans beside footfall, if we have both." |
-| 6 | **Attribution tag (UTM)**: a label in a link that says where a visit came from. | Which branch the traffic came from | [UTM parameters](https://en.wikipedia.org/wiki/UTM_parameters) | "Give each branch's QR its own tag." |
-| 7 | **Act**: a major division of a story. | "shift from company work to my project" | [Act (drama)](https://en.wikipedia.org/wiki/Act_(drama)) | "Make company work act one and Space Twin act two." |
-| 8 | **Ease-out**: motion that starts fast and slows to a stop. | "with ease out transition" | [Nielsen Norman Group](https://www.nngroup.com/articles/animation-duration/) | "Bring Space Twin in with ease-out, under one second." |
+| 1 | **Staging**: present one idea at a time so the viewer knows where to look. | "before should hide when after it show" | [Twelve principles of animation](https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation) | "One idea on stage at a time." |
+| 2 | **Scene**: one part of a story with its own place and action. | "better to split" | [Scene](https://en.wikipedia.org/wiki/Scene_(performing_arts)) | "Make Before and After two scenes, each with its own headline and picture." |
+| 3 | **Fragment**: one piece of a slide that is highlighted or revealed step by step. | "highlight piece by piece" | [reveal.js fragments](https://revealjs.com/fragments/) | "No fragments here. Use separate slides." |
+| 4 | **Wipe**: a new picture replaces the old one behind a moving edge. | "animate reveal hide" | [Wipe](https://en.wikipedia.org/wiki/Wipe_(transition)) | "Wipe After across Before from left to right." |
+| 5 | **Stagger**: items enter one shortly after another, in one direction. | "use motion to present that" | [Material Design](https://m1.material.io/motion/choreography.html) | "Stagger the cards just behind the edge of the wipe." |
+| 6 | **Assertion headline**: a title that states the takeaway, not the topic. | What each scene says | [Assertion-evidence approach](https://www.assertion-evidence.com/) | "Give Before a problem headline and After a result headline." |
+| 7 | **Sticky graphic**: a picture that stays in place while scrolling changes it. | "2 scroll per showcase" | [The Pudding](https://pudding.cool/process/scrollytelling-sticky/) | "Keep the stage sticky and change scenes at each stop." |
+| 8 | **Clip path**: the browser feature that shows only part of an element. | How the reveal is built | [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/clip-path) | "Animate the clip path, so nothing slides or grows." |
 
 ## Neighboring fields
 
-**Franchise and local store marketing.** [Local store marketing](https://en.wikipedia.org/wiki/Local_store_marketing) also adapts one company's message to each location. It breaks on freedom: local stores may change the message, while here only the QR changes. Terms that return: shared services, variable data printing.
+**Film.** A wipe tells the viewer that one situation replaced another. It breaks on control: a film plays once, while a visitor can scroll back, so the wipe also has to run in reverse. Terms that return: scene, wipe.
 
-**Cartography.** A [dot map](https://en.wikipedia.org/wiki/Dot_distribution_map) shows how many things there are and where. We tried one dot per branch and it was too busy. A flat, hand-drawn map shows the country and the reach, and the caption gives the number. It breaks on data: the drawing says nothing about where the branches are.
-
-**Theater.** Acts separate two parts of one story. It breaks on control: a visitor can jump straight to act two. Term that returns: act.
+**Comics.** Readers connect two panels by themselves, which [Understanding Comics](https://en.wikipedia.org/wiki/Understanding_Comics) calls closure. So Before does not have to stay visible for After to make sense. It breaks on space: a comic shows both panels on one page, and here the first one is gone. That is why both scenes use the same place names and numbers. Terms that return: scene, staging.
 
 ## What you did not mention
 
-- **The traffic number.** I have no real count of scans or customers, so the slide shows reach, not traffic. One real number would make this the strongest slide.
-- **What happened next.** Was the QR center built and used, or only suggested? The slide says "my idea" and "I suggested" until you confirm.
-- **After the scan.** A customer who scans still needs someone to call back. The earlier slide about owners and reminders is gone.
+- **Taking over the scroll.** Moving one stop per scroll is a form of [scrolljacking](https://www.nngroup.com/articles/scrolljacking-101/), and some visitors dislike it. The deck keeps normal scrolling on phones, and the chapter buttons jump to any story. Nine stops is close to the limit.
+- **Motion sickness.** Motion that starts from an action [can make some people sick](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html). In a wipe only the edge moves, and visitors who ask for reduced motion see plain stacked slides.
+- **Comparing.** With Before hidden, nobody can check one against the other at a glance. The big picture at the end still shows the pairs side by side.
 
 ## Your description, rewritten
 
-> Remove the factory story. Turn new tenants into my idea for a self-service QR center: each branch opens it, downloads its sign and prints it, instead of someone making each one by hand. Use a flat, hand-drawn map of Thailand to show the reach, with every sign leading to one form. End act one, company work, with the big picture. Then bring in act two, the interactive Space Twin, with one ease-out transition.
+> Each company story is two scenes on one sticky stage. The first scroll shows Before: a problem headline and a picture of the old steps, all at once. The second scroll wipes After across it in the story's own color, until Before is gone, and the new steps enter in a stagger behind the edge. Nothing is highlighted piece by piece. Pointing at a step shows its details.
