@@ -1,58 +1,63 @@
-# Self-playing company work: design
+# The hero becomes the company work: design
 
 Date: 30 December 2026
-Status: waiting for the owner's approval. This replaces the two earlier versions, which rebuilt the full tools.
+Status: waiting for the owner's approval. This replaces the earlier versions.
 
 ## Goal
 
-Company work returns as three short scenes inside the home page. A visitor scrolls, each scene plays by itself, and the project is clear without opening anything.
+One continuous movement carries the visitor from the hero through three company stories. Nothing bounces, pops or cuts.
 
 ## What the owner decided
 
 - Company work comes back, playful, with the old job stories and facts.
-- It follows the Space Twin style.
-- Full tool screens are too much. The projects should demo themselves while the visitor scrolls the profile.
+- Space Twin style, small, and the projects demo themselves while the visitor scrolls the profile.
+- It morphs from the hero into the section below, and the motion must not be jumpy.
 
 The terms used here are explained in the [word list](2026-12-30-playful-company-work-reframe.md).
 
-## The section
+## The movement
 
-It sits after the project cards and before Experience. The heading is "At work, I make the boring parts disappear."
+![Stages](2026-12-30-playful-company-work/stages.jpg)
 
-| Scene | Employer | What plays | Last frame |
-|---|---|---|---|
-| "2,000+ branches. One report." | CP ORIGIN | Six pins drop on a map of Thailand. One wrong number is fixed, the pins turn green and the count climbs from 2,010 to 2,016. | Full count, "Report sent" |
-| "Nobody forgets to call back." | CP ORIGIN | A customer card hops from day to day toward "Boss". LINE sends a reminder, "I called" is the reply, and the card jumps back to today. | Green card at today |
-| "Is it really you?" | blockfint | A line wipes from ID card to selfie. Red points do not match. A new photo is taken and the points line up. | "It's them" |
+1. **Hero to section.** The character and its coloured tile travel down and grow into the stage, tied to the scroll. The rest of the hero fades.
+2. **"Is it really me?"** (blockfint). A line scans the character's face, points appear, and "It's me" is confirmed.
+3. **"2,000+ branches. One report."** (CP ORIGIN). The character turns into 2,016 dots. The dots flow into a map of Thailand. Six open branches are fixed and the count climbs from 2,010 to 2,016.
+4. **"Nobody forgets to call back."** (CP ORIGIN). The same dots flow into a customer card and a line of days. The card slides toward "Boss", LINE sends a reminder, "I called" is the reply, and the card slides back to today.
 
-Each scene has a headline, at most two short sentences, the employer and "Play again". On laptops the text is on the left and the picture on the right. On phones the text comes first, then the picture.
+The page then continues to "Go on, press something."
 
-Pictures of the last frames: [one](2026-12-30-playful-company-work/scene-1.jpg), [two](2026-12-30-playful-company-work/scene-2.jpg), [three](2026-12-30-playful-company-work/scene-3.jpg).
+## Motion rules
 
-## Look
+- One number, from 0 to 3, describes the whole story. Every picture is worked out from that number, so it can stop, continue or reverse anywhere.
+- The trip from the hero follows the scroll. Each story starts when its text arrives and plays in about four seconds.
+- Movement speeds up and slows down gently and never passes its target. It moves faster to catch up with a fast visitor, but never skips.
+- On screen, the character moves in one direction only and never shrinks on its way to the stage. The hero text fades before the character can cover it.
+- No bounce, flash, hop or hard swap. Small labels fade in with a 10 px rise.
+- Scrolling is never locked or slowed.
+- With reduced motion, the hero keeps its character and the stage shows each finished picture without movement.
+- Without scripts, the hero looks as it does today and the stories show as text.
 
-The section uses the home page font. The pictures take Space Twin's ink `#17172b`, blue `#2b4dff`, dark outlines, "?" pins and candy colours (mint, yellow, pink, lilac) on a pale lilac panel. There are no tool bars, tables, menus or panels inside panels.
+## Page
 
-## Behaviour
-
-- A scene starts when 65% of its picture is visible, plays once in under five seconds, and stops on its last frame.
-- Scrolling is never locked, slowed or used to drive the animation.
-- With reduced motion, or without scripts, the last frame is shown.
-- The pictures are hidden from screen readers, because the text beside them tells the same story.
+- The section comes directly after the hero. The project cards move below it. This is needed for the morph.
+- On laptops the stage stays on the right while the text scrolls on the left. On phones the stage stays at the top and the text scrolls below.
+- Each story has a headline, at most two short sentences, the employer and "Play again". A small line says names and numbers are invented.
+- The hero looks the same until the visitor scrolls. Project cards, dialogs, `work/floor.html`, experience and skills keep their content.
 
 ## Build
 
-- `index.html` gets the section, its styles and a short script. The styles describe the last frame, and the animations only describe how to reach it.
-- The map of 2,016 dots is a separate file that loads when needed, so the first screen does not get heavier. Its outline is Natural Earth, public domain.
-- No removed tool is restored. The hero, project cards, dialogs, `work/floor.html`, experience and skills do not change.
-- Claims stay within what the site or its earlier versions already said. A small line says names and numbers are invented.
+- `index.html` gets the section and its styles. The motion goes in `assets/story.js` and the map points in `assets/thailand.js`. The outline is Natural Earth, public domain.
+- The dots are drawn on a canvas, and labels are SVG. The character image is the one already in the hero.
+- No removed tool is restored.
 
 ## Checks
 
-- Chromium and WebKit at 320, 390, 768, 1024 and 1440 px: every scene plays once, ends on the right frame and replays.
-- Reduced motion and no-script show the last frame.
-- Fast scrolling past the section leaves no scene broken or half finished.
+- Chromium and WebKit at 320, 390, 768, 1024 and 1440 px, scrolling slowly, fast and backward.
+- Measured on every run: frame times, no backward movement while playing forward, no change of direction on the way from the hero, and no sudden change in speed.
+- Resizing and rotating in the middle of the story keeps everything in place.
+- Reduced motion and no-script both show the full story.
 - No sideways scrolling and no page errors. The visitor statistics script is still there. Existing cards and dialogs still work.
+- A real phone has not been tested yet. The owner's phone is the final check.
 
 ## Release
 
