@@ -33,7 +33,7 @@ The terms are explained in the [word list](2026-12-30-playful-company-work-refra
 
 | Slide | Title | Visitor does | Business idea |
 |---|---|---|---|
-| 1 | Four businesses. Four places where work got stuck. | Picks a business | |
+| 1 | Four places where work got stuck. | Picks a business | |
 | 2 | Every check stops some fraud. It also stops some customers. | Changes how strict sign-up is | Risk against conversion |
 | 3 | So clients could try the flow before choosing one. | Watches the face check | Test the decision before building it |
 | 4 | One swapped digit can hide among 2,000 branches. | Finds the wrong number | The cost of a bad number |
@@ -47,6 +47,8 @@ The terms are explained in the [word list](2026-12-30-playful-company-work-refra
 - The visitor controls it with Next, Back, chapter buttons, arrow keys or a swipe. It never advances by itself. Slides change with a 0.2 second fade, without sliding.
 - Problem slides are one full color with something to try. Answer slides have a picture on one side.
 - On phones and tablets the controls stay at the bottom of the screen while the deck is in view.
+- The last slide adds the Softnix data privacy project, which the owner led as product owner.
+- Pressing Next or swiping always brings the new title into view on a phone.
 - The deck says that names and example numbers are invented.
 
 ### For the owner to confirm
@@ -57,7 +59,7 @@ The terms are explained in the [word list](2026-12-30-playful-company-work-refra
 ## Build
 
 - `index.html` gets the two sections and styles. The deck script goes in `assets/deck.js` and the hero package in `assets/space-twin/`.
-- With reduced motion, nothing plays by itself and slides change without a fade. Without scripts, all ten slides show in a column.
+- With reduced motion, nothing plays by itself and slides change without a fade. Without scripts, all ten slides show in a column and the scanned plan replaces the Space Twin hero.
 - The visitor statistics script stays.
 
 ## Checks
