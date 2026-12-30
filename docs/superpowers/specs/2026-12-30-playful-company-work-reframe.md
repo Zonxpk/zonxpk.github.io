@@ -1,4 +1,4 @@
-# Words for "show how I improved the business, not the product"
+# Words for the QR center and the move to my own project
 
 Date: 30 December 2026. This list replaces the earlier ones, which stay in the git history. Every link was opened and checked for the use described here.
 
@@ -6,40 +6,39 @@ Date: 30 December 2026. This list replaces the earlier ones, which stay in the g
 
 | It could be | Term | Sign that it is this one |
 |---|---|---|
-| Show how work changed from the old way to the new way | **As-is and to-be process map** | You talk about steps, people and handoffs |
-| Show what the software can do | Product tour | You talk about screens and features |
-| Show how the systems connect | System context diagram | You talk about apps and data sources |
+| Branches wait for someone to make each sign | **Self-service** | You talk about who does the work: "each branch can come > download > print" |
+| Every sign looks different | Brand consistency | You talk about logos, colors and wrong versions |
+| Nobody knows which sign brings customers | Attribution | You talk about scans and where they came from |
 
-The first one fits best. You asked to see the "old pipeline convert to good flow" and said the product view was wrong. Your presentation also draws steps and roles from left to right.
+Self-service fits best, because you describe removing the handmade step. Attribution is the likely next step, since you also mention traffic.
 
 ## Terms, most useful first
 
 | # | Term and plain meaning | The part of your words it names | Used this way in | What to ask an agent for |
 |---|---|---|---|---|
-| 1 | **As-is and to-be process**: a map of the work today beside a map of the work after the change. | "old pipeline convert to good flow" | [Business process modeling](https://en.wikipedia.org/wiki/Business_process_modeling) | "Draw the as-is above the to-be, with the steps lined up." |
-| 2 | **Value-stream map**: a current-state map followed by a future-state map, used to find waste. | "improve the business and workflow" | [Lean Enterprise Institute](https://www.lean.org/lexicon-terms/value-stream-mapping/) | "Mark the step in the current state that causes the waste." |
-| 3 | **Process map**: a diagram of every task, decision and handoff. | "more like diagram" | [Atlassian](https://www.atlassian.com/work-management/project-management/process-mapping) | "Show the handoffs. Leave out the features." |
-| 4 | **Small multiples**: the same layout repeated, so the reader compares only what differs. | "make it the same format with other" | [Small multiple](https://en.wikipedia.org/wiki/Small_multiple) | "Use one slide layout for every story, Space Twin too." |
-| 5 | **Bottleneck**: the one step that limits the whole chain. | What the old pipeline gets stuck on | [Bottleneck](https://en.wikipedia.org/wiki/Bottleneck_(production)) | "Put one red mark on the step where the old way fails." |
-| 6 | **Business process automation**: using technology to run steps of a business process. | "what i help them to do" | [Business process automation](https://en.wikipedia.org/wiki/Business_process_automation) | "Say which step the system took over." |
-| 7 | **Management by exception**: people handle only the cases that differ from normal. | The branch report flow | [Management by exception](https://en.wikipedia.org/wiki/Management_by_exception) | "Let the visitor fix the one number the rules stopped." |
-| 8 | **Accountable person (RACI)**: one named person answers for a task, and others are informed. | The new tenant flow | [Responsibility assignment matrix](https://en.wikipedia.org/wiki/Responsibility_assignment_matrix) | "Show one owner, and who is told when it is late." |
+| 1 | **Self-service**: people get what they need themselves, without waiting for staff. | "each branch can come > download > print" | [Self-service](https://en.wikipedia.org/wiki/Self-service) | "Show three steps a branch does alone." |
+| 2 | **Variable data printing**: one design where some content changes on each copy. | One sign, a different QR for each branch | [Variable data printing](https://en.wikipedia.org/wiki/Variable_data_printing) | "Keep one template and change only the QR and branch name." |
+| 3 | **Shared services**: one team or system provides what many parts of a company used to do separately. | "make center qr code" | [Shared services](https://en.wikipedia.org/wiki/Shared_services) | "Draw one center serving every branch." |
+| 4 | **Dot density map**: a map where dots show how many things there are and where. | "insert thailand country shape" | [Dot distribution map](https://en.wikipedia.org/wiki/Dot_distribution_map) | "One dot for each branch, filling Thailand." |
+| 5 | **Footfall**: how many people pass or enter a place. | "how large the traffic is" | [People counter](https://en.wikipedia.org/wiki/People_counter) | "Show scans beside footfall, if we have both." |
+| 6 | **Attribution tag (UTM)**: a label in a link that says where a visit came from. | Which branch the traffic came from | [UTM parameters](https://en.wikipedia.org/wiki/UTM_parameters) | "Give each branch's QR its own tag." |
+| 7 | **Act**: a major division of a story. | "shift from company work to my project" | [Act (drama)](https://en.wikipedia.org/wiki/Act_(drama)) | "Make company work act one and Space Twin act two." |
+| 8 | **Ease-out**: motion that starts fast and slows to a stop. | "with ease out transition" | [Nielsen Norman Group](https://www.nngroup.com/articles/animation-duration/) | "Bring Space Twin in with ease-out, under one second." |
 
 ## Neighboring fields
 
-**Lean manufacturing.** The two maps and the bottleneck carry over. Its rule of stopping the line when something is abnormal, called [jidoka](https://en.wikipedia.org/wiki/Autonomation), is what the report rules do. The analogy breaks on timing: a factory map carries measured times, and we have none. Terms that return: value-stream map, bottleneck.
+**Franchise and local store marketing.** [Local store marketing](https://en.wikipedia.org/wiki/Local_store_marketing) also adapts one company's message to each location. It breaks on freedom: local stores may change the message, while here only the QR changes. Terms that return: shared services, variable data printing.
 
-**Service design.** A [service blueprint](https://www.nngroup.com/articles/service-blueprints-definition/) shows people, props and processes together, as these slides do with staff, forms and systems. It breaks because a blueprint follows a customer's journey, and most of these stories follow staff. Term that returns: process map.
+**Cartography.** Dot maps solved "how many, and where" long ago. It breaks on accuracy: a real dot map uses measured places, while our dots are invented positions inside the real outline. Term that returns: dot density map.
 
-**Healthcare.** A [clinical pathway](https://en.wikipedia.org/wiki/Clinical_pathway) standardizes the steps of care for a group of patients, much as the flows standardize a report or a sign-off. It breaks on judgment: clinicians adapt a pathway to the patient, while a branch template should stay the same. Term that returns: to-be process.
+**Theater.** Acts separate two parts of one story. It breaks on control: a visitor can jump straight to act two. Term that returns: act.
 
 ## What you did not mention
 
-- **Proof.** The slides say what changed, but not how much. One real before-and-after number would do more than another slide.
-- **Your part.** The slides show the new flow. A hiring manager will ask what you decided and what the team did.
-- **Adoption.** A new flow matters only if people use it. "More than 200 people" is the only sign of this now.
-- **Permission.** Employer names, workflows and user numbers may need the employer's agreement before they are public.
+- **The traffic number.** I have no real count of scans or customers, so the slide shows reach, not traffic. One real number would make this the strongest slide.
+- **What happened next.** Was the QR center built and used, or only suggested? The slide says "my idea" and "I suggested" until you confirm.
+- **After the scan.** A customer who scans still needs someone to call back. The earlier slide about owners and reminders is gone.
 
 ## Your description, rewritten
 
-> Make one deck of small multiples. Each slide is a process map with the as-is flow above the to-be flow, lined up step by step. Mark the bottleneck in the old flow. In the new flow, use icons and small pieces of interface to show which step the system took over and who stays accountable. Order the slides so that mall floor plans lead into Space Twin, and give Space Twin the same layout. State the change for the team, not the features.
+> Remove the factory story. Turn new tenants into my idea for a self-service QR center: each branch opens it, downloads its sign and prints it, instead of someone making each one by hand. Use a dot density map of Thailand to show the reach, with every sign leading to one form. End act one, company work, with the big picture. Then bring in act two, the interactive Space Twin, with one ease-out transition.
