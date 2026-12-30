@@ -29,6 +29,7 @@ The terms are explained in the [word list](2026-12-30-playful-company-work-refra
 - The title says what changed. It stays on screen.
 - **Before** is a row of icons. A red mark shows where it gets stuck. **After** is a row of cards with small pieces of interface.
 - When a slide opens, its steps play one at a time for about 11 seconds. The step that is playing shows its full sentence, for example "Copy numbers by hand". When it ends, the sentence fades and "Copy" stays. No text moves the layout.
+- While a slide plays there are three levels: the current step in full color, passed steps in gray at 65% strength, and steps not shown yet at 22%. Half strength was tried, but its text contrast is about 3.2 to 1, below the 4.5 to 1 that WCAG AA asks for. At rest everything returns to full color.
 - At the end, a colored note says what the team stopped doing, and the step that waits for the visitor keeps its sentence.
 - One round button pauses, continues or replays. Pressing or pointing at any step brings its sentence back.
 - On a phone, the old steps are too narrow for a sentence, so it shows under the title. Cards sit two in a row. A few small labels inside the cards are left out.
