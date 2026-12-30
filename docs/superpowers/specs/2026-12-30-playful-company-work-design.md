@@ -15,6 +15,8 @@ It works if a visitor can say what the tool is for within a few seconds, finish 
 - Put the fun inside the real tools. Do not limit it to the home page, and do not turn the tools into games (30 December).
 - Earlier feedback still applies: no plain admin look, no unserious poster pages, many connected screens, practical UX, calm contrast, readable fonts, no cartoon characters, no faces on stickers, and no "floor plan expert" impression.
 
+- Make it more compact and follow the style of Space Twin (30 December). This replaces an earlier EduSight-style mock.
+
 ## Assumptions to confirm
 
 - "Old context" means the same job stories, facts and invented data. It does not mean the old look.
@@ -33,15 +35,15 @@ Out of scope: hero layout, headline, bio, stickers, experience, skills, resume, 
 
 ## Look
 
-The target is the EduSight demo the owner approved: a soft coloured page, white rounded panels, heavy round headings and one bright selected item.
+The target is the Space Twin demo tool, and denser. Both tools look like they come from the same maker as Space Twin.
 
-| | Mall Ops | Identity checks |
-|---|---|---|
-| Page | mint `#dcefe1` | pale blue `#dfe7fb` |
-| Text | `#1c2f28` | `#1d2442` |
-| Main button | green `#1f7a53` | blue `#3b55c9` |
+- **Frame:** a 48 px bar across the top holds the sections. There is no side menu. The page is light grey `#f5f5f7` with white panels, 16 px corners, a soft violet shadow and 12 px gaps.
+- **Type:** Inter only. Body text is 13 px, table headings 12 px, page titles 25 px. Nothing is smaller than 12 px. Phones use 15 px body text.
+- **Colour:** ink `#17172b` and blue `#2b4dff` for selection and the main action. Candy colours appear only on data: pink `#ff8a9f` for failed, yellow `#ffd65c` for soon, mint `#a8e6cb` for fine, lilac `#e9e8f1` for board columns.
+- **Details:** dark outlines on chips, round "?" pins with one square corner, dashed outlines for empty spaces.
+- **Density:** at 1280 by 800 a key screen shows its list, the selected item and the action without scrolling. Table rows are about 34 px high on laptops. Every control is at least 44 px high on phones.
 
-Both share a yellow selected item (`#ffe08a`), tomato for trouble (`#e8492f`) and amber for waiting. Headings use Gabarito. All other text uses Figtree at 15 px, never below 13 px. Text meets WCAG AA contrast, and status is never shown by colour alone.
+Text meets WCAG AA contrast, and status is never shown by colour alone.
 
 Mock pictures: [monthly report](2026-12-30-playful-company-work/report.jpg), [leads](2026-12-30-playful-company-work/lead.jpg), [identity case](2026-12-30-playful-company-work/id.jpg). They set the direction. They are not finished screens.
 
@@ -51,8 +53,8 @@ Each key screen has one moment, and that moment explains the work.
 
 | Screen | Moment | What it explains |
 |---|---|---|
-| Monthly report | Six late branches glow on a map of 2,016 dots. An approved fix turns its dot green. Publishing sends a wave from north to south. | Which branches still need a person |
-| Leads | "Next day" moves each quiet customer one step toward the manager's zone, and the LINE bot sends its reminder. | When a lead is escalated |
+| Monthly report | Six late branches are pinned on a map of 2,016 dots. An approved fix turns its pin into a green dot. Publishing sends a wave from north to south. | Which branches still need a person |
+| Leads | "Next day" moves each quiet customer one column toward the manager, and the LINE bot sends its reminder. | When a lead is escalated |
 | Approvals | A stamp lands on the approved item. | A second person must agree |
 | Identity case | A sliding line compares the card with the selfie. Points that disagree are red. | Why the check failed |
 | Check rules | Moving the pass mark tips cases from pass to review immediately. | What a stricter rule costs |
@@ -83,7 +85,7 @@ Each action goes through the rules file, which returns the new state. The screen
 
 ## Phones, keyboard and motion
 
-- On phones the menu folds, the map sits above the list, and leads become a list with a five-step track. The chat follows below.
+- On phones the top bar scrolls sideways, the map sits above the list, and lead columns become tabs, as on the Space Twin board. The chat follows below.
 - The comparison line and pass mark are native range inputs, so touch and arrow keys work.
 - With reduced motion, every action goes straight to its result.
 - No sound.
