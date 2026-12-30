@@ -8,19 +8,19 @@ Status: waiting for the owner's approval. This replaces the earlier versions.
 - The Thai Nippon Seiki slide is removed.
 - New tenants now shows the owner's idea: one QR center where each branch comes, downloads and prints, instead of signs made one by one. A map of Thailand shows the reach.
 - The map is one flat color with a hand-drawn line. Dots and low poly triangles were both rejected.
-- Slides keep their full text, but each step shows its sentence only while it plays. Afterwards only its key word stays, so there is less to read at any moment.
+- Each company slide takes two scrolls: the first shows Before, all at once, and the second shows After. Steps show key words. Pointing at a step shows its full sentence and details. This replaces the timed playback and its pause button.
 - The Space Twin diagram slide is removed. The interactive plan is the next showcase after the big picture, with an ease-out transition from company work to the owner's project.
-- Still valid: old way above new way, sample data set in Thailand, quick hero frames that return at their section, nothing that follows the scrollbar, and the showcase above the grid.
+- Still valid: old way above new way, sample data set in Thailand, quick hero frames that return at their section, no motion tied to scroll distance, and the showcase above the grid.
 - The owner's presentation is the reference for the workflows. It contains client material, so it stays out of this repository.
 
 The terms are explained in the [word list](2026-12-30-playful-company-work-reframe.md).
 
 ## Page order
 
-![Each story while the old way plays, while the new way plays, and at rest](2026-12-30-playful-company-work/showcase.jpg)
+![Each story at its Before stop and its After stop, then the big picture](2026-12-30-playful-company-work/showcase.jpg)
 
 1. **Profile hero.** Same content.
-2. **One deck.** Four company stories, the big picture, then Space Twin.
+2. **One deck.** Four company stories and the big picture, then Space Twin as its own section.
 3. **Grid.** When?, EduSight, Shelf Ready, Pay Reason and the Digital Mall.
 4. Experience, skills and contact do not change. Thai Nippon Seiki stays in Experience.
 
@@ -28,11 +28,12 @@ The terms are explained in the [word list](2026-12-30-playful-company-work-refra
 
 - The title says what changed. It stays on screen.
 - **Before** is a row of icons. A red mark shows where it gets stuck. **After** is a row of cards with small pieces of interface.
-- When a slide opens, its steps play one at a time for about 11 seconds. The step that is playing shows its full sentence, for example "Copy numbers by hand". When it ends, the sentence fades and "Copy" stays. No text moves the layout.
-- While a slide plays there are three levels: the current step in full color, passed steps in gray at 65% strength, and steps not shown yet at 22%. Half strength was tried, but its text contrast is about 3.2 to 1, below the 4.5 to 1 that WCAG AA asks for. At rest everything returns to full color.
-- At the end, a colored note says what the team stopped doing, and the step that waits for the visitor keeps its sentence.
-- One round button pauses, continues or replays. Pressing or pointing at any step brings its sentence back.
-- On a phone, the old steps are too narrow for a sentence, so it shows under the title. Cards sit two in a row. A few small labels inside the cards are left out.
+- On a computer the deck stays in place while the visitor scrolls. There are nine stops: Before and After for each of four stories, then the big picture. One scroll gesture moves one stop, however hard the push, and the page scrolls normally before and after the deck.
+- At **Before**, the whole old row and its red mark appear together. The After cards are faint, at 22%, and cannot be used yet.
+- At **After**, the cards appear from left to right in about 0.7 seconds and a colored note says what the team stopped doing. The Before row turns gray at 65% strength. Half strength was tried, but its text contrast is about 3.2 to 1, below the 4.5 to 1 that WCAG AA asks for.
+- Pointing at a step, focusing it with the keyboard or pressing it shows its full sentence. Scrolling moves the page under a still mouse, so nothing opens until the mouse itself moves.
+- The bar shows half a mark at Before and a full mark at After. Chapter buttons, Next, Back and the arrow keys go to the same stops, with nothing flashing past in between.
+- The deck stays in place only with a mouse, a window at least 981 by 600 pixels, and motion allowed. Phones, tablets and smaller windows stack the slides and scroll normally: Before is at the top of each slide, and After lights up when it is reached. There, pressing a step shows its details, and an old step shows its sentence under the title. A few small labels inside the cards are left out.
 
 | Slide | Before gets stuck at | After | The visitor can |
 |---|---|---|---|
@@ -46,10 +47,10 @@ On the QR center slide, Download prints the sign, then a flat Thailand with a ha
 
 ## Space Twin
 
-- The button after the big picture says "My own project". Pressing it slides the company card out to the left while Space Twin comes in from the right, slowing to a stop in 0.75 seconds. Going back uses the normal short fade.
-- The slide holds the actual `PlanHunt.vue` component with its own tour. Arrow keys and swipes inside the plan do not change the slide.
-- The hero's Space Twin frame opens this slide directly.
-- It loads at the big picture: 44 KB of compressed script and a 245 KB picture. The build files are saved in `tools/space-twin-hero/`.
+- It is its own section under the deck, not one of the stops. The button after the big picture says "My own project" and goes there. The card comes in once from the right and slows to a stop in 0.8 seconds.
+- The section holds the actual `PlanHunt.vue` component with its own tour.
+- The hero's Space Twin frame goes straight to this section.
+- It loads shortly before it is reached: 44 KB of compressed script and a 245 KB picture. The build files are saved in `tools/space-twin-hero/`.
 
 ## Sample data
 
@@ -70,7 +71,7 @@ On the QR center slide, Download prints the sign, then a flat Thailand with a ha
 ## Build
 
 - `index.html` gets the deck and its styles. The script goes in `assets/deck.js` and the Space Twin package in `assets/space-twin/`.
-- With reduced motion, nothing plays by itself and all sentences show. Without scripts, all slides show in a column in their finished state.
+- With reduced motion, the slides stack and all sentences show. Without scripts, all slides show in a column in their finished state.
 - The visitor statistics script stays.
 
 ## Checks
