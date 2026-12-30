@@ -1,5 +1,7 @@
 # Words for "morph from hero to below, and not jumpy"
 
+> The owner later chose a simpler version: only the hero's project frames move. Terms 1, 6, 9 and 10 still apply; the container and halftone ideas are no longer used.
+
 Every link was opened on 30 December 2026 and uses the term this way. The earlier word list, about demos that play themselves, is in this file's git history.
 
 ## Which problem is it?
