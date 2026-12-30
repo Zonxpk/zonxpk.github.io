@@ -31,7 +31,7 @@ The first fits best. In the last draft, four pictures moved for the whole scroll
 4. **Duration**: how long one animation lasts.
    - Names: "faster".
    - Used by: [Nielsen Norman Group](https://www.nngroup.com/articles/animation-duration/), which recommends 100 to 500 ms for most.
-   - Ask for: "Exit in 300 ms, enter in 450 ms."
+   - Ask for: "Exit in 150 ms, enter in 450 ms."
 5. **Ease-out**: starts fast and slows at the end.
    - Names: a jump back that lands softly.
    - Used by: [web.dev](https://web.dev/articles/the-basics-of-easing).
@@ -71,4 +71,4 @@ The first fits best. In the last draft, four pictures moved for the whole scroll
 
 ## Your request, rewritten
 
-> Make the hero frames **exit** to the nearest side in about 300 ms once I start scrolling. When I reach the work section, **trigger** a fast **entrance** from the same side, with **ease-out** and no **overshoot**. Do not **scrub**, grow or turn anything. Turn it all off with **reduced motion**.
+> Make the hero frames **exit** to the nearest side in about 150 ms once I start scrolling. When I reach the work section, **trigger** a fast **entrance** from the same side, with **ease-out** and no **overshoot**. Do not **scrub**, grow or turn anything. Turn it all off with **reduced motion**.

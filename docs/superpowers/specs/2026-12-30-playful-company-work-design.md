@@ -1,55 +1,62 @@
-# The hero's project frames fly out and return in the work grid: design
+# A showcase above the work grid, with a quick frame exit: design
 
 Date: 30 December 2026
 Status: waiting for the owner's approval. This replaces the earlier versions.
 
 ## What the owner decided
 
-- The frames fly quickly off the left and right sides, then jump back when the visitor reaches their section.
-- They do not need to morph exactly. The version tied to scrolling caused dizziness.
-- The character and the company works do not morph. Company work comes back.
+- The hero frames fly off the left and right sides, faster than the last draft, and jump back when their section is reached.
+- The company showcase sits above the grid, as in the earlier draft.
+- Space Twin moves into the showcase, and visitors can use it on the profile.
+- The character and the works do not morph. Nothing follows the scrollbar, because that caused dizziness.
 
-The terms are explained in the [word list](2026-12-30-playful-company-work-reframe.md).
+The motion terms are explained in the [word list](2026-12-30-playful-company-work-reframe.md).
 
-## The movement
+## Page order
 
-![Frames](2026-12-30-playful-company-work/frames.jpg)
+![Showcase and grid](2026-12-30-playful-company-work/showcase.jpg)
 
-- **Exit.** After about 9% of a screen of scrolling, the four frames fly off their nearest side in 0.3 seconds. Scrolling back to the top returns them.
-- **Entrance.** When one of those four cards is 20% up the screen, it flies in from its side in 0.45 seconds. It starts fast and lands softly, without a bounce.
-- Movement is only left and right. Nothing grows, turns or follows the scrollbar during the trip.
-- The trip replays only after a card has gone below the screen.
-- "I'm Xon", the character, the stickers, the heading and all other cards stay still.
-- With reduced motion or without scripts, nothing flies and every card is visible.
+1. **Hero.** Same content. When? and EduSight are at the top and Space Twin and Shelf Ready at the bottom on laptops. On phones the pairs swap.
+2. **Showcase.** Space Twin, then three company stories.
+3. **Grid.** When?, EduSight, Shelf Ready, Pay Reason and the Digital Mall. Space Twin leaves the grid.
+4. Experience, skills and contact do not change.
 
-## Order
+## Frame movement
 
-- Laptop hero: When? top left, EduSight top right, Space Twin bottom left, Shelf Ready bottom right.
-- Phone hero: Shelf Ready and Space Twin at the top, When? and EduSight at the bottom.
-- In the grid, Space Twin moves ahead of Pay Reason. Every frame then leaves and returns on the same side.
+- **Exit:** 0.15 seconds, starting after about 2.5% of a screen of scrolling. Scrolling back to the top returns the frames.
+- **Entrance:** under 0.5 seconds, from the nearest side, when the card is 20% up the screen. Space Twin's frame returns as the showcase plan. The other three return as grid cards.
+- Movement is only sideways, with no bounce, growing or turning.
 
-## Company work
+## Space Twin: "One shop pays too little. Find it."
 
-Three still cards join the Digital Mall card in the same grid and under the "Company work" filter:
+- A colored plan of an invented mall. Tapping a shop shows the space it uses, the space it pays for and two bars.
+- Lumen Optical uses 91.9 sqm and pays for 80.6. Finding it shows that ฿15,255 a month may be missing.
+- "Show me" reveals the answer. "How I built it" opens the existing dialog. "Open the full demo" goes to the live site.
+- The plan and results come from Space Twin's own sample and rules, saved as a small drawing. Nothing loads from the live site.
+- Every shop works with a mouse, touch or keyboard. On the narrowest phones the smallest shop is 20 px wide, so "Show me" is the easy way to the answer there.
 
-| Card | Line below | Picture |
+## Company stories
+
+| Story | Employer | What plays |
 |---|---|---|
-| Is it really me? | Identity checks for banks and lenders, blockfint | A face check |
-| 2,000+ branches. One report. | Automated reporting, CP ORIGIN | A map of Thailand and a finished count |
-| Nobody forgets to call back. | Lead tracking with LINE reminders, CP ORIGIN | A customer card, a reminder and a reply |
+| Is it really me? | blockfint | A line scans the character's face, points appear, "It's me" |
+| 2,000+ branches. One report. | CP ORIGIN | Six open branches are fixed and the count reaches 2,016 |
+| Nobody forgets to call back. | CP ORIGIN | A waiting customer gets close to "Boss", LINE reminds, "I called" |
 
-Each opens the same kind of dialog as the other cards, with the picture, two short sentences, and "Rebuilt with invented names and numbers." The draft does not have these dialogs yet.
+- Each has its own frame, plays once in about three seconds when it is in view, and stops on the finished picture. "Play again" replays it.
+- Below them: "Rebuilt with invented names and numbers."
 
 ## Build
 
-- `index.html` gets the cards, dialogs, frame positions, a few styles and a short script. Pictures go in `assets/work/`.
-- Clicking a hero frame still opens its project. The visitor statistics script stays.
+- `index.html` gets the section and styles. The script goes in `assets/showcase.js`.
+- With reduced motion, nothing flies or plays and the finished pictures show. Space Twin still works. Without scripts, the finished pictures and all cards still show.
+- The visitor statistics script stays.
 
 ## Checks
 
 - Chromium and WebKit at 320, 390, 768, 1024 and 1440 px, and on a tall window, scrolling slowly, fast and backward.
-- No card in view is ever missing or out of place after its entrance. No reversals, slow frames, sideways scroll or page errors.
-- Resizing, filters, dialogs, direct links, keyboard use, reduced motion and no-script all work.
+- No card or plan in view is missing or out of place. No reversals, slow frames, sideways scroll or page errors.
+- The game, replay, filters, dialogs, direct links, keyboard, resizing, reduced motion and no-script all work.
 - A real phone has not been tested. The owner's phone is the final check, including whether it still feels dizzy.
 
 ## Release
