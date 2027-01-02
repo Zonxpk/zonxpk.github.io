@@ -46,10 +46,11 @@
     c.classList.toggle('wait', n > k && !old(n)); c.style.setProperty('--n', Math.max(0, Math.min(2, n - k))); c.style.zIndex = 9 - n; c.style.removeProperty('--dx');
   });
 
+  let turned; // while a card turns, the page color eases to the next one; while scrolling it follows at once
   const show = (k, side = -1) => {
     if (k === at) return; const from = at, i = story(k), far = from < 0 || Math.abs(i - story(from)) > 1 || still; at = k;
     texts.forEach((t, n) => { t.classList.toggle('now', n === k); t.classList.toggle('past', n < k); t.inert = n !== k; });
-    deal(k, from, side); if (pile) wash(); [track, stage, nav].forEach((e) => e.style.setProperty('--bg', texts[k].dataset.bg)); view.classList.toggle('cut', far); tipOff();
+    deal(k, from, side); if (pile) { root.classList.add('turn'); clearTimeout(turned); turned = setTimeout(() => root.classList.remove('turn'), 350); wash(); } [track, stage, nav].forEach((e) => e.style.setProperty('--bg', texts[k].dataset.bg)); view.classList.toggle('cut', far); tipOff();
     // Going forward to an After (or the big picture) plays it icon by icon. Everything else arrives whole.
     const play = !far && k > from && !old(k);
     scenes.forEach((s, n) => {
@@ -70,7 +71,7 @@
     const line = innerHeight * .45, end = scrollY + innerHeight > root.scrollHeight - 4; let n = end ? links.length - 1 : 0;
     if (!end) spots.forEach((s, k) => { if (k !== company && s.getBoundingClientRect().top < line) n = k; });
     const r = stage.getBoundingClientRect(); if (!n && r.top < line) n = company;
-    nav.classList.toggle(pile ? 'tint' : 'clear', r.top < (pile ? nav.offsetHeight + 1 : 30) && r.bottom > nav.offsetHeight);
+    nav.classList.toggle('clear', !pile && r.top < 30 && r.bottom > nav.offsetHeight);
     bar2.classList.toggle('later', pile && twin.getBoundingClientRect().top > innerHeight * .55); if (n === here) return; // never two bars at once
     here = n; menu.firstElementChild.textContent = links[n].textContent;
     links.forEach((a, k) => (k === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
@@ -105,7 +106,9 @@
   }, { passive: false });
   const tint = () => pile ? .45 : 1; // the page behind the pile is a lighter mix of the top card, as in deck.css
   const wash = () => {
-    const p = Math.max(0, Math.min(1, scrollY / top0)), on = p < 1, rgb = texts[pile ? Math.max(0, at) : 0].dataset.bg.match(/\w\w/g).map((c) => parseInt(c, 16)); root.classList.toggle('wash', on);
+    const p = Math.max(0, Math.min(1, scrollY / top0)), on = p < 1, rgb = texts[pile ? Math.max(0, at) : 0].dataset.bg.match(/\w\w/g).map((c) => parseInt(c, 16));
+    const below = pile && !on && stage.getBoundingClientRect().bottom > nav.offsetHeight;
+    root.classList.toggle('wash', on); nav.classList.toggle('tint', below); // measured first, so the header goes from one to the other without a white moment
     if (on) root.style.setProperty('--wash', `rgb(${rgb.map((c) => Math.round(255 + (c - 255) * tint() * p * p * (3 - 2 * p))).join()})`);
   };
   const sync = () => {
