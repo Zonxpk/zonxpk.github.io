@@ -19,6 +19,9 @@ Status: built on this branch, not published. It replaces the regrouping trial, w
 - The left text sits on a soft, see-through card. The card is painted behind the text and moves nothing. A solid card with the buttons inside was rejected, because titles grew to three lines and the Next button looked out of place.
 - A header names the six parts of the page and underlines the current one. On a phone the names fold into one button that shows the current part. Dots at the right edge and at the left were tried first and rejected: too many, too close.
 
+- Each slide, Before and After alike, makes one soft sliding sound as it moves. Going back sounds slightly different. Sound is off until the visitor turns it on. Notes, sound effects per story and a single pop were tried first and rejected.
+- The progress bar is on every slide, Space Twin included, and the current dash fills when its slide arrives.
+
 ## Assumed, to confirm
 
 - The QR sign is part of the floor plan story, labelled "My idea". The owner asked whether it could be combined and did not object to this version.

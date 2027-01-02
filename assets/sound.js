@@ -1,21 +1,24 @@
-// One short pop when the visitor enters a company story or Space Twin, made in code. Everything else is silent.
+// One soft slide sound each time a slide moves, Before, After and Space Twin alike, made in code. Everything else is silent.
 // Sounds stay off until the visitor turns them on.
 (() => {
   const nav = document.querySelector('.site-nav'), deck = document.getElementById('deck');
   if (!nav || !deck || !window.AudioContext) return;
-  const KEY = 'xon-sound', LEVEL = 0.42;
-  let on = false, ctx, main, last, timer, here = -1;
+  const KEY = 'xon-sound', LEVEL = 0.5;
+  let on = false, ctx, main, last, lastAt = -1, here = -1;
   try { on = localStorage.getItem(KEY) === 'on'; } catch { /* private window */ }
 
-  // One soft pop: a single hit that starts a little high and settles on its note. Each part sits one step higher than the last.
-  // `o` is where the sound goes, `t` is when it starts.
-  const pop = (o, t, f) => {
-    const s = o.context.createOscillator(), a = o.context.createGain();
-    s.frequency.setValueAtTime(f * 1.5, t); s.frequency.exponentialRampToValueAtTime(f, t + 0.035);
-    a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(0.3, t + 0.006); a.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
-    s.connect(a).connect(o); s.start(t); s.stop(t + 0.32);
+  // A sheet sliding past: soft noise with no note and no click. It swells and fades with the slide on screen, which is quick at first and slow at the end.
+  // `o` is where the sound goes, `t` is when it starts, and the tone moves from `from` to `to`.
+  const SWELL = Float32Array.from({ length: 64 }, (_, i) => Math.sin(Math.PI * (i / 63) ** 0.55) ** 2);
+  const slide = (from, to) => (o, t) => {
+    const c = o.context, d = 0.55, b = c.createBuffer(1, Math.ceil(c.sampleRate * d), c.sampleRate), x = b.getChannelData(0); let y = 0;
+    for (let i = 0; i < x.length; i++) { y = 0.9 * y + 0.1 * (Math.random() * 2 - 1); x[i] = y * 4; } // rounder than plain hiss
+    const s = c.createBufferSource(), f = c.createBiquadFilter(), a = c.createGain(); s.buffer = b; f.type = 'bandpass'; f.Q.value = 0.5;
+    f.frequency.setValueAtTime(from, t); f.frequency.exponentialRampToValueAtTime(to, t + d * 0.6);
+    a.gain.setValueAtTime(0, t); a.gain.setValueCurveAtTime(SWELL.map((v) => v * 0.16), t, d);
+    s.connect(f).connect(a).connect(o); s.start(t);
   };
-  const cues = [392, 440, 523, 587, 659].map((f) => (o, t) => pop(o, t, f)); // Reports, Mall photos, Floor plans, Big picture, Space Twin
+  const cues = [slide(600, 1700), slide(1700, 600)]; // onward, back
 
   const wake = () => {
     if (!ctx) { ctx = new AudioContext(); main = ctx.createGain(); main.gain.value = LEVEL; main.connect(ctx.createDynamicsCompressor()).connect(ctx.destination); }
@@ -23,17 +26,18 @@
   };
   const play = (n) => {
     if (!on || ctx?.state !== 'running') return;
-    const t = ctx.currentTime; if (last) { last.gain.setValueAtTime(1, t); last.gain.linearRampToValueAtTime(0, t + 0.1); } // never two at once
+    const t = ctx.currentTime; if (t - lastAt < 0.2) return; lastAt = t; // hurrying through slides is one sound, not many
+    if (last) { last.gain.setValueAtTime(1, t); last.gain.linearRampToValueAtTime(0, t + 0.1); } // never two at once
     last = ctx.createGain(); last.connect(main); cues[n](last, t + 0.01); window.siteSound.heard?.(n); // lets a recording add the same sound
   };
 
-  // Which part covers the middle of the window: a company story (0 to 3), Space Twin (4) or neither (-1).
-  const stage = deck.querySelector('.stage'), twin = deck.querySelector('.own');
+  // Which slide covers the middle of the window: a company slide (0 to 6), Space Twin (7) or none (-1).
+  const stage = deck.querySelector('.stage'), twin = deck.querySelector('.own'), slides = [...deck.querySelectorAll('.txt')];
   const mid = (e) => { const r = e.getBoundingClientRect(); return r.top <= innerHeight / 2 && r.bottom >= innerHeight / 2; };
   const look = () => {
-    const n = mid(twin) ? 4 : mid(stage) ? +deck.querySelector('.txt.now').dataset.i : -1;
-    if (n === here) return; here = n; clearTimeout(timer);
-    if (n >= 0) timer = setTimeout(play, 160, n); // parts that are only passed on the way stay silent
+    const n = mid(twin) ? slides.length : mid(stage) ? slides.findIndex((s) => s.matches('.now')) : -1;
+    if (n === here) return; const back = n < here; here = n;
+    if (n >= 0) play(back ? 1 : 0);
   };
   deck.addEventListener('scene', look);
   const watch = new IntersectionObserver(look, { rootMargin: '-50% 0px -50% 0px' }); watch.observe(stage); watch.observe(twin);
@@ -46,7 +50,7 @@
   const show = () => button.setAttribute('aria-pressed', on); show();
   button.addEventListener('click', () => {
     on = !on; show(); try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch { /* private window */ }
-    if (on) wake().then(() => play(Math.max(0, here))); else ctx?.suspend(); // one sound, so the visitor knows it works
+    if (on) wake().then(() => play(0)); else ctx?.suspend(); // one sound, so the visitor knows it works
   });
   window.siteSound = { cues, LEVEL }; nav.append(button);
 })();
