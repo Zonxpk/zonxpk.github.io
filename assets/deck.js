@@ -100,6 +100,12 @@
     e.preventDefault(); if (nav.contains(document.activeElement) || (stage.contains(document.activeElement) && !document.activeElement.closest('.deckbar'))) deck.focus({ preventScroll: true }); to(k);
   });
   parts.forEach((b, i) => b.addEventListener('click', () => i < parts.length - 1 ? to(texts.findIndex((t) => +t.dataset.i === i)) : mine()));
+  // Space Twin gets its own copy of the bar, with the last dash as the current one.
+  const bar = stage.querySelector('.deckbar'), bar2 = bar.cloneNode(true), stops = [...bar2.querySelectorAll('.parts button')], ends = bar2.querySelectorAll('.step');
+  stops.forEach((b, i) => { const me = b.matches('.mine-part'); b.classList.add('done'); b.classList.toggle('cur', me); if (me) b.setAttribute('aria-current', 'step'); b.addEventListener('click', () => parts[i].click()); });
+  ends[0].addEventListener('click', () => to(last)); ends[1].querySelector('span').textContent = 'All work'; ends[1].addEventListener('click', () => links[spots.findIndex((s) => s.id === 'all-work')].click());
+  twin.parentElement.after(bar2);
+  const onScreen = new IntersectionObserver((l) => l.forEach((e) => (e.target === stage ? bar : bar2).classList.toggle('here', e.isIntersecting)), { rootMargin: '-50% 0px -50% 0px' }); onScreen.observe(stage); onScreen.observe(twin.parentElement);
   steps[0].addEventListener('click', () => to(clamp(at - 1))); steps[1].addEventListener('click', () => at === last ? mine() : to(at + 1));
   document.querySelector('[data-go]').addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); mine(); });
 

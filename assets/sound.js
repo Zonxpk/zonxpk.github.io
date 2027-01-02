@@ -1,4 +1,4 @@
-// One short sound when the visitor enters a company story or Space Twin, made in code. Everything else is silent.
+// One short pop when the visitor enters a company story or Space Twin, made in code. Everything else is silent.
 // Sounds stay off until the visitor turns them on.
 (() => {
   const nav = document.querySelector('.site-nav'), deck = document.getElementById('deck');
@@ -7,40 +7,15 @@
   let on = false, ctx, main, last, timer, here = -1;
   try { on = localStorage.getItem(KEY) === 'on'; } catch { /* private window */ }
 
-  // Two building blocks. `o` is where the sound goes, `t` is when it starts.
-  const note = (o, t, f, v = 0.2, d = 0.35) => {
-    for (const [m, g, len] of [[1, 1, d], [4, 0.22, d * 0.3]]) { // a wooden bar: one clear tone and a short knock above it
-      const s = o.context.createOscillator(), a = o.context.createGain(); s.frequency.value = f * m;
-      a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(v * g, t + 0.005); a.gain.exponentialRampToValueAtTime(0.0001, t + len);
-      s.connect(a).connect(o); s.start(t); s.stop(t + len + 0.02);
-    }
+  // One soft pop: a single hit that starts a little high and settles on its note. Each part sits one step higher than the last.
+  // `o` is where the sound goes, `t` is when it starts.
+  const pop = (o, t, f) => {
+    const s = o.context.createOscillator(), a = o.context.createGain();
+    s.frequency.setValueAtTime(f * 1.5, t); s.frequency.exponentialRampToValueAtTime(f, t + 0.035);
+    a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(0.3, t + 0.006); a.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+    s.connect(a).connect(o); s.start(t); s.stop(t + 0.32);
   };
-  const air = (o, t, f, v, d, to = f, q = 1.2, rise = 0.004) => { // filtered noise: paper, a shutter, something sliding
-    const c = o.context, n = Math.ceil(c.sampleRate * (d + 0.05)), b = c.createBuffer(1, n, c.sampleRate), x = b.getChannelData(0); for (let i = 0; i < n; i++) x[i] = Math.random() * 2 - 1;
-    const s = c.createBufferSource(), l = c.createBiquadFilter(), a = c.createGain(); s.buffer = b; l.type = 'bandpass'; l.Q.value = q;
-    l.frequency.setValueAtTime(f, t); l.frequency.exponentialRampToValueAtTime(to, t + d);
-    a.gain.setValueAtTime(0.0001, t); a.gain.linearRampToValueAtTime(v, t + rise); a.gain.exponentialRampToValueAtTime(0.0001, t + d);
-    s.connect(l).connect(a).connect(o); s.start(t); s.stop(t + d + 0.04);
-  };
-
-  const cues = [
-    (o, t) => { // Reports: three sheets of paper, a stamp, a bell
-      [0, 0.11, 0.22].forEach((d, i) => air(o, t + d, 3200 - i * 500, 0.2, 0.09, 1500, 0.8, 0.02));
-      air(o, t + 0.37, 320, 0.4, 0.09, 140); [1047, 1319].forEach((f) => note(o, t + 0.46, f, 0.12, 0.6));
-    },
-    (o, t) => { // Mall photos: two chat messages, then a camera
-      note(o, t, 880, 0.1, 0.1); note(o, t + 0.1, 988, 0.1, 0.1);
-      air(o, t + 0.3, 3800, 0.3, 0.025); air(o, t + 0.37, 2400, 0.3, 0.04); note(o, t + 0.46, 1175, 0.12, 0.5);
-    },
-    (o, t) => { // Floor plans: a pencil, then the bell on a shop door
-      [0, 0.13, 0.24].forEach((d) => air(o, t + d, 1700, 0.17, 0.1, 2700, 3, 0.04));
-      note(o, t + 0.4, 1319, 0.15, 0.55); note(o, t + 0.6, 1047, 0.15, 0.7);
-    },
-    (o, t) => [523, 659, 784, 1047].forEach((f, i) => note(o, t + i * 0.09, f, 0.14, 0.8 - i * 0.05)), // Big picture: everything joins in
-    (o, t) => { // Space Twin: a wall slides over and clicks into place
-      air(o, t, 500, 0.22, 0.3, 1500, 0.9, 0.12); note(o, t + 0.3, 392, 0.2, 0.12); note(o, t + 0.4, 784, 0.16, 0.5);
-    },
-  ];
+  const cues = [392, 440, 523, 587, 659].map((f) => (o, t) => pop(o, t, f)); // Reports, Mall photos, Floor plans, Big picture, Space Twin
 
   const wake = () => {
     if (!ctx) { ctx = new AudioContext(); main = ctx.createGain(); main.gain.value = LEVEL; main.connect(ctx.createDynamicsCompressor()).connect(ctx.destination); }
@@ -71,7 +46,7 @@
   const show = () => button.setAttribute('aria-pressed', on); show();
   button.addEventListener('click', () => {
     on = !on; show(); try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch { /* private window */ }
-    if (on) wake().then(() => play(here < 0 ? 3 : here)); else ctx?.suspend(); // one sound, so the visitor knows it works
+    if (on) wake().then(() => play(Math.max(0, here))); else ctx?.suspend(); // one sound, so the visitor knows it works
   });
   window.siteSound = { cues, LEVEL }; nav.append(button);
 })();
