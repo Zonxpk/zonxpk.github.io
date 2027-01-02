@@ -3,7 +3,7 @@
 (() => {
   const nav = document.querySelector('.site-nav'), deck = document.getElementById('deck');
   if (!nav || !deck || !window.AudioContext) return;
-  const KEY = 'xon-sound', LEVEL = 0.06; // LEVEL is the volume
+  const KEY = 'xon-sound', LEVEL = 0.14; // LEVEL is the volume
   let on = false, ctx, main, last, lastAt = -1, here = -1;
   try { on = localStorage.getItem(KEY) === 'on'; } catch { /* private window */ }
 
