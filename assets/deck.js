@@ -83,7 +83,7 @@
     const line = innerHeight * .45, end = scrollY + innerHeight > root.scrollHeight - 4; let n = end ? links.length - 1 : 0;
     if (!end) spots.forEach((s, k) => { if (k !== company && !(s === twin && back.inert) && s.getBoundingClientRect().top < line) n = k; });
     const r = stage.getBoundingClientRect(); if (!n && r.top < line) n = company;
-    nav.classList.toggle('clear', !pile && r.top < 30 && r.bottom > nav.offsetHeight); if (n === here) return;
+    nav.classList.toggle('clear', !pile && r.top < 30 && r.bottom > innerHeight - 30); if (n === here) return;
     here = n; menu.firstElementChild.textContent = links[n].textContent;
     links.forEach((a, k) => (k === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
   };
@@ -139,7 +139,7 @@
   });
   parts.forEach((b, i) => b.addEventListener('click', () => i < parts.length - 1 ? to(texts.findIndex((t) => +t.dataset.i === i)) : mine()));
   const bar = stage.querySelector('.deckbar'), work = () => links[spots.findIndex((s) => s.id === 'all-work')].click(); bar.before(back);
-  new IntersectionObserver(([e]) => bar.classList.toggle('here', e.isIntersecting), { rootMargin: '-50% 0px -50% 0px' }).observe(stage);
+  new IntersectionObserver(([e]) => bar.classList.toggle('here', e.isIntersecting || e.boundingClientRect.top < 0), { rootMargin: '-50% 0px -50% 0px' }).observe(stage);
   steps[0].addEventListener('click', () => to(Math.max(0, at - 1))); steps[1].addEventListener('click', () => at > last ? work() : to(at + 1));
   document.querySelector('[data-go]').addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); mine(); });
 
