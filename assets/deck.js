@@ -34,12 +34,22 @@
   const deck = document.getElementById('deck'), track = deck.querySelector('.track'), stage = deck.querySelector('.stage'), twin = deck.querySelector('.own'), view = deck.querySelector('.view'), tipBox = view.querySelector('.tip');
   const texts = [...stage.querySelectorAll('.txt')], scenes = [...stage.querySelectorAll('.scn')], parts = [...stage.querySelectorAll('.parts button')], steps = [...stage.querySelectorAll('.step')];
   const last = texts.length - 1, story = (k) => +texts[k].dataset.i, old = (k) => 'old' in texts[k].dataset;
-  let at = -1, top0 = 0, gap = 1; const pos = (k) => top0 + k * gap, clamp = (k) => Math.max(0, Math.min(last, k));
+  let at = -1, top0 = 0, gap = 1, pile = false; const pos = (k) => pile ? Math.round(stage.getBoundingClientRect().top + scrollY) - nav.offsetHeight : top0 + k * gap, clamp = (k) => Math.max(0, Math.min(last, k));
 
-  const show = (k) => {
+  // On touch screens the stories are a pile of cards in the normal page. A card is thrown to either side to reach the next one.
+  const touch = matchMedia('(pointer:coarse),(max-width:820px) and (orientation:portrait),(max-width:560px)'), texts0 = stage.querySelector('.texts');
+  const cards = texts.map((t) => { const c = document.createElement('div'), v = document.createElement('div'); c.className = 'pc'; v.className = 'view'; c.style.setProperty('--c', t.dataset.bg); c.append(v); return c; });
+  const box = document.createElement('div'); box.className = 'pile'; box.append(...cards);
+  const deal = (k, from, side) => cards.forEach((c, n) => {
+    if (n === from && k > from) c.style.setProperty('--side', side); // it comes back from the side it left by
+    c.classList.toggle('moves', !still && Math.abs(k - from) === 1); c.classList.toggle('gone', n < k); c.classList.toggle('top', n === k); c.classList.toggle('deep', n > k + 2);
+    c.classList.toggle('wait', n > k && !old(n)); c.style.setProperty('--n', Math.max(0, Math.min(2, n - k))); c.style.zIndex = 9 - n; c.style.removeProperty('--dx');
+  });
+
+  const show = (k, side = -1) => {
     if (k === at) return; const from = at, i = story(k), far = from < 0 || Math.abs(i - story(from)) > 1 || still; at = k;
     texts.forEach((t, n) => { t.classList.toggle('now', n === k); t.classList.toggle('past', n < k); t.inert = n !== k; });
-    [track, stage].forEach((e) => e.style.setProperty('--bg', texts[k].dataset.bg)); view.classList.toggle('cut', far); tipOff();
+    deal(k, from, side); if (pile) wash(); [track, stage, nav].forEach((e) => e.style.setProperty('--bg', texts[k].dataset.bg)); view.classList.toggle('cut', far); tipOff();
     // Going forward to an After (or the big picture) plays it icon by icon. Everything else arrives whole.
     const play = !far && k > from && !old(k);
     scenes.forEach((s, n) => {
@@ -59,21 +69,23 @@
   const mark = () => {
     const line = innerHeight * .45, end = scrollY + innerHeight > root.scrollHeight - 4; let n = end ? links.length - 1 : 0;
     if (!end) spots.forEach((s, k) => { if (k !== company && s.getBoundingClientRect().top < line) n = k; });
-    const r = stage.getBoundingClientRect(); if (r.top < line && r.bottom > line) n = company;
-    nav.classList.toggle('clear', r.top < 30 && r.bottom > nav.offsetHeight); if (n === here) return; here = n; menu.firstElementChild.textContent = links[n].textContent;
+    const r = stage.getBoundingClientRect(); if (!n && r.top < line) n = company;
+    nav.classList.toggle(pile ? 'tint' : 'clear', r.top < (pile ? nav.offsetHeight + 1 : 30) && r.bottom > nav.offsetHeight);
+    bar2.classList.toggle('later', pile && twin.getBoundingClientRect().top > innerHeight * .55); if (n === here) return; // never two bars at once
+    here = n; menu.firstElementChild.textContent = links[n].textContent;
     links.forEach((a, k) => (k === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
   };
   nav.addEventListener('click', (e) => {
     if (e.target.closest('.menu')) return fold(!nav.classList.contains('open'));
     const a = e.target.closest('a'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); fold(false);
-    const s = document.querySelector(a.hash); if (s === deck) { to(0); deck.focus({ preventScroll: true }); } else if (s === twin) mine(); else jump(a.hash === '#top' ? 0 : s.getBoundingClientRect().top + scrollY - nav.offsetHeight - 28);
+    const s = document.querySelector(a.hash); if (s === deck) { to(0); jump(pos(0)); deck.focus({ preventScroll: true }); } else if (s === twin) mine(); else jump(a.hash === '#top' ? 0 : s.getBoundingClientRect().top + scrollY - nav.offsetHeight - 28);
   });
   addEventListener('click', (e) => { if (!nav.contains(e.target)) fold(false); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { fold(false); menu.focus(); } });
   nav.addEventListener('focusout', (e) => { if (e.relatedTarget && !nav.contains(e.relatedTarget)) fold(false); });
   addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
 
-  const jump = (y) => scrollTo({ top: y, behavior: 'instant' }), to = (k) => { show(k); jump(pos(k)); };
+  const jump = (y) => scrollTo({ top: y, behavior: 'instant' }), to = (k) => { show(k); const r = stage.getBoundingClientRect(); if (!pile || r.bottom < innerHeight * .3 || r.top > innerHeight * .6) jump(pos(k)); };
   const mine = () => jump(twin.getBoundingClientRect().top + scrollY - nav.offsetHeight - 16);
 
   // One scroll gesture moves one stop, however hard the push. The page scrolls normally before and after.
@@ -86,18 +98,18 @@
     wheelAt = t; wheelBy = by;
   }, { passive: true, capture: true });
   track.addEventListener('wheel', (e) => {
-    if (!e.cancelable || e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (pile || !e.cancelable || e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     const w = where(), way = Math.sign(e.deltaY); let k = at + way;
     if (w) { if (w === way || (w < 0 ? scrollY + e.deltaY < top0 : scrollY + e.deltaY > pos(last))) return; k = w < 0 ? 0 : last; } else if (used) return e.preventDefault(); else if (k < 0 || k > last) return;
     e.preventDefault(); used = true; stepAt = performance.now(); prev = 0; inside = true; to(k);
   }, { passive: false });
-  const first = texts[0].dataset.bg.match(/\w\w/g).map((c) => parseInt(c, 16));
+  const tint = () => pile ? .45 : 1; // the page behind the pile is a lighter mix of the top card, as in deck.css
   const wash = () => {
-    const p = Math.max(0, Math.min(1, scrollY / top0)), on = p < 1; root.classList.toggle('wash', on);
-    if (on) root.style.setProperty('--wash', `rgb(${first.map((c) => Math.round(255 + (c - 255) * p * p * (3 - 2 * p))).join()})`);
+    const p = Math.max(0, Math.min(1, scrollY / top0)), on = p < 1, rgb = texts[pile ? Math.max(0, at) : 0].dataset.bg.match(/\w\w/g).map((c) => parseInt(c, 16)); root.classList.toggle('wash', on);
+    if (on) root.style.setProperty('--wash', `rgb(${rgb.map((c) => Math.round(255 + (c - 255) * tint() * p * p * (3 - 2 * p))).join()})`);
   };
   const sync = () => {
-    wash();
+    wash(); if (pile) return show(Math.max(0, at));
     const w = where(); if (w) { prev = w; inside = false; return show(w < 0 ? 0 : last); }
     const rolling = performance.now() - wheelAt < 200;
     if (!inside && rolling && prev) { used = true; stepAt = performance.now(); show(prev < 0 ? 0 : last); } inside = true;
@@ -106,7 +118,8 @@
   };
   addEventListener('scroll', sync, { passive: true });
   addEventListener('keydown', (e) => {
-    if (where() || nav.classList.contains('open') || e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
+    if (pile) { const r = stage.getBoundingClientRect(); if (!/^Arrow(Left|Right)$/.test(e.key) || r.top > innerHeight / 2 || r.bottom < innerHeight / 2) return; } else if (where()) return;
+    if (nav.classList.contains('open') || e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
     const by = { ArrowDown: 1, PageDown: 1, ArrowRight: 1, ArrowUp: -1, PageUp: -1, ArrowLeft: -1 }[e.key], k = at + by; if (!by || k < 0 || k > last) return;
     e.preventDefault(); if (nav.contains(document.activeElement) || (stage.contains(document.activeElement) && !document.activeElement.closest('.deckbar'))) deck.focus({ preventScroll: true }); to(k);
   });
@@ -120,23 +133,46 @@
   steps[0].addEventListener('click', () => to(clamp(at - 1))); steps[1].addEventListener('click', () => at === last ? mine() : to(at + 1));
   document.querySelector('[data-go]').addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); mine(); });
 
+  // A finger moves the top card sideways. Up and down stays with the browser, so the page never locks.
+  let grip = null;
+  box.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' && e.isPrimary) grip = { id: e.pointerId, x: e.clientX, card: cards[at], dx: 0, seen: [[e.timeStamp, e.clientX]] }; });
+  box.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== grip?.id) return; const dx = e.clientX - grip.x; if (!grip.on && Math.abs(dx) < 8) return;
+    if (!grip.on) { grip.on = true; grip.x += Math.sign(dx) * 8; grip.card.setPointerCapture(e.pointerId); grip.card.classList.add('held'); tipOff(); }
+    grip.dx = (e.clientX - grip.x) * (at === last ? .25 : 1); grip.card.style.setProperty('--dx', grip.dx); // nothing is under the last card, so it only gives a little
+    grip.seen = [...grip.seen.filter(([t]) => e.timeStamp - t < 90), [e.timeStamp, e.clientX]];
+  });
+  const letGo = (e) => {
+    if (e.pointerId !== grip?.id) return; const { card, dx, on, seen } = grip; grip = null; if (!on) return; card.classList.remove('held');
+    const [t, x] = seen[0], speed = (e.clientX - x) / Math.max(1, e.timeStamp - t), way = Math.sign(dx);
+    if (e.type === 'pointerup' && at < last && (Math.abs(dx) > box.offsetWidth * .28 || (Math.abs(dx) > 24 && speed * way > .25))) show(at + 1, way);
+    else { card.classList.add('moves'); card.style.removeProperty('--dx'); }
+    box.addEventListener('click', (c) => c.stopPropagation(), { capture: true, once: true }); setTimeout(() => box.dispatchEvent(new Event('click'))); // a throw is not also a tap
+  };
+  box.addEventListener('pointerup', letGo); box.addEventListener('pointercancel', letGo);
+
   // Point at, tap or tab to any icon to read the full detail.
   let hot = null;
   function tipOff() { if (!hot) return; hot.removeAttribute('aria-describedby'); hot = null; tipBox.hidden = true; }
   const tipOn = (el) => {
     if (el === hot) return; tipOff(); hot = el; tipBox.textContent = el.dataset.tip; tipBox.hidden = false; tipBox.id = 'deck-tip'; el.setAttribute('aria-describedby', 'deck-tip');
-    const v = view.getBoundingClientRect(), r = (el.matches('.k-n') && el.querySelector('.k-d,.k-map') || el).getBoundingClientRect(), w = tipBox.offsetWidth, h = tipBox.offsetHeight, up = r.top - v.top - h - 10, dn = r.bottom - v.top + 10;
+    const home = el.closest('.view'); home.append(tipBox); const v = home.getBoundingClientRect(), r = (el.matches('.k-n') && el.querySelector('.k-d,.k-map') || el).getBoundingClientRect(), w = tipBox.offsetWidth, h = tipBox.offsetHeight, up = r.top - v.top - h - 10, dn = r.bottom - v.top + 10;
     tipBox.style.left = Math.max(0, Math.min(v.width - w, r.left - v.left + r.width / 2 - w / 2)) + 'px'; tipBox.style.top = (up >= 0 ? up : dn + h <= v.height ? dn : 4) + 'px';
   };
   // The pointer is followed on the whole page: Safari reports a move when the page scrolls under a still mouse.
   let mx, my; addEventListener('pointermove', (e) => { if (e.clientX !== mx || e.clientY !== my) deck.classList.remove('calm'); mx = e.clientX; my = e.clientY; }, true);
   const over = (e) => { const el = e.target.closest('.scn.now [data-tip]'); el ? tipOn(el) : tipOff(); };
-  view.addEventListener('pointermove', (e) => { if (!deck.classList.contains('calm') && e.pointerType === 'mouse') over(e); });
-  view.addEventListener('click', over); view.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') tipOff(); });
-  view.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) over(e); }); view.addEventListener('focusout', tipOff);
+  stage.addEventListener('pointermove', (e) => { if (!deck.classList.contains('calm') && e.pointerType === 'mouse') over(e); });
+  stage.addEventListener('click', over); stage.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') tipOff(); });
+  stage.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) over(e); }); stage.addEventListener('focusout', tipOff);
   addEventListener('keydown', (e) => { if (e.key === 'Escape') tipOff(); });
 
+  const lay = () => {
+    if (pile === touch.matches) return; pile = touch.matches; root.classList.toggle('piled', pile); nav.classList.remove('clear', 'tint'); tipOff();
+    if (pile) { cards.forEach((c, n) => { c.firstChild.append(scenes[n]); c.append(texts[n]); }); stage.prepend(box); } else { texts0.append(...texts); view.prepend(...scenes); box.remove(); }
+  };
   const fit = () => {
+    lay(); if (pile) { track.style.height = ''; top0 = pos(0); tipOff(); return sync(); }
     const k = at, held = k >= 0 && !where(); gap = Math.round(innerHeight * .85); track.style.height = stage.offsetHeight + last * gap + 'px'; top0 = Math.round(track.getBoundingClientRect().top + scrollY);
     tipOff(); if (held) jump(pos(k)); sync();
   };

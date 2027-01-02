@@ -37,7 +37,7 @@
   };
   const play = (kind) => {
     if (!on || ctx?.state !== 'running') return;
-    const t = ctx.currentTime; if (t - lastAt < 0.15) return; lastAt = t; // one action is one sound, even when a press also moves a slide
+    const t = ctx.currentTime, now = performance.now(); if (now - lastAt < 150) return; lastAt = now; // one action is one sound, even when a press also moves a slide
     if (last) { last.gain.setValueAtTime(1, t); last.gain.linearRampToValueAtTime(0, t + 0.1); } // never two at once
     last = ctx.createGain(); last.connect(main); knock(last, t + 0.01, kind); window.siteSound.heard?.(kind); // lets a recording add the same sound
   };

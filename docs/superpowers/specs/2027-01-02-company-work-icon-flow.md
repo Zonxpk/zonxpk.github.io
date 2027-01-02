@@ -1,6 +1,6 @@
 # Company work as icon pictures
 
-Status: built on this branch, not published. It replaces the regrouping trial, which was rejected because many small marks moving together looked like ants.
+Status: published on 2027-01-02. The phone pile below is newer. It replaces the regrouping trial, which was rejected because many small marks moving together looked like ants.
 
 ![Six scenes, Before and After for three stories](2026-12-30-playful-company-work/icons.jpg)
 
@@ -15,6 +15,8 @@ Status: built on this branch, not published. It replaces the regrouping trial, w
 - The big picture shows three colored rows, one per team.
 - Pointing at, tapping or tabbing to an icon opens its full detail.
 - On a phone the same flow runs from top to bottom.
+- On touch screens and narrow windows the seven scenes are a pile of cards, and the page scrolls freely past them. A throw to either side goes to the next card, and the arrow button goes back. The owner asked for this after the stepped scroll let visitors slip out of the story halfway on a real phone.
+- On a phone each hero frame stays until it has been scrolled into the top part of the window.
 
 - The left text sits on a soft, see-through card. The card is painted behind the text and moves nothing. A solid card with the buttons inside was rejected, because titles grew to three lines and the Next button looked out of place.
 - A header names the six parts of the page and underlines the current one. On a phone the names fold into one button that shows the current part. Dots at the right edge and at the left were tried first and rejected: too many, too close.
@@ -27,8 +29,8 @@ Status: built on this branch, not published. It replaces the regrouping trial, w
 - The QR sign is part of the floor plan story, labelled "My idea". The owner asked whether it could be combined and did not object to this version.
 - The map of Thailand moves to the reports story, for the 2,000+ branches.
 
-## To confirm before publishing
+## Confirmed by the owner before publishing
 
 - Tools per story: Excel and Node.js for reports, LINE OA and Google Cloud for photos, the ERP and React for floor plans.
-- The Before steps, which are partly inferred.
-- Whether the QR page was suggested, built or used.
+- The Before steps.
+- The printed QR sign was the owner's suggestion.
