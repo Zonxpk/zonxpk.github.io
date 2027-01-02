@@ -5,6 +5,8 @@ Personal GitHub Pages site for Pakawat Smutkun.
 This repository is a collection of static portfolio pages and product case-study prototypes:
 
 - `/index.html` is the main portfolio landing page.
+  - The company work scenes, Space Twin and the page index use `assets/deck.css` and `assets/deck.js`. The scene markup is in `index.html`; without scripts every scene is listed one under another.
+  - `assets/space-twin/hero.js` is the packed Space Twin hero. Rebuild it from `tools/space-twin-hero/`.
 - `/break-even/` is **When?**, a parody Thai super app: a home page with a playable order, plus how the real app is built.
 - `/edusight/` is **EduSight**: student monitoring for a coding academy. The home page opens `original.html`, the teacher and parent dashboard.
 - `/thaimart/` is **Shelf Ready** (first called ThaiMart): follow one bag from seller to store to shopper.

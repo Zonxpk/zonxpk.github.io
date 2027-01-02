@@ -1,0 +1,10 @@
+{
+  "name": "space-twin-hero",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@vitejs/plugin-vue": "^6.0.3",
+    "vite": "^7.3.1",
+    "vue": "^3.5.27"
+  }
+}
