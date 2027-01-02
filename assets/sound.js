@@ -46,7 +46,7 @@
   const stage = deck.querySelector('.stage'), twin = deck.querySelector('.own'), slides = [...deck.querySelectorAll('.txt')];
   const mid = (e) => { const r = e.getBoundingClientRect(); return r.top <= innerHeight / 2 && r.bottom >= innerHeight / 2; };
   const look = () => {
-    const n = mid(twin) ? slides.length : mid(stage) ? slides.findIndex((s) => s.matches('.now')) : -1;
+    const n = mid(twin) && !twin.parentElement.inert ? slides.length : mid(stage) ? slides.findIndex((s) => s.matches('.now')) : -1;
     if (n === here) return; here = n; if (n >= 0 && !document.querySelector('dialog[open]')) play('slide'); // an opening card may scroll past slides
   };
   deck.addEventListener('scene', look);

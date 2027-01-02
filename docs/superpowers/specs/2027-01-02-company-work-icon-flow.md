@@ -16,6 +16,7 @@ Status: published on 2027-01-02. The phone pile below is newer. It replaces the 
 - Pointing at, tapping or tabbing to an icon opens its full detail.
 - On a phone the same flow runs from top to bottom.
 - On touch screens and narrow windows the seven scenes are a pile of cards, and the page scrolls freely past them. A throw to either side goes to the next card, and the arrow button goes back. The owner asked for this after the stepped scroll let visitors slip out of the story halfway on a real phone.
+- Space Twin is the card at the back of the pile. Throwing the big picture uncovers it, already running. It does not move sideways, because its walls are dragged.
 - On a phone each hero frame stays until it has been scrolled into the top part of the window.
 
 - The left text sits on a soft, see-through card. The card is painted behind the text and moves nothing. A solid card with the buttons inside was rejected, because titles grew to three lines and the Next button looked out of place.
