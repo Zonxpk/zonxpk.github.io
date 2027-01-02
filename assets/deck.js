@@ -47,20 +47,28 @@
     requestAnimationFrame(mark); steps[0].disabled = k === 0; steps[1].querySelector('span').textContent = k < last || innerWidth < 561 ? 'Next' : 'My own project'; deck.classList.add('calm');
   };
 
-  // The index for the whole page. It always marks the section on screen, by name.
-  const rail = document.querySelector('.rail'), marks = [...rail.querySelectorAll('button')], spots = marks.map((b) => document.querySelector(b.dataset.to)); let here = -1;
+  // The header marks the section on screen. On a phone the names fold into one button that shows the current one.
+  const nav = document.querySelector('.site-nav'), menu = nav.querySelector('.menu'), links = [...nav.querySelectorAll('li a')], spots = links.map((a) => document.querySelector(a.hash)), company = spots.indexOf(deck); let here = -1;
+  const fold = (open) => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); };
   const mark = () => {
-    const end = scrollY + innerHeight > document.documentElement.scrollHeight - 4; let n = end ? marks.length - 1 : 0;
-    if (!end) spots.forEach((s, k) => { if (marks[k].dataset.to !== '#deck' && s.getBoundingClientRect().top < innerHeight * .45) n = k; });
-    const r = stage.getBoundingClientRect(); if (r.top < innerHeight * .45 && r.bottom > innerHeight * .45) n = 1 + story(Math.max(0, at));
-    if (n === here) return; here = n;
-    marks.forEach((b, k) => { b.classList.toggle('on', k === n); k === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
+    const line = innerHeight * .45, end = scrollY + innerHeight > root.scrollHeight - 4; let n = end ? links.length - 1 : 0;
+    if (!end) spots.forEach((s, k) => { if (k !== company && s.getBoundingClientRect().top < line) n = k; });
+    const r = stage.getBoundingClientRect(); if (r.top < line && r.bottom > line) n = company;
+    nav.classList.toggle('clear', r.top < 30 && r.bottom > nav.offsetHeight); if (n === here) return; here = n; menu.firstElementChild.textContent = links[n].textContent;
+    links.forEach((a, k) => (k === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
   };
-  marks.forEach((b, k) => b.addEventListener('click', () => { const s = b.dataset.to; if (s === '#deck') to(texts.findIndex((t) => +t.dataset.i === k - 1)); else if (s === '#top') jump(0); else if (s === '#s-space-twin') mine(); else jump(spots[k].getBoundingClientRect().top + scrollY - 32); }));
+  nav.addEventListener('click', (e) => {
+    if (e.target.closest('.menu')) return fold(!nav.classList.contains('open'));
+    const a = e.target.closest('a'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); fold(false);
+    const s = document.querySelector(a.hash); if (s === deck) { to(0); deck.focus({ preventScroll: true }); } else if (s === twin) mine(); else jump(a.hash === '#top' ? 0 : s.getBoundingClientRect().top + scrollY - nav.offsetHeight - 28);
+  });
+  addEventListener('click', (e) => { if (!nav.contains(e.target)) fold(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { fold(false); menu.focus(); } });
+  nav.addEventListener('focusout', (e) => { if (e.relatedTarget && !nav.contains(e.relatedTarget)) fold(false); });
   addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
 
   const jump = (y) => scrollTo({ top: y, behavior: 'instant' }), to = (k) => { show(k); jump(pos(k)); };
-  const mine = () => jump(twin.getBoundingClientRect().top + scrollY - 16);
+  const mine = () => jump(twin.getBoundingClientRect().top + scrollY - nav.offsetHeight - 16);
 
   // One scroll gesture moves one stop, however hard the push. The page scrolls normally before and after.
   let used = false, prev = -1, inside = false, wheelAt = 0, wheelBy = 0, stepAt = 0;
@@ -86,9 +94,9 @@
   };
   addEventListener('scroll', sync, { passive: true });
   addEventListener('keydown', (e) => {
-    if (where() || e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
+    if (where() || nav.classList.contains('open') || e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
     const by = { ArrowDown: 1, PageDown: 1, ArrowRight: 1, ArrowUp: -1, PageUp: -1, ArrowLeft: -1 }[e.key], k = at + by; if (!by || k < 0 || k > last) return;
-    e.preventDefault(); if (rail.contains(document.activeElement) || (stage.contains(document.activeElement) && !document.activeElement.closest('.deckbar'))) deck.focus({ preventScroll: true }); to(k);
+    e.preventDefault(); if (nav.contains(document.activeElement) || (stage.contains(document.activeElement) && !document.activeElement.closest('.deckbar'))) deck.focus({ preventScroll: true }); to(k);
   });
   parts.forEach((b, i) => b.addEventListener('click', () => i < parts.length - 1 ? to(texts.findIndex((t) => +t.dataset.i === i)) : mine()));
   steps[0].addEventListener('click', () => to(clamp(at - 1))); steps[1].addEventListener('click', () => at === last ? mine() : to(at + 1));

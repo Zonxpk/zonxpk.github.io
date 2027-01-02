@@ -1,6 +1,6 @@
 # Company work as icon pictures
 
-Status: draft shown to the owner, not approved for building. It replaces the regrouping trial, which was rejected because many small marks moving together looked like ants.
+Status: built on this branch, not published. It replaces the regrouping trial, which was rejected because many small marks moving together looked like ants.
 
 ![Six scenes, Before and After for three stories](2026-12-30-playful-company-work/icons.jpg)
 
@@ -17,10 +17,10 @@ Status: draft shown to the owner, not approved for building. It replaces the reg
 - On a phone the same flow runs from top to bottom.
 
 - The left text sits on a soft, see-through card. The card is painted behind the text and moves nothing. A solid card with the buttons inside was rejected, because titles grew to three lines and the Next button looked out of place.
+- A header names the six parts of the page and underlines the current one. On a phone the names fold into one button that shows the current part. Dots at the right edge and at the left were tried first and rejected: too many, too close.
 
 ## Assumed, to confirm
 
-- An index for the whole page sits in the right edge: one dot per section, with the current section named sideways. Phones held upright do not show it.
 - The QR sign is part of the floor plan story, labelled "My idea". The owner asked whether it could be combined and did not object to this version.
 - The map of Thailand moves to the reports story, for the 2,000+ branches.
 
