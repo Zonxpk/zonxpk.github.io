@@ -12,6 +12,8 @@ html,body{overflow-x:clip}@media(max-width:980px){.fl[data-m=top]{bottom:auto!im
 .k-set{position:absolute;width:0;height:0}
 .deck{display:block;outline:none;margin-top:24px}.deck :is(button,a):focus-visible{outline:3px solid #2b4dff;outline-offset:3px}.deck-on{scroll-behavior:auto!important}
 .track{position:relative}.stage{--ink:#17172b;position:sticky;top:0;height:100vh;height:100svh;min-height:340px;overflow:clip;background:var(--bg);color:var(--ink);transition:background-color .7s cubic-bezier(.3,.6,.2,1);display:flex;flex-direction:column}
+/* From the hero to the first story the whole page shares one color, mixed by how far the visitor has scrolled. */
+.wash body,.wash .track,.wash .stage,.wash .site-nav{background:var(--wash);transition:none}.track{background:var(--bg);transition:background-color .7s cubic-bezier(.3,.6,.2,1)}
 .set{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(28px,4.5vw,72px);width:100%;max-width:1400px;margin:auto;padding:0 40px;align-items:stretch}
 .texts{display:grid;align-items:center}.txt{grid-area:1/1;opacity:0;visibility:hidden;translate:0 34px;transition:opacity .18s,translate .25s cubic-bezier(.5,0,.8,.4),visibility 0s .25s}.txt.past{translate:0 -34px}
 .txt.now{opacity:1;visibility:visible;translate:0 0;transition:opacity .35s .2s,translate .5s .2s cubic-bezier(.16,1,.3,1),visibility 0s .2s}

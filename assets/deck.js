@@ -34,7 +34,7 @@
   const show = (k) => {
     if (k === at) return; const from = at, i = story(k), far = from < 0 || Math.abs(i - story(from)) > 1 || still; at = k;
     texts.forEach((t, n) => { t.classList.toggle('now', n === k); t.classList.toggle('past', n < k); t.inert = n !== k; });
-    stage.style.setProperty('--bg', texts[k].dataset.bg); view.classList.toggle('cut', far); tipOff();
+    [track, stage].forEach((e) => e.style.setProperty('--bg', texts[k].dataset.bg)); view.classList.toggle('cut', far); tipOff();
     // Going forward to an After (or the big picture) plays it icon by icon. Everything else arrives whole.
     const play = !far && k > from && !old(k);
     scenes.forEach((s, n) => {
@@ -86,7 +86,13 @@
     if (w) { if (w === way || (w < 0 ? scrollY + e.deltaY < top0 : scrollY + e.deltaY > pos(last))) return; k = w < 0 ? 0 : last; } else if (used) return e.preventDefault(); else if (k < 0 || k > last) return;
     e.preventDefault(); used = true; stepAt = performance.now(); prev = 0; inside = true; to(k);
   }, { passive: false });
+  const first = texts[0].dataset.bg.match(/\w\w/g).map((c) => parseInt(c, 16));
+  const wash = () => {
+    const p = Math.max(0, Math.min(1, scrollY / top0)), on = p < 1; root.classList.toggle('wash', on);
+    if (on) root.style.setProperty('--wash', `rgb(${first.map((c) => Math.round(255 + (c - 255) * p * p * (3 - 2 * p))).join()})`);
+  };
   const sync = () => {
+    wash();
     const w = where(); if (w) { prev = w; inside = false; return show(w < 0 ? 0 : last); }
     const rolling = performance.now() - wheelAt < 200;
     if (!inside && rolling && prev) { used = true; stepAt = performance.now(); show(prev < 0 ? 0 : last); } inside = true;
