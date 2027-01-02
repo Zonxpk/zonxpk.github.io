@@ -17,13 +17,14 @@ Status: published on 2027-01-02. The phone pile below is newer. It replaces the 
 - On a phone the same flow runs from top to bottom.
 - On touch screens and narrow windows the seven scenes are a pile of cards, and the page scrolls freely past them. A throw to either side goes to the next card, and the arrow button goes back. The owner asked for this after the stepped scroll let visitors slip out of the story halfway on a real phone.
 - Space Twin comes after the last card. It is an open page, not a card: no border and no edge under the pile. It fades in as the big picture is thrown, and it is already running. It does not move sideways, because its walls are dragged.
+- On a laptop Space Twin is the last stop in the same frame. The big picture slides off to the left and Space Twin fades in behind it, with no page scroll between them. The owner asked for this, and for one progress bar instead of two.
 - On a phone each hero frame stays until it has been scrolled into the top part of the window.
 
 - The left text sits on a soft, see-through card. The card is painted behind the text and moves nothing. A solid card with the buttons inside was rejected, because titles grew to three lines and the Next button looked out of place.
 - A header names the six parts of the page and underlines the current one. On a phone the names fold into one button that shows the current part. Dots at the right edge and at the left were tried first and rejected: too many, too close.
 
 - Each slide, Before and After alike, makes one knock, like a mechanical keyboard switch, as the slide moves. Presses use the same knock a little higher, cards and the menu open higher and close lower. Pointing at things stays silent, and one action never makes two sounds. The volume is a usual level for interface sounds. Sound is off until the visitor turns it on. The owner chose it from five mechanical sounds, after melodies, sound effects per story, a pop, a swish and a gliding tone were rejected.
-- The progress bar is on every slide, Space Twin included, and the current dash fills when its slide arrives.
+- One progress bar stays in place on every slide, Space Twin included, and the current dash fills when its slide arrives.
 
 ## Assumed, to confirm
 

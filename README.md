@@ -5,7 +5,7 @@ Personal GitHub Pages site for Pakawat Smutkun.
 This repository is a collection of static portfolio pages and product case-study prototypes:
 
 - `/index.html` is the main portfolio landing page.
-  - The company work scenes, Space Twin and the header use `assets/deck.css` and `assets/deck.js`. On touch screens and narrow windows the scenes become a pile of cards to swipe, and the page scrolls freely. The scene markup is in `index.html`; without scripts every scene is listed one under another.
+  - The company work scenes, Space Twin and the header use `assets/deck.css` and `assets/deck.js`. On a laptop Space Twin is the last stop in the same frame as the scenes. On touch screens and narrow windows the scenes become a pile of cards to swipe, and the page scrolls freely. The scene markup is in `index.html`; without scripts every scene is listed one under another.
   - `assets/sound.js` makes the sounds in code, with no audio files. One mechanical knock plays for each slide, press, card and menu. They are off until the visitor presses Sound in the header.
   - `assets/space-twin/hero.js` is the packed Space Twin hero. Rebuild it from `tools/space-twin-hero/`.
 - `/break-even/` is **When?**, a parody Thai super app: a home page with a playable order, plus how the real app is built.
