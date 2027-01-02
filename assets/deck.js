@@ -145,10 +145,11 @@
     if (e.pointerId !== grip?.id) return; const dx = e.clientX - grip.x; if (!grip.on && Math.abs(dx) < 8) return;
     if (!grip.on) { grip.on = true; grip.x += Math.sign(dx) * 8; grip.card.setPointerCapture(e.pointerId); grip.card.classList.add('held'); tipOff(); }
     grip.dx = e.clientX - grip.x; grip.card.style.setProperty('--dx', grip.dx);
+    if (at === last) { back.classList.add('held'); back.style.setProperty('--show', Math.min(1, Math.abs(grip.dx) / box.offsetWidth).toFixed(3)); } // Space Twin fades in as the last card leaves
     grip.seen = [...grip.seen.filter(([t]) => e.timeStamp - t < 90), [e.timeStamp, e.clientX]];
   });
   const letGo = (e) => {
-    if (e.pointerId !== grip?.id) return; const { card, dx, on, seen } = grip; grip = null; if (!on) return; card.classList.remove('held');
+    if (e.pointerId !== grip?.id) return; const { card, dx, on, seen } = grip; grip = null; if (!on) return; card.classList.remove('held'); back.classList.remove('held'); back.style.removeProperty('--show');
     const [t, x] = seen[0], speed = (e.clientX - x) / Math.max(1, e.timeStamp - t), way = Math.sign(dx);
     if (e.type === 'pointerup' && (Math.abs(dx) > box.offsetWidth * .28 || (Math.abs(dx) > 24 && speed * way > .25))) show(at + 1, way);
     else { card.classList.add('moves'); card.style.removeProperty('--dx'); }

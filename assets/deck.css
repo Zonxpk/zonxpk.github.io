@@ -119,9 +119,11 @@ a.skip:focus{position:fixed;z-index:30}:root{--top:60px;scroll-padding-top:var(-
 .pc .txt{padding:11px 16px 14px;border-radius:24px 24px 0 0;background:rgba(255,255,255,.42)}
 @media not all and (max-width:820px) and (orientation:portrait){@media (min-width:561px){.pc{flex-direction:row-reverse;--h:clamp(362px,calc(100svh - var(--top) - 120px),640px)}.pc .view{flex:2.3;margin:12px 16px}.pc .txt{flex:1;align-content:center;padding:14px 18px;border-radius:0 24px 24px 0}}}
 @media(max-width:350px){.pc .view{margin:10px 2px 8px}}
-/* Space Twin is the card at the back. Covered, it is as tall as the others. On top, it opens to its full height and the bar stays at the bottom edge. */
+/* Space Twin comes after the last card, as an open page and not a card. It fades in while that card leaves. Covered, it is as tall as the cards. */
 .piled .after .deckbar{display:none}.piled .after .fine{margin-bottom:8px}
-.pc.mine{display:block;margin:0;background:#fff;touch-action:auto;user-select:auto;-webkit-user-select:auto}.pc.mine .own{transform:none;opacity:1;transition:none;min-height:100%;border-radius:28px}.pc.mine.top{height:auto;min-height:var(--h)}
+.pc.mine{display:block;margin:-10px calc(50% - 50vw) 0;border-radius:0;background:none;box-shadow:none;touch-action:auto;user-select:auto;-webkit-user-select:auto;transform:none;opacity:var(--show,0);transition:opacity .5s}.pc.mine.held{transition:none}.pc.mine.top{height:auto;min-height:var(--h);opacity:1}
+.pc.mine:not(.top){-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+.pc.mine .own{transform:none;opacity:1;transition:none;min-height:100%;border-radius:0;background:none;box-shadow:none;-webkit-mask:linear-gradient(#000 calc(100% - 56px),transparent);mask:linear-gradient(#000 calc(100% - 56px),transparent)}
 .own-top .deckbar{position:sticky;bottom:0;z-index:12;background:#fff;box-shadow:0 -10px 14px -6px #fff}.own-top .step:not(.next){background:#f1f1f6}@media(max-height:560px){.own-top .deckbar{position:relative}}
 @media(prefers-reduced-motion:reduce){.pc{transition:none!important}}
 /* Without scripts every scene is listed one under another. */
