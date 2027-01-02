@@ -16,8 +16,11 @@ Status: draft shown to the owner, not approved for building. It replaces the reg
 - Pointing at, tapping or tabbing to an icon opens its full detail.
 - On a phone the same flow runs from top to bottom.
 
+- The left text sits on a soft, see-through card. The card is painted behind the text and moves nothing. A solid card with the buttons inside was rejected, because titles grew to three lines and the Next button looked out of place.
+
 ## Assumed, to confirm
 
+- An index for the whole page sits in the right edge: one dot per section, with the current section named sideways. Phones held upright do not show it.
 - The QR sign is part of the floor plan story, labelled "My idea". The owner asked whether it could be combined and did not object to this version.
 - The map of Thailand moves to the reports story, for the 2,000+ branches.
 
