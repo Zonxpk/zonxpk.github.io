@@ -117,7 +117,7 @@
   const host = document.getElementById('hunt'); let script;
   const load = () => script ??= new Promise((ok) => { const s = document.createElement('script'); s.src = 'assets/space-twin/hero.js'; s.onload = ok; document.head.append(s); });
   new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: '900px' }).observe(twin.parentElement);
-  new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); twin.classList.add('in'); load().then(() => SpaceTwinHero.mount(host)); } }, { threshold: .18 }).observe(twin.parentElement);
+  new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); twin.classList.add('in'); load().then(() => window.SpaceTwinHero?.mount(host)); } }, { threshold: .18 }).observe(twin.parentElement);
   document.fonts?.load('600 18px "IBM Plex Sans Thai"', 'ก');
   root.classList.add('deck-on'); deck.classList.add('on'); fit(); addEventListener('resize', fit); document.fonts?.ready.then(fit); addEventListener('load', fit);
 })();
