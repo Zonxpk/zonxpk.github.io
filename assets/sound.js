@@ -1,27 +1,34 @@
-// One soft slide sound each time a slide moves, Before, After and Space Twin alike, made in code. Everything else is silent.
+// One soft tone slides in each time a slide moves, Before, After and Space Twin alike, made in code. Everything else is silent.
 // Sounds stay off until the visitor turns them on.
 (() => {
   const nav = document.querySelector('.site-nav'), deck = document.getElementById('deck');
   if (!nav || !deck || !window.AudioContext) return;
-  const KEY = 'xon-sound', LEVEL = 0.5;
+  const KEY = 'xon-sound', LEVEL = 0.42;
   let on = false, ctx, main, last, lastAt = -1, here = -1;
   try { on = localStorage.getItem(KEY) === 'on'; } catch { /* private window */ }
 
-  // A sheet sliding past: soft noise with no note and no click. It swells and fades with the slide on screen, which is quick at first and slow at the end.
-  // `o` is where the sound goes, `t` is when it starts, and the tone moves from `from` to `to`.
-  const SWELL = Float32Array.from({ length: 64 }, (_, i) => Math.sin(Math.PI * (i / 63) ** 0.55) ** 2);
-  const slide = (from, to) => (o, t) => {
-    const c = o.context, d = 0.55, b = c.createBuffer(1, Math.ceil(c.sampleRate * d), c.sampleRate), x = b.getChannelData(0); let y = 0;
-    for (let i = 0; i < x.length; i++) { y = 0.9 * y + 0.1 * (Math.random() * 2 - 1); x[i] = y * 4; } // rounder than plain hiss
-    const s = c.createBufferSource(), f = c.createBiquadFilter(), a = c.createGain(); s.buffer = b; f.type = 'bandpass'; f.Q.value = 0.5;
-    f.frequency.setValueAtTime(from, t); f.frequency.exponentialRampToValueAtTime(to, t + d * 0.6);
-    a.gain.setValueAtTime(0, t); a.gain.setValueCurveAtTime(SWELL.map((v) => v * 0.16), t, d);
-    s.connect(f).connect(a).connect(o); s.start(t);
+  // A clear tone that slides into its note, with a breath of air under it. It swells in, so there is no click.
+  // `o` is where the sound goes, `t` is when it starts, `f` is the note and `by` is how far away the slide begins.
+  const slide = (f, by) => (o, t) => {
+    const c = o.context, s = c.createOscillator(), a = c.createGain();
+    s.frequency.setValueAtTime(f * by, t); s.frequency.setTargetAtTime(f, t + 0.04, 0.07);
+    a.gain.setValueAtTime(0, t); a.gain.setTargetAtTime(0.3, t, 0.035); a.gain.setTargetAtTime(0, t + 0.16, 0.11);
+    s.connect(a).connect(o); s.start(t); s.stop(t + 0.9);
+    const b = c.createBuffer(1, Math.ceil(c.sampleRate * 0.5), c.sampleRate), x = b.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / x.length) ** 2;
+    const n = c.createBufferSource(), l = c.createBiquadFilter(), g = c.createGain(); n.buffer = b; l.type = 'bandpass'; l.frequency.value = f * 2; l.Q.value = 1; g.gain.value = 0.05;
+    n.connect(l).connect(g).connect(o); n.start(t);
   };
-  const cues = [slide(600, 1700), slide(1700, 600)]; // onward, back
+  const cues = [392, 440, 523, 587, 659].flatMap((f) => [slide(f, 0.8), slide(f, 1.25)]); // Reports, Mall photos, Floor plans, Big picture, Space Twin: onward from below, back from above
+  // A small, soft room, so the tone does not stop dead.
+  const room = (c, to) => {
+    const all = c.createGain(), echo = c.createConvolver(), dark = c.createBiquadFilter(), wet = c.createGain(), b = c.createBuffer(1, Math.ceil(c.sampleRate * 1.2), c.sampleRate), x = b.getChannelData(0);
+    for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * (1 - i / x.length) ** 4;
+    all.gain.value = LEVEL; echo.buffer = b; dark.frequency.value = 1800; wet.gain.value = 0.5;
+    all.connect(to); all.connect(echo).connect(dark).connect(wet).connect(to); return all;
+  };
 
   const wake = () => {
-    if (!ctx) { ctx = new AudioContext(); main = ctx.createGain(); main.gain.value = LEVEL; main.connect(ctx.createDynamicsCompressor()).connect(ctx.destination); }
+    if (!ctx) { ctx = new AudioContext(); const c = ctx.createDynamicsCompressor(); c.connect(ctx.destination); main = room(ctx, c); }
     return ctx.state === 'running' ? Promise.resolve() : ctx.resume().catch(() => {});
   };
   const play = (n) => {
@@ -37,7 +44,7 @@
   const look = () => {
     const n = mid(twin) ? slides.length : mid(stage) ? slides.findIndex((s) => s.matches('.now')) : -1;
     if (n === here) return; const back = n < here; here = n;
-    if (n >= 0) play(back ? 1 : 0);
+    if (n >= 0) play((slides[n] ? +slides[n].dataset.i : 4) * 2 + back);
   };
   deck.addEventListener('scene', look);
   const watch = new IntersectionObserver(look, { rootMargin: '-50% 0px -50% 0px' }); watch.observe(stage); watch.observe(twin);
@@ -52,5 +59,5 @@
     on = !on; show(); try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch { /* private window */ }
     if (on) wake().then(() => play(0)); else ctx?.suspend(); // one sound, so the visitor knows it works
   });
-  window.siteSound = { cues, LEVEL }; nav.append(button);
+  window.siteSound = { cues, room }; nav.append(button);
 })();

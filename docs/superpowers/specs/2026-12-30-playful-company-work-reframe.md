@@ -2,7 +2,7 @@
 
 Date: 2 January 2027. This list replaces the earlier ones, which stay in the git history. Every link was opened and checked for the use described here.
 
-Update, later the same day: the pop sounded like a button press, so a soft sliding sound on every slide replaced it. See the [agreed design](2027-01-02-company-work-icon-flow.md). The research below still holds.
+Update, later the same day: the pop sounded like a button press, so a soft tone that slides into the same note replaced it, on every slide. See the [agreed design](2027-01-02-company-work-icon-flow.md). The research below still holds.
 
 ## Which problem is it?
 
