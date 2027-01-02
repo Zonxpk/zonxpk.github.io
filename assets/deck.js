@@ -1,14 +1,19 @@
 (() => {
-  // Hero frames leave by the nearest side as soon as scrolling starts. Their cards come in from the same side when reached.
+  // Hero frames leave by the nearest side. Their cards come in from the same side when reached.
+  // On laptops every frame is on the first screen, so all leave as soon as scrolling starts. On narrow screens the page is
+  // taller than the window, so each frame waits until it has been carried up into the top part of the window.
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  const hero = document.getElementById('top');
+  const hero = document.getElementById('top'), frames = [...hero.querySelectorAll('.fl')], narrow = matchMedia('(max-width:980px)');
   const seats = [...hero.querySelectorAll('[data-fly]')].map((f) => document.getElementById('card-' + f.dataset.fly).parentElement);
   seats.forEach((s) => s.classList.add('seat'));
   let first = true;
   const look = () => {
     const h = innerHeight;
     // Leaving and returning use different lines, so a small wobble never flips it back and forth.
-    if (scrollY > h * 0.025) hero.classList.add('left'); else if (scrollY < h * 0.008) hero.classList.remove('left');
+    frames.forEach((f) => {
+      const middle = hero.offsetTop + f.offsetTop + f.offsetHeight / 2, out = narrow.matches ? Math.max(f.offsetHeight / 2, middle - h * 0.4) : h * 0.025;
+      if (scrollY > out) f.classList.add('left'); else if (scrollY < out - h * 0.017) f.classList.remove('left');
+    });
     const tops = seats.map((s) => [s, s.getBoundingClientRect(), s.hidden]);
     tops.forEach(([s, r, hidden]) => {
       const right = r.left + r.width / 2 > innerWidth / 2 + 4;
