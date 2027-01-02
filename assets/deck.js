@@ -43,7 +43,7 @@
       c.toggle('now', n === k); s.inert = n !== k; if (n !== from) c.remove('play');
     });
     if (play) { void view.offsetWidth; scenes[k].classList.add('play'); }
-    if (from >= 0) deck.dispatchEvent(new CustomEvent('scene', { detail: { scene: scenes[k], story: i, old: old(k), back: k < from && !far, play } })); // for sound.js
+    deck.dispatchEvent(new Event('scene')); // for sound.js
     parts.forEach((b, n) => { b.classList.toggle('done', n <= i); b.classList.toggle('half', n === i && old(k)); b.classList.toggle('cur', n === i); if (n === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     requestAnimationFrame(mark); steps[0].disabled = k === 0; steps[1].querySelector('span').textContent = k < last || innerWidth < 561 ? 'Next' : 'My own project'; deck.classList.add('calm');
   };
